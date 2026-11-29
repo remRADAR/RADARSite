@@ -377,6 +377,39 @@ html {
     color: #f7f7f2 !important;
   }
 
+  /* ---------------------------------------------------------------- *
+     HERO FRAME
+     The hero is the first block in normal flow, directly under the
+     sticky header. Sizing it to 100svh made the section 58px taller
+     than the device viewport, so the subheadline fell below the fold
+     on every phone. Sizing it to the viewport *minus* the header keeps
+     the whole hero — headline, subheadline and meta — inside the
+     device frame at every width, with no scroll needed to read it.
+   * ---------------------------------------------------------------- */
+  .hero-shell {
+    min-height: calc(100svh - 3.625rem);
+  }
+
+  /* The floating playlist player is fixed to the bottom-right corner. On
+     narrow phones it used to sit on top of the last headline line, so the
+     type block reserves that corner instead of colliding with it. */
+  @media (max-width: 767px) {
+    .hero-shell [data-hero-type] {
+      padding-bottom: 7.5rem;
+    }
+  }
+
+  /* Very short viewports (landscape phones, 320x568): tighten the type
+     block so the headline and subheadline still fit the frame. */
+  @media (max-height: 620px) {
+    .hero-shell [data-hero-type] {
+      padding-bottom: 7.5rem;
+    }
+    .hero-shell [data-hero-meta].hero-readable-support {
+      margin-top: 0.75rem;
+    }
+  }
+
   .hero-shell .text-paper {
     color: #f7f7f2 !important;
   }
@@ -745,4 +778,21 @@ html {
   .editorial-body .editorial-media,
   .editorial-body .editorial-embed { animation: none !important; }
   .editorial-body .editorial-embed.is-loading::after { animation: none; }
+}
+
+/* ------------------------------------------------------------------ *
+   DEVICE FRAME — no horizontal escape at any width
+   ------------------------------------------------------------------ *
+   An `auto` grid track is sized by its content's min-content width. When
+   a card holds an unbreakable token (a long slug, a wide mono label) the
+   track renders a few pixels wider than the phone, and the card's right
+   edge is clipped by the body's overflow:hidden. Allowing grid and flex
+   children to shrink below their min-content width makes the track obey
+   the container instead of its content — the correct behaviour for a
+   full-bleed editorial grid. Layout only: no colour, type, copy or
+   structure change.
+ * ------------------------------------------------------------------ */
+.grid > *,
+.flex > * {
+  min-width: 0;
 }
