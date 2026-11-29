@@ -1,13 +1,17 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
-import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflare/cache/config";
+import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
 
-// The cache adapter's worker name must match the deployed Worker name below;
-// a mismatch risks response-store bindings pointing at a nonexistent Worker
-// (docs/staging-retrace-2026-10-28.md, open item 3 — resolved here).
-const cache = await createWorkersResponseStoreSelfContainedConfig({
-  worker: "radarsite-staging",
-  bucket: "radarsite-response-store-cache-bodies",
-});
+// Response caching is served by Cloudflare's Workers Cache on the
+// VinextCachedResponse entrypoint. This replaces the Workers Response Store,
+// whose SQLite Durable Object ("CacheMetadata") counted every cache write
+// against the account-wide 100,000 rows_written/day Free-tier limit and
+// blocked all Durable Object requests once it was exhausted.
+//
+// createWorkersCacheConfig() declares the cached/uncached response entrypoints
+// and the version-metadata binding, and disables caching on the default
+// entrypoint. It creates no Durable Object and no R2 cache-bodies bucket.
+// See docs/durable-objects-quota-fix-2026-11-29.md.
+const cache = await createWorkersCacheConfig();
 
 export default defineConfig({
   worker: defineWorker({
