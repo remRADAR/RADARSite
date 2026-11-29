@@ -151,7 +151,7 @@
   gap: 0.32rem;
   border: 1px solid currentColor;
   border-radius: 50%;
-  transition: transform 260ms ease;
+  transition: transform 260ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .menuIconOpen {
@@ -190,8 +190,8 @@
   color: var(--ink);
   pointer-events: none;
   transition:
-    clip-path 720ms cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 220ms ease,
+    clip-path 720ms var(--motion-ease-in-out, cubic-bezier(0.76, 0, 0.24, 1)),
+    opacity 220ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
     visibility 0s linear 720ms;
 }
 
@@ -421,7 +421,10 @@
   letter-spacing: -0.055em;
   line-height: 0.92;
   text-decoration: none;
-  transition: color 220ms ease, opacity 220ms ease, transform 260ms ease;
+  transition:
+    color 220ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 220ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 260ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .primaryLink:hover,
@@ -435,7 +438,9 @@
   margin-left: 0.15rem;
   opacity: 0;
   transform: translate(-0.3rem, 0.3rem);
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition:
+    opacity 200ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 200ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .primaryLink:hover .primaryArrow,
@@ -486,7 +491,7 @@
   content: "";
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 220ms ease;
+  transition: transform 220ms var(--motion-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .subLink:hover,
@@ -563,6 +568,23 @@
 
 /* ------------------------------------------------------------- animation */
 
+/* Header entrance: the bar settles down into place once on load, then hands
+   over to the sticky behaviour. Motion only — no layout or colour change. */
+.header {
+  animation: header-settle 620ms var(--motion-ease-slam, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+@keyframes header-settle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .entrance {
   filter: blur(12px);
   opacity: 0;
@@ -570,7 +592,7 @@
 }
 
 .overlayOpen .entrance {
-  animation: menu-rise-in 720ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: menu-rise-in 720ms var(--motion-ease-slam, cubic-bezier(0.16, 1, 0.3, 1)) both;
   animation-delay: var(--menu-delay, 0ms);
 }
 
@@ -671,6 +693,10 @@
 
   .overlay {
     clip-path: none;
+  }
+
+  .header {
+    animation: none !important;
   }
 
   .entrance,
