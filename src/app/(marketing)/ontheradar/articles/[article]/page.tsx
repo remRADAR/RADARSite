@@ -6,6 +6,7 @@ import { articlePath, normalizeEditorialRecord } from "@/lib/editorial-normaliza
 import { buildArticleJsonLd, serializeJsonLd } from "@/lib/article-schema";
 import { buildPageMetadata } from "@/lib/seo";
 import { ArticleSourceExcerpt } from "@/components/marketing/ArticleSourceExcerpt";
+import { ArticleScrollProgress } from "@/components/motion/ArticleScrollProgress";
 import { buildArticleSourceExcerpt } from "@/lib/source-excerpt";
 import { articleSocialCardUrl } from "@/lib/social-card";
 import { deriveEditorialTaxonomy } from "@/lib/cms-taxonomy";
@@ -48,5 +49,5 @@ export default async function ArticleDetail({ params }: { params: Promise<{ arti
         .filter((candidate) => candidate.slug !== article)
         .slice(0, 6)
     : [];
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} /><IaDetail item={item} kind={isMagazine ? "magazine" : "article"} backPath={isMagazine ? "/ontheradar/magazine" : "/ontheradar/articles"} relatedItems={relatedItems} />{!isMagazine && excerpt ? <div className="px-5 pb-16 md:px-10"><div className="mx-auto max-w-4xl"><ArticleSourceExcerpt excerpt={excerpt} /></div></div> : null}</>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} /><ArticleScrollProgress /><IaDetail item={item} kind={isMagazine ? "magazine" : "article"} backPath={isMagazine ? "/ontheradar/magazine" : "/ontheradar/articles"} relatedItems={relatedItems} />{!isMagazine && excerpt ? <div className="px-5 pb-16 md:px-10"><div className="mx-auto max-w-4xl"><ArticleSourceExcerpt excerpt={excerpt} /></div></div> : null}</>;
 }
