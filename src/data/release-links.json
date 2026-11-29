@@ -30,6 +30,13 @@
         "href": "https://www.deezer.com/album/1139364051",
         "verification": "metadata",
         "kind": "stream"
+      },
+      {
+        "name": "YouTube",
+        "tone": "youtube",
+        "href": "https://www.youtube.com/watch?v=uSv4sYFNGHc",
+        "verification": "metadata",
+        "kind": "stream"
       }
     ],
     "status": "published",

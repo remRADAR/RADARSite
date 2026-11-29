@@ -4,6 +4,22 @@ import { publicImageOrigins, publicImageRemotePattern } from "./src/lib/public-m
 import { buildScriptSrcDirective } from "./src/lib/csp";
 import mergedContentSnapshot from "./src/data/merged-content.json";
 
+// The static handbook family under public/wiki/. Keep this list in sync with
+// the files in that directory; the wiki link check fails the build if a page
+// is added without a rewrite.
+const WIKI_PAGES = [
+  "index",
+  "architecture",
+  "content-and-cms",
+  "development-guide",
+  "infrastructure-and-deployment",
+  "release-and-milestones",
+  "security-and-operations",
+  "technical-decisions",
+  "troubleshooting",
+  "ai-agent-handbook",
+] as const;
+
 const imageOrigins = publicImageOrigins(process.env.R2_PUBLIC_BASE_URL);
 const remotePatterns = imageOrigins.map(publicImageRemotePattern);
 const imageSourceTokens = ["'self'", "data:", "blob:", ...imageOrigins].join(" ");
@@ -78,7 +94,13 @@ const nextConfig: NextConfig = {
       // (/radar-logo.webp) and sibling-relative page links, so they render
       // correctly at both the pretty and the .html form of each URL.
       { source: "/wiki", destination: "/wiki/index.html" },
-      { source: "/wiki/architecture", destination: "/wiki/architecture.html" },
+      // Every page in the handbook family needs its own pretty URL. Listing
+      // them explicitly (rather than a catch-all) keeps unknown /wiki/* paths
+      // returning 404 instead of silently serving the home page.
+      ...WIKI_PAGES.filter((page) => page !== "index").map((page) => ({
+        source: `/wiki/${page}`,
+        destination: `/wiki/${page}.html`,
+      })),
     ];
   },
   async redirects() {
