@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { EASE, DURATION, STAGGER } from "@/lib/motion";
 
 const WORDMARK = "#stayAKTiV";
 
@@ -9,6 +10,9 @@ const WORDMARK = "#stayAKTiV";
  * Framer Reveal Preloader adaptation (https://framer.com/m/Reveal-Preloader-6PIyjJ.js@k1tMg92ADf7ENZsUtzXb).
  * Keeps the letter-by-letter wordmark, underline, and split-curtain reveal,
  * using the site's existing GSAP runtime instead of a remote Framer dependency.
+ *
+ * Timing now reads from the shared motion tokens (EASE / DURATION / STAGGER) so
+ * the page transition settles on the same curve as every other entrance.
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -49,18 +53,18 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       .fromTo(
         letters,
         { autoAlpha: 0, y: 12 },
-        { autoAlpha: 1, y: 0, duration: 0.56, ease: "power3.out", stagger: 0.05 },
+        { autoAlpha: 1, y: 0, duration: DURATION.base, ease: EASE.out, stagger: STAGGER.word },
       )
       .fromTo(
         underline,
         { scaleX: 0 },
-        { scaleX: 1, duration: 0.62, ease: "power2.inOut" },
+        { scaleX: 1, duration: DURATION.base, ease: EASE.inOut },
         "-=0.08",
       )
-      .to(wordmark, { autoAlpha: 0, duration: 0.32, ease: "power2.inOut" }, "+=0.35")
-      .to(topCurtain, { yPercent: -100, duration: 0.88, ease: "power3.inOut" }, "<")
-      .to(bottomCurtain, { yPercent: 100, duration: 0.88, ease: "power3.inOut" }, "<")
-      .to(content, { autoAlpha: 1, duration: 0.42, ease: "power2.out" }, "-=0.28")
+      .to(wordmark, { autoAlpha: 0, duration: DURATION.fast, ease: EASE.inOut }, "+=0.35")
+      .to(topCurtain, { yPercent: -100, duration: DURATION.slow, ease: EASE.curtain }, "<")
+      .to(bottomCurtain, { yPercent: 100, duration: DURATION.slow, ease: EASE.curtain }, "<")
+      .to(content, { autoAlpha: 1, duration: DURATION.fast, ease: EASE.out }, "-=0.28")
       .set(overlay, { display: "none" });
 
     return () => {

@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import { SPRING } from "@/lib/motion";
 
 type CursorContextValue = {
   setLabel: (label: string | null) => void;
@@ -17,6 +18,9 @@ export const useCursor = () => useContext(CursorContext);
  * disc, no label, so it never covers content. Hidden on touch / reduced-motion.
  * `setLabel` is kept for API compatibility; a non-null value just signals the
  * "interactive" (ring) state.
+ *
+ * The follow spring now reads from the shared SPRING config so the cursor
+ * trails on the same curve as the rest of the interactive motion.
  */
 export function CursorProvider({ children }: { children: React.ReactNode }) {
   const [interactive, setInteractive] = useState(false);
@@ -34,8 +38,9 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     if (!dot) return;
 
     gsap.set(dot, { xPercent: -50, yPercent: -50 });
-    const dotX = gsap.quickTo(dot, "x", { duration: 0.18, ease: "power3" });
-    const dotY = gsap.quickTo(dot, "y", { duration: 0.18, ease: "power3" });
+    const { duration, ease } = SPRING.soft;
+    const dotX = gsap.quickTo(dot, "x", { duration, ease });
+    const dotY = gsap.quickTo(dot, "y", { duration, ease });
 
     const move = (e: MouseEvent) => {
       dotX(e.clientX);

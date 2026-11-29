@@ -1,50 +1,46 @@
 "use client";
 
-import { ReactNode, useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { ReactNode } from "react";
+import { useParallax } from "@/lib/useParallax";
+import { PARALLAX } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 type ParallaxImageProps = {
   children: ReactNode;
   className?: string;
+  /** Half-range travel in yPercent (see useParallax). */
   strength?: number;
+  /** Optional horizontal drift for oversized layers. */
+  xStrength?: number;
+  /** Extra scale on the moving layer so its edges never become exposed. */
+  overscan?: number;
 };
 
-export function ParallaxImage({ children, className, strength = 14 }: ParallaxImageProps) {
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const inner = innerRef.current;
-    if (!wrap || !inner) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.fromTo(
-        inner,
-        { yPercent: -strength },
-        {
-          yPercent: strength,
-          ease: "none",
-          scrollTrigger: {
-            trigger: wrap,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
-    });
-
-    return () => mm.revert();
-  }, [strength]);
+/**
+ * Layered parallax image.
+ *
+ * The moving layer is deliberately oversized (130% height by default, plus a
+ * configurable scale) and offset so that as it travels it never reveals an
+ * exposed edge inside the clipping parent. The travel itself is driven by the
+ * shared `useParallax` engine, so every parallax section on the site moves on
+ * the same curve and the same reduced-motion rules.
+ */
+export function ParallaxImage({
+  children,
+  className,
+  strength = PARALLAX.base,
+  xStrength = 0,
+  overscan = 1.06,
+}: ParallaxImageProps) {
+  const innerRef = useParallax<HTMLDivElement>({ strength, xStrength });
 
   return (
-    <div ref={wrapRef} className={`relative overflow-hidden ${className ?? ""}`}>
-      <div ref={innerRef} className="absolute inset-x-0 -top-[15%] h-[130%]">
+    <div className={cn("relative overflow-hidden", className)}>
+      <div
+        ref={innerRef}
+        className="absolute inset-x-0 -top-[15%] h-[130%] will-change-transform"
+        style={{ transform: `scale(${overscan})` }}
+      >
         {children}
       </div>
     </div>

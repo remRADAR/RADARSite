@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { useScrollReveal } from "@/lib/useScrollReveal";
+import { useInViewReveal } from "@/lib/useInViewReveal";
 
 type FadeInProps = {
   children: ReactNode;
@@ -11,7 +11,7 @@ type FadeInProps = {
 };
 
 export function FadeIn({ children, className, delay, as = "div" }: FadeInProps) {
-  const ref = useScrollReveal<HTMLDivElement>({ y: 16, delay });
+  const ref = useInViewReveal<HTMLDivElement>({ y: 16, delay });
   const Tag = as as "div";
   return (
     <Tag ref={ref} className={className}>
