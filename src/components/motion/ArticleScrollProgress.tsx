@@ -9,9 +9,9 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Reading-progress indicator for long-form editorial pages.
  *
- * A single 2px rule pinned under the sticky header that fills as the article
- * is read. It is motion-only: it adds no copy, no colour token and no layout
- * box of its own (it is a fixed, zero-height rail), so the article's
+ * A single 2px rule pinned directly under the sticky header that fills as the
+ * article is read. It is motion-only: it adds no copy, no colour token and no
+ * layout box of its own (it is a fixed, zero-height rail), so the article's
  * typography, spacing and structure are untouched.
  *
  * The fill is driven by a ScrollTrigger on the article element itself, so the
@@ -64,6 +64,12 @@ export function ArticleScrollProgress({ targetSelector = "article" }: { targetSe
           },
         });
 
+        // Sync initial visibility explicitly: on article pages the <article>
+        // usually starts already active (it begins right under the sticky
+        // header, above the "top 20%" line), so the rail must not rely solely
+        // on onToggle firing later.
+        gsap.set(rail, { autoAlpha: trigger.isActive ? 1 : 0 });
+
         return () => trigger.kill();
       }
     );
@@ -75,7 +81,7 @@ export function ArticleScrollProgress({ targetSelector = "article" }: { targetSe
     <div
       ref={railRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-14 z-40 h-[2px] w-full"
+      className="pointer-events-none fixed inset-x-0 top-[3.625rem] z-40 h-[2px] w-full"
       data-scroll-progress-wrapper
     >
       <div
