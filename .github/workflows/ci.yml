@@ -64,6 +64,9 @@ jobs:
       - name: Artwork palette contract test
         run: npm run artwork-palette:contract-test
 
+      - name: Studio bulk actions contract test
+        run: npm run studio:bulk-actions-contract-test
+
       - name: Lint
         run: npm run lint
 
