@@ -134,7 +134,15 @@ export function StudioApp() {
       case "dashboard":
         return <DashboardView onOpenArticle={(id) => void openArticle(id)} onNewArticle={newArticle} onGoTo={navigate} refreshKey={refreshKey} />;
       case "articles":
-        return <ArticlesView onOpenArticle={(id) => void openArticle(id)} onNewArticle={newArticle} refreshKey={refreshKey} onTaxonomy={handleTaxonomy} />;
+        return (
+          <ArticlesView
+            onOpenArticle={(id) => void openArticle(id)}
+            onNewArticle={newArticle}
+            refreshKey={refreshKey}
+            onTaxonomy={handleTaxonomy}
+            onChanged={() => setRefreshKey((value) => value + 1)}
+          />
+        );
       case "media":
         return <MediaView />;
       case "music":

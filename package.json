@@ -59,7 +59,8 @@
     "release-links:late-discovery-contract-test": "tsx scripts/release-links-late-discovery-contract-test.ts",
     "studio:pending-issues-contract-test": "tsx scripts/studio-pending-issues-contract-test.ts",
     "artwork-palette:contract-test": "tsx scripts/artwork-palette-contract-test.ts",
-    "release-sitemap:contract-test": "tsx scripts/release-sitemap-contract-test.ts"
+    "release-sitemap:contract-test": "tsx scripts/release-sitemap-contract-test.ts",
+    "studio:bulk-actions-contract-test": "tsx scripts/studio-bulk-actions-contract-test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1175.0",

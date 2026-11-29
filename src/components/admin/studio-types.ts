@@ -28,6 +28,61 @@ export type LibraryResponse = {
 
 export type StudioTaxonomy = LibraryResponse["taxonomy"];
 
+/* ------------------------------------------------------------------ *
+ * Bulk actions on the All Articles table
+ * ------------------------------------------------------------------ */
+
+export type BulkAction = "publish" | "archive" | "delete";
+
+export type BulkActionResult = {
+  id: string;
+  title: string;
+  ok: boolean;
+  /** The status the article ended up in, when the action succeeded. */
+  status?: "published" | "archived" | "deleted";
+  /** Plain-language reason shown to the editor when the action was refused. */
+  reason?: string;
+};
+
+export type BulkActionResponse = {
+  applied: number;
+  failed: number;
+  results: BulkActionResult[];
+  action: BulkAction;
+  error?: string;
+  code?: string;
+};
+
+export const BULK_ACTION_COPY: Record<
+  BulkAction,
+  { label: string; verb: string; past: string; description: string; confirm: string; tone: "primary" | "secondary" | "danger" }
+> = {
+  publish: {
+    label: "Publish",
+    verb: "publish",
+    past: "published",
+    description: "Makes the selected articles live on the public site straight away.",
+    confirm: "Publish selected articles?",
+    tone: "primary",
+  },
+  archive: {
+    label: "Archive",
+    verb: "archive",
+    past: "archived",
+    description: "Takes the selected articles off the public site but keeps them in the library.",
+    confirm: "Archive selected articles?",
+    tone: "secondary",
+  },
+  delete: {
+    label: "Delete",
+    verb: "delete",
+    past: "deleted",
+    description: "Permanently removes the selected articles. This cannot be undone.",
+    confirm: "Delete selected articles?",
+    tone: "danger",
+  },
+};
+
 export const DEFAULT_TAXONOMY: StudioTaxonomy = {
   editorialTypes: ["Press", "Spotlight", "Magazine"],
   magazineSubtypes: ["Special Episode", "Magazine Episode"],

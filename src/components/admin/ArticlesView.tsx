@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Badge,
   Button,
@@ -16,7 +16,22 @@ import {
   inputClass,
   statusTone,
 } from "@/components/admin/studio-ui";
-import { DEFAULT_TAXONOMY, type ArticleListItem, type LibraryResponse, type StudioTaxonomy } from "@/components/admin/studio-types";
+import {
+  BulkActionsBar,
+  BulkConfirmDialog,
+  BulkResultNotice,
+  RowCheckbox,
+  useArticleSelection,
+  useSelectedTitles,
+} from "@/components/admin/BulkActions";
+import {
+  DEFAULT_TAXONOMY,
+  type ArticleListItem,
+  type BulkAction,
+  type BulkActionResponse,
+  type LibraryResponse,
+  type StudioTaxonomy,
+} from "@/components/admin/studio-types";
 
 type Filters = { search: string; editorialType: string; projectSection: string; magazineSubtype: string; status: string };
 
@@ -27,11 +42,14 @@ export function ArticlesView({
   onNewArticle,
   refreshKey,
   onTaxonomy,
+  onChanged,
 }: {
   onOpenArticle: (id: string) => void;
   onNewArticle: () => void;
   refreshKey: number;
   onTaxonomy: (taxonomy: StudioTaxonomy) => void;
+  /** Called after a bulk action actually changed something, so the dashboard can refresh. */
+  onChanged?: () => void;
 }) {
   const [library, setLibrary] = useState<LibraryResponse | null>(null);
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
@@ -40,6 +58,13 @@ export function ArticlesView({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const abortRef = useRef<AbortController | null>(null);
+
+  // Bulk action state
+  const [bulkAction, setBulkAction] = useState<BulkAction | "">("");
+  const [confirming, setConfirming] = useState(false);
+  const [applying, setApplying] = useState(false);
+  const [result, setResult] = useState<BulkActionResponse | null>(null);
+  const [bulkError, setBulkError] = useState("");
 
   const load = useCallback(async () => {
     abortRef.current?.abort();
@@ -79,8 +104,49 @@ export function ArticlesView({
   };
 
   const taxonomy = library?.taxonomy || DEFAULT_TAXONOMY;
-  const items: ArticleListItem[] = library?.items || [];
+  const items: ArticleListItem[] = useMemo(() => library?.items || [], [library]);
   const hasFilters = Object.values(filters).some(Boolean);
+
+  const visibleIds = useMemo(() => items.map((item) => item.id), [items]);
+  const selection = useArticleSelection(visibleIds);
+  const selectedTitles = useSelectedTitles(items, selection.selected);
+
+  const requestApply = () => {
+    if (!bulkAction || selection.count === 0) return;
+    setBulkError("");
+    setResult(null);
+    setConfirming(true);
+  };
+
+  const applyBulk = async () => {
+    if (!bulkAction) return;
+    setApplying(true);
+    setBulkError("");
+    try {
+      const response = await fetch("/api/studio/bulk", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: bulkAction, ids: [...selection.selected] }),
+      });
+      const payload = (await response.json().catch(() => null)) as BulkActionResponse | null;
+      if (!response.ok || !payload) {
+        throw new Error(payload?.error || "The bulk action could not be applied.");
+      }
+      setResult(payload);
+      setConfirming(false);
+      setBulkAction("");
+      selection.clear();
+      if (payload.applied > 0) {
+        onChanged?.();
+        await load();
+      }
+    } catch (applyError) {
+      setConfirming(false);
+      setBulkError(applyError instanceof Error ? applyError.message : "The bulk action could not be applied.");
+    } finally {
+      setApplying(false);
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -148,6 +214,14 @@ export function ArticlesView({
         </Notice>
       ) : null}
 
+      {bulkError ? (
+        <Notice tone="danger" role="alert" title="Bulk action failed">
+          {bulkError}
+        </Notice>
+      ) : null}
+
+      {result ? <BulkResultNotice response={result} onDismiss={() => setResult(null)} /> : null}
+
       <div className="border border-neutral-800 bg-neutral-900">
         {loading ? (
           <Spinner label="Loading articles" />
@@ -166,76 +240,110 @@ export function ArticlesView({
             }
           />
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[46rem] border-collapse text-left">
-              <thead>
-                <tr className="border-b border-neutral-800 text-[10px] uppercase tracking-widest text-neutral-500">
-                  <th scope="col" className="px-4 py-2.5 font-mono font-bold">Article</th>
-                  <th scope="col" className="px-3 py-2.5 font-mono font-bold">Category</th>
-                  <th scope="col" className="px-3 py-2.5 font-mono font-bold">Status</th>
-                  <th scope="col" className="px-3 py-2.5 font-mono font-bold">Date</th>
-                  <th scope="col" className="px-4 py-2.5 text-right font-mono font-bold">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((item) => (
-                  <tr key={item.id} className="border-b border-neutral-800/70 transition hover:bg-neutral-800/40">
-                    <td className="px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        <div className="relative h-11 w-16 shrink-0 overflow-hidden border border-neutral-800 bg-neutral-800">
-                          {item.featuredImage ? (
-                            <Image src={item.featuredImage} alt="" fill sizes="64px" unoptimized className="object-cover" />
-                          ) : (
-                            <span className="flex h-full w-full items-center justify-center text-neutral-600">
-                              <Icon name="image" className="h-4 w-4" />
-                            </span>
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <button
-                            type="button"
-                            onClick={() => onOpenArticle(item.id)}
-                            className="block max-w-[26rem] truncate text-left text-sm font-bold text-neutral-100 hover:underline"
-                          >
-                            {item.title}
-                          </button>
-                          <span className="block truncate font-mono text-[10px] text-neutral-500">/{item.slug || "untitled"}</span>
-                          {item.needsTaxonomyReview ? (
-                            <span className="mt-1 inline-block font-mono text-[9px] uppercase tracking-wider text-amber-400">Taxonomy review needed</span>
-                          ) : null}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-3 py-3 text-xs text-neutral-400">
-                      {item.editorialType || "Press"}
-                      {item.projectSection ? <span className="block text-[10px] text-neutral-600">{item.projectSection}</span> : null}
-                    </td>
-                    <td className="px-3 py-3">
-                      <Badge tone={statusTone(item.status)}>{item.status}</Badge>
-                    </td>
-                    <td className="px-3 py-3 font-mono text-[11px] text-neutral-400">{item.date ? item.date.slice(0, 10) : "—"}</td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex justify-end gap-1.5">
-                        <Button size="sm" onClick={() => onOpenArticle(item.id)}>
-                          Edit
-                        </Button>
-                        {item.status === "published" ? (
-                          <a
-                            href={`/${item.slug}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 border border-neutral-700 px-2 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-300 hover:border-white hover:text-white"
-                          >
-                            <Icon name="external" className="h-3 w-3" /> View
-                          </a>
-                        ) : null}
-                      </div>
-                    </td>
+          <>
+            <BulkActionsBar
+              count={selection.count}
+              action={bulkAction}
+              onActionChange={setBulkAction}
+              onApply={requestApply}
+              onClear={selection.clear}
+              busy={applying}
+            />
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[50rem] border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-neutral-800 text-[10px] uppercase tracking-widest text-neutral-500">
+                    <th scope="col" className="w-12 px-1 py-2.5">
+                      <RowCheckbox
+                        checked={selection.allSelected}
+                        indeterminate={selection.someSelected}
+                        onChange={selection.toggleAll}
+                        label={selection.allSelected ? "Deselect all articles on this page" : "Select all articles on this page"}
+                      />
+                    </th>
+                    <th scope="col" className="px-3 py-2.5 font-mono font-bold">Article</th>
+                    <th scope="col" className="px-3 py-2.5 font-mono font-bold">Category</th>
+                    <th scope="col" className="px-3 py-2.5 font-mono font-bold">Status</th>
+                    <th scope="col" className="px-3 py-2.5 font-mono font-bold">Date</th>
+                    <th scope="col" className="px-4 py-2.5 text-right font-mono font-bold">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {items.map((item) => {
+                    const isSelected = selection.selected.has(item.id);
+                    return (
+                      <tr
+                        key={item.id}
+                        className={cx(
+                          "border-b border-neutral-800/70 transition",
+                          isSelected ? "bg-neutral-800/70" : "hover:bg-neutral-800/40",
+                        )}
+                      >
+                        <td className="px-1 py-3">
+                          <RowCheckbox
+                            checked={isSelected}
+                            onChange={() => selection.toggle(item.id)}
+                            label={`Select ${item.title || "untitled article"}`}
+                          />
+                        </td>
+                        <td className="px-3 py-3">
+                          <div className="flex items-center gap-3">
+                            <div className="relative h-11 w-16 shrink-0 overflow-hidden border border-neutral-800 bg-neutral-800">
+                              {item.featuredImage ? (
+                                <Image src={item.featuredImage} alt="" fill sizes="64px" unoptimized className="object-cover" />
+                              ) : (
+                                <span className="flex h-full w-full items-center justify-center text-neutral-600">
+                                  <Icon name="image" className="h-4 w-4" />
+                                </span>
+                              )}
+                            </div>
+                            <div className="min-w-0">
+                              <button
+                                type="button"
+                                onClick={() => onOpenArticle(item.id)}
+                                className="block max-w-[26rem] truncate text-left text-sm font-bold text-neutral-100 hover:underline"
+                              >
+                                {item.title}
+                              </button>
+                              <span className="block truncate font-mono text-[10px] text-neutral-500">/{item.slug || "untitled"}</span>
+                              {item.needsTaxonomyReview ? (
+                                <span className="mt-1 inline-block font-mono text-[9px] uppercase tracking-wider text-amber-400">Taxonomy review needed</span>
+                              ) : null}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-3 py-3 text-xs text-neutral-400">
+                          {item.editorialType || "Press"}
+                          {item.projectSection ? <span className="block text-[10px] text-neutral-600">{item.projectSection}</span> : null}
+                        </td>
+                        <td className="px-3 py-3">
+                          <Badge tone={statusTone(item.status)}>{item.status}</Badge>
+                        </td>
+                        <td className="px-3 py-3 font-mono text-[11px] text-neutral-400">{item.date ? item.date.slice(0, 10) : "—"}</td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="flex justify-end gap-1.5">
+                            <Button size="sm" onClick={() => onOpenArticle(item.id)}>
+                              Edit
+                            </Button>
+                            {item.status === "published" ? (
+                              <a
+                                href={`/${item.slug}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 border border-neutral-700 px-2 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-300 hover:border-white hover:text-white"
+                              >
+                                <Icon name="external" className="h-3 w-3" /> View
+                              </a>
+                            ) : null}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
         {library && library.pagination.pageCount > 1 ? (
           <div className="flex items-center justify-between border-t border-neutral-800 px-4 py-3">
@@ -251,6 +359,22 @@ export function ArticlesView({
           </div>
         ) : null}
       </div>
+
+      {confirming && bulkAction ? (
+        <BulkConfirmDialog
+          action={bulkAction}
+          titles={selectedTitles}
+          busy={applying}
+          onCancel={() => setConfirming(false)}
+          onConfirm={() => void applyBulk()}
+        />
+      ) : null}
+
+      {selection.count > 0 ? (
+        <p className="sr-only" aria-live="polite">
+          {selection.count} article{selection.count === 1 ? "" : "s"} selected. Choose a bulk action and press Apply.
+        </p>
+      ) : null}
     </div>
   );
 }
