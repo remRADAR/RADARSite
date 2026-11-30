@@ -16,10 +16,11 @@ export function EventArchiveHero() {
       <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.logoFlow} aria-hidden="true">
         <Image
-          src="/api/brand/stayaktiv-logo"
+          src="/stayaktiv/stayaktiv-mark.webp"
           alt=""
-          fill
-          sizes="(min-width: 768px) 13rem, 36vw"
+          width={418}
+          height={445}
+          sizes="(min-width: 768px) 13rem, 34vw"
           className={styles.logoBase}
           priority
         />

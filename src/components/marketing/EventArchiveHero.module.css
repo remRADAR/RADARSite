@@ -71,11 +71,19 @@
   top: 2.25rem;
   left: 1.25rem;
   z-index: 3;
-  width: clamp(8.5rem, 36vw, 13rem);
-  aspect-ratio: 1 / 1;
+  width: clamp(8.5rem, 34vw, 13rem);
+  /* Match the committed mark (418 x 445) so the glow layers stay registered
+     to the letterforms at every breakpoint. The mark is served from our own
+     public assets rather than the R2 route: the bucket copy was a 186px
+     thumbnail, so Next upscaled it and the logo rendered soft/blurry. */
+  aspect-ratio: 418 / 445;
   pointer-events: none;
 }
 .logoBase {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: left top;
   animation: voltageFlicker 2.6s ease-in-out infinite;
@@ -94,8 +102,8 @@
   );
   background-size: 260% 100%;
   background-repeat: no-repeat;
-  -webkit-mask-image: url("/api/brand/stayaktiv-logo");
-  mask-image: url("/api/brand/stayaktiv-logo");
+  -webkit-mask-image: url("/stayaktiv/stayaktiv-mark.webp");
+  mask-image: url("/stayaktiv/stayaktiv-mark.webp");
   -webkit-mask-size: contain;
   mask-size: contain;
   -webkit-mask-position: left top;
