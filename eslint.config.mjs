@@ -1,10 +1,15 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import metadataRules from "./eslint-rules/no-theme-color-in-metadata.mjs";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    plugins: { metadata: metadataRules },
+    rules: { "metadata/no-theme-color-in-metadata": "error" },
+  },
   {
     files: ["src/components/marketing/KernLanyardPass.jsx"],
     // This imperative canvas renderer intentionally refreshes refs for its animation loop and JSX canvas targets.
