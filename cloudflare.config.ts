@@ -20,6 +20,7 @@ export default defineConfig({
     // as a Durable Object lifecycle tombstone. This retires the previously
     // deployed CacheMetadata namespace without reintroducing the class.
     exports: {
+      ...cache.exports,
       CacheMetadata: cfExports.durableObject({ state: "deleted" }),
     },
     name: "radarsite-staging",
