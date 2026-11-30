@@ -25,6 +25,7 @@ field. Its verified equivalent is a Durable Object lifecycle tombstone:
 import { exports as cfExports } from "cf/config";
 
 exports: {
+  ...cache.exports,
   CacheMetadata: cfExports.durableObject({ state: "deleted" }),
 },
 ```
