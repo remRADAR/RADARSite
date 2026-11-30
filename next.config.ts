@@ -125,6 +125,16 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/hero-new/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Public art and media are shipped by name and only change on a deliberate
+      // deploy, but Workers Assets defaulted them to `max-age=0, must-revalidate`,
+      // so every visit re-downloaded multi-megabyte posters, photos and hero
+      // video. These rules are declared after the blanket page rule so they win.
+      { source: "/motherland/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
+      { source: "/events/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
+      { source: "/editorial/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
+      { source: "/stayaktiv/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
+      { source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
+      { source: "/brand-ticker/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }] },
       // Social cards are immutable per article revision and are fetched by
       // crawlers in bursts. The blanket /api no-store rule above forced a full
