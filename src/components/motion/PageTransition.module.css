@@ -1,0 +1,88 @@
+/*
+ * LogoPreloader adaptation — CSS-driven so the curtain clears even before (or
+ * without) hydration. The Framer original (LogoPreloader-LQx6) holds a centred
+ * logo on a solid background, then lifts it out while the background fades; we
+ * keep that structure and add the requested quick, smooth spin.
+ *
+ * Timeline (total ~1.55s):
+ *   0.00–0.55s  mark settles in: rises, unwinds a quarter turn
+ *   0.55–0.95s  hold
+ *   0.95–1.35s  quick spin-and-out (180°, scale down, fade)
+ *   1.15–1.55s  background clears underneath
+ * After the animation the overlay is `visibility: hidden` and cannot trap the
+ * page — no JS required.
+ */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  /* Fixed dark backdrop, not var(--ink): the mark is light artwork, so it must
+     read on the curtain in both the light and dark site themes. */
+  background: #050505;
+  /* Decorative only: it must never intercept a click, even mid-fade. */
+  pointer-events: none;
+  animation: overlayClear 0.4s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
+}
+
+.curtainTop,
+.curtainBottom {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  background: #050505;
+}
+
+.curtainTop {
+  top: 0;
+}
+
+.curtainBottom {
+  bottom: 0;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 10;
+  width: clamp(9rem, 26vw, 15rem);
+  height: auto;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: logoInOut 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logoInOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(18px) scale(0.86) rotate(-90deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0) scale(1) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(0) scale(0.72) rotate(180deg);
+  }
+}
+
+@keyframes overlayClear {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Reduced motion: no spin, no hold — the curtain simply is not shown. */
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}
