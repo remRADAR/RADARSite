@@ -1,94 +1,91 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-
-const WORDMARK = "#stayAKTiV";
 
 /**
- * Framer Reveal Preloader adaptation (https://framer.com/m/Reveal-Preloader-6PIyjJ.js@k1tMg92ADf7ENZsUtzXb).
- * Keeps the letter-by-letter wordmark, underline, and split-curtain reveal,
- * using the site's existing GSAP runtime instead of a remote Framer dependency.
+ * LogoPreloader (https://framer.com/m/LogoPreloader-LQx6.js@GZIcrs0EE9lUY3jQTNPV)
+ * reimplemented without the Framer runtime: the mark rises in, holds for a
+ * beat, then lifts out while the field fades, and the overlay unmounts.
+ *
+ * The overlay is pointer-events-none from the first paint so it can never
+ * trap the page; the fail-safe timer removes it even if a transition stalls.
  */
+const HOLD_MS = 1600;
+const EXIT_MS = 700;
+const EASE = "cubic-bezier(.7,.2,.2,1)";
+
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const wordmarkRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const markRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const overlay = overlayRef.current;
-    const wordmark = wordmarkRef.current;
-    const content = contentRef.current;
-    if (!overlay || !wordmark || !content) return;
-
-    const topCurtain = overlay.querySelector<HTMLElement>("[data-preloader-top]");
-    const bottomCurtain = overlay.querySelector<HTMLElement>("[data-preloader-bottom]");
-    const letters = overlay.querySelectorAll<HTMLElement>("[data-preloader-letter]");
-    const underline = overlay.querySelector<HTMLElement>("[data-preloader-underline]");
-    if (!topCurtain || !bottomCurtain || !underline || letters.length === 0) return;
+    const mark = markRef.current;
+    if (!overlay || !mark) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) {
-      gsap.set(overlay, { display: "none" });
-      gsap.set(content, { autoAlpha: 1 });
+      overlay.style.display = "none";
       return;
     }
 
-    // Fail-safe: the overlay must never be able to trap the page. If the
-    // timeline has not finished for any reason (a thrown error, a stalled
-    // ticker, a background tab), reveal the content and drop the overlay.
-    const reveal = () => {
-      gsap.set(overlay, { display: "none" });
-      gsap.set(content, { autoAlpha: 1 });
-    };
-    const failSafe = window.setTimeout(reveal, 4000);
+    // Rise in on the next frame so the transition starts from the closed state.
+    const raf = requestAnimationFrame(() => {
+      mark.style.transform = "translateY(0)";
+      mark.style.opacity = "1";
+    });
 
-    const timeline = gsap.timeline({ onComplete: reveal });
-    timeline
-      .set(content, { autoAlpha: 0 })
-      .fromTo(
-        letters,
-        { autoAlpha: 0, y: 12 },
-        { autoAlpha: 1, y: 0, duration: 0.56, ease: "power3.out", stagger: 0.05 },
-      )
-      .fromTo(
-        underline,
-        { scaleX: 0 },
-        { scaleX: 1, duration: 0.62, ease: "power2.inOut" },
-        "-=0.08",
-      )
-      .to(wordmark, { autoAlpha: 0, duration: 0.32, ease: "power2.inOut" }, "+=0.35")
-      .to(topCurtain, { yPercent: -100, duration: 0.88, ease: "power3.inOut" }, "<")
-      .to(bottomCurtain, { yPercent: 100, duration: 0.88, ease: "power3.inOut" }, "<")
-      .to(content, { autoAlpha: 1, duration: 0.42, ease: "power2.out" }, "-=0.28")
-      .set(overlay, { display: "none" });
+    const exit = window.setTimeout(() => {
+      mark.style.transform = "translateY(-80px)";
+      mark.style.opacity = "0";
+      overlay.style.opacity = "0";
+    }, HOLD_MS);
+
+    const done = window.setTimeout(() => {
+      overlay.style.display = "none";
+    }, HOLD_MS + EXIT_MS);
 
     return () => {
-      window.clearTimeout(failSafe);
-      timeline.kill();
+      cancelAnimationFrame(raf);
+      window.clearTimeout(exit);
+      window.clearTimeout(done);
     };
   }, []);
 
   return (
     <>
-      <div ref={overlayRef} aria-hidden="true" className="fixed inset-0 z-[9999] overflow-hidden">
-        <div data-preloader-top className="absolute inset-x-0 top-0 h-1/2 bg-ink" />
-        <div data-preloader-bottom className="absolute inset-x-0 bottom-0 h-1/2 bg-ink" />
+      <div
+        ref={overlayRef}
+        role="status"
+        aria-label="Loading"
+        className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center bg-background"
+        style={{ transition: `opacity ${EXIT_MS}ms ${EASE}` }}
+      >
         <div
-          ref={wordmarkRef}
-          className="absolute left-1/2 top-1/2 z-10 inline-flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 whitespace-nowrap"
+          ref={markRef}
+          className="flex flex-col items-center gap-5"
+          style={{
+            transform: "translateY(80px)",
+            opacity: 0,
+            transition: `transform 700ms ${EASE}, opacity 700ms ${EASE}`,
+            willChange: "transform, opacity",
+          }}
         >
-          <div className="font-sans text-[clamp(1.5rem,5.5vw,3.75rem)] font-extrabold leading-none tracking-[0.055em] text-paper">
-            {Array.from(WORDMARK).map((letter, index) => (
-              <span data-preloader-letter key={`${letter}-${index}`} className="inline-block">
-                {letter}
-              </span>
-            ))}
-          </div>
-          <span data-preloader-underline className="block h-[2px] w-full origin-left bg-flare" />
+          <Image
+            src="/stayaktiv/stayaktiv-mark.webp"
+            alt="stayAKTiV"
+            width={418}
+            height={445}
+            priority
+            className="h-auto w-[clamp(8rem,26vw,12rem)] object-contain"
+          />
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.42em] text-foreground/55">
+            Loading
+          </span>
         </div>
       </div>
-      <div ref={contentRef}>{children}</div>
+      {children}
     </>
   );
 }
