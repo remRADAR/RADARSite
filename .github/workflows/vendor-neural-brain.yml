@@ -1,0 +1,96 @@
+name: Apply podcast NeuralBrain change
+
+# One-off. The change touches 27 files (15 text edits, 12 binary asset
+# deletions, two vendored JS modules totalling 264 KB), too large for the
+# contents API. Applies the reviewed patch, vendors NeuralBrain from the
+# Framer CDN, verifies, and commits to this branch.
+#
+# Loop guard: runs only while the vendored mesh data is absent, so the commit
+# it pushes does not retrigger it. Removed once the branch is merged.
+
+on:
+  push:
+    branches: [feat/podcast-neural-brain]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    if: ${{ hashFiles('src/components/marketing/neural-brain/brainData.js') == '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/podcast-neural-brain
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Apply patch and vendor NeuralBrain
+        run: |
+          set -euo pipefail
+          B=https://static.teamily.ai/sites/1e9e9069-bab0-4c88-bbab-793daf75ea0d/documents/podcast-neural-brain
+          curl -fsSL --retry 3 "$B/change.patch" -o /tmp/change.patch
+          curl -fsSL --retry 3 "$B/deletes.txt"   -o /tmp/deletes.txt
+          echo "patch: $(wc -c < /tmp/change.patch) bytes"
+          git apply --verbose --whitespace=nowarn /tmp/change.patch
+          while IFS= read -r f; do
+            if [ -n "$f" ]; then git rm -f --quiet "$f"; fi
+          done < /tmp/deletes.txt
+          D=src/components/marketing/neural-brain
+          mkdir -p "$D"
+          M=https://framerusercontent.com/modules/JVMmym8aZWgEpIGypowU/dZBfieHBLCQvZdQ9YpK1
+          curl -fsSL --retry 3 "$M/NeuralBrain.js" -o /tmp/nb.js
+          curl -fsSL --retry 3 "$M/brainData.js"  -o /tmp/bd.js
+          echo "NeuralBrain.js: $(wc -c < /tmp/nb.js) bytes"
+          echo "brainData.js:   $(wc -c < /tmp/bd.js) bytes"
+          grep -q addPropertyControls /tmp/nb.js
+          grep -q brainMeshVertices   /tmp/bd.js
+          # Swap the Framer runtime for the local shim and point the mesh at the
+          # colocated copy, so nothing is fetched from framer.com at run time.
+          sed -i 's#from"framer"#from"./framerShim.js"#g' /tmp/nb.js
+          sed -i "s#$M/brainData.js#./brainData.js#g" /tmp/nb.js
+          { echo '// @ts-nocheck'; cat /tmp/nb.js; } > "$D/NeuralBrainCore.js"
+          cp /tmp/bd.js "$D/brainData.js"
+          echo '--- resolved imports ---'
+          grep -oE 'from"[^"]+"' "$D/NeuralBrainCore.js" | sort -u
+          ! grep -q 'framerusercontent.com' "$D/NeuralBrainCore.js"
+          echo '--- changed files ---'
+          git status --porcelain | head -40
+
+      - name: Typecheck, lint, build
+        run: |
+          set -euo pipefail
+          node --version
+          npm ci
+          npx tsc --noEmit
+          npx eslint
+          npm run build
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Teamily Agent"
+          git config user.email "agent@teamily.ai"
+          git add -A
+          git diff --cached --stat
+          git commit -m "feat(podcast): replace baby opener with NeuralBrain, drop eye frame, single-line text
+
+Frame 1: the baby photograph and every beat hanging off it are gone. In their
+place is the supplied NeuralBrain component, vendored off the Framer runtime:
+the framer import points at a local shim and the mesh data is bundled locally
+rather than fetched from framerusercontent.com. Rendering logic is unmodified.
+
+Frame 2: the black screen carrying the animated logotype is removed together
+with the scroll-snap wrapper that reserved a viewport for it, so the space it
+leaves is closed rather than merely emptied.
+
+Text: every label is single-line (nowrap, clamp type sized to fit the longest
+string at 320px). The three section titles lose their br. Two prose blocks stay
+wrappable on purpose, since a sentence cannot hold one line in a narrow column.
+
+The retired baby, logotype and banner assets are deleted."
+          git push
