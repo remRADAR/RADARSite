@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <title>Offline — remRADAR</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100%;
+        padding: 24px;
+        background: #050505;
+        color: #f5f5f5;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        text-align: center;
+      }
+      main { max-width: 30rem; }
+      .mark {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #ff3b00;
+      }
+      h1 { margin: 1rem 0 0.5rem; font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.1; }
+      p { margin: 0.5rem 0 0; color: #b8b8b8; line-height: 1.6; }
+      a.retry {
+        display: inline-block;
+        margin-top: 1.75rem;
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        background: #ff3b00;
+        color: #0a0a0a;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      a.retry:focus-visible { outline: 2px solid #ff3b00; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="mark">remRADAR</p>
+      <h1>You&rsquo;re offline</h1>
+      <p>The app couldn&rsquo;t reach the network. Your connection may have dropped &mdash; reconnect and try again.</p>
+      <a class="retry" href="/">Try again</a>
+    </main>
+  </body>
+</html>

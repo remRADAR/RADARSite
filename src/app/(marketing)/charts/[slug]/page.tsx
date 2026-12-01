@@ -5,8 +5,13 @@ import {
   getNextPaperChart,
   getPaperChart,
   getPaperChartSlugs,
+  resolvePaperCharts,
 } from "@/lib/charts/paper-charts";
 import { buildPageMetadata } from "@/lib/seo";
+
+// The featured image is the playlist's live Spotify cover, so the page
+// revalidates hourly to follow a cover change without a redeploy.
+export const revalidate = 3600;
 
 export const dynamicParams = false;
 
@@ -33,7 +38,8 @@ export async function generateMetadata({ params }: ChartPageProps): Promise<Meta
 
 export default async function ChartPage({ params }: ChartPageProps) {
   const { slug } = await params;
-  const chart = getPaperChart(slug);
+  const charts = await resolvePaperCharts();
+  const chart = charts.find((entry) => entry.slug === slug);
   if (!chart) notFound();
 
   const next = getNextPaperChart(slug);
