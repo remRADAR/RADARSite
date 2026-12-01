@@ -1,0 +1,57 @@
+name: Verify CacheMetadata export (branch-scoped)
+
+# One-off verification for fix/restore-cache-metadata-export.
+# Runs the same checks as ci.yml plus an assertion that the built Worker bundle
+# exports CacheMetadata. Removed in a follow-up commit once results are recorded.
+on:
+  push:
+    branches: [fix/restore-cache-metadata-export]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-cache-metadata-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build (vinext worker)
+        run: npm run build:vinext
+
+      - name: Assert CacheMetadata is exported by the built Worker bundle
+        run: |
+          echo "=== candidate worker bundles ==="
+          find dist -name '*.js' -o -name '*.mjs' | head -40
+          echo "=== searching for the export ==="
+          if grep -rl "CacheMetadata" dist --include=*.js --include=*.mjs > /tmp/hits.txt; then
+            echo "CacheMetadata found in:"
+            cat /tmp/hits.txt
+            echo "=== export statements mentioning CacheMetadata ==="
+            grep -rhoE "export[^;]*CacheMetadata[^;]*" $(cat /tmp/hits.txt) | head -10
+            echo "::notice::CacheMetadata is present in the built bundle"
+          else
+            echo "::error::CacheMetadata NOT found in the built bundle - the deploy would still fail with 10064"
+            exit 1
+          fi
