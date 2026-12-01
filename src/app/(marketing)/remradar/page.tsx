@@ -129,7 +129,7 @@ export default function RemRadarPage() {
             >
               FROM FIRST SIGNAL TO LASTING SUPPORT.
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed texd-muted-foreground md:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
               REM describes its work as a connected path for emerging artists—from discovery and
               identity through distribution, community, and sustainable growth.
             </p>
