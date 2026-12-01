@@ -1,5 +1,8 @@
 name: Push charts branch (one-off)
-on: workflow_dispatch
+on:
+  push:
+    branches: [chore/push-charts-branch]
+  workflow_dispatch:
 
 permissions:
   contents: write
