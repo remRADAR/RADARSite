@@ -77,20 +77,5 @@ jobs:
           git config user.email "agent@teamily.ai"
           git add -A
           git diff --cached --stat
-          git commit -m "feat(podcast): replace baby opener with NeuralBrain, drop eye frame, single-line text
-
-Frame 1: the baby photograph and every beat hanging off it are gone. In their
-place is the supplied NeuralBrain component, vendored off the Framer runtime:
-the framer import points at a local shim and the mesh data is bundled locally
-rather than fetched from framerusercontent.com. Rendering logic is unmodified.
-
-Frame 2: the black screen carrying the animated logotype is removed together
-with the scroll-snap wrapper that reserved a viewport for it, so the space it
-leaves is closed rather than merely emptied.
-
-Text: every label is single-line (nowrap, clamp type sized to fit the longest
-string at 320px). The three section titles lose their br. Two prose blocks stay
-wrappable on purpose, since a sentence cannot hold one line in a narrow column.
-
-The retired baby, logotype and banner assets are deleted."
+          git commit -m "feat(podcast): replace baby opener with NeuralBrain, drop eye frame, single-line text"
           git push
