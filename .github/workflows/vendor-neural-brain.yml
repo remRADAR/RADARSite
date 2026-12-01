@@ -43,9 +43,11 @@ jobs:
         run: |
           set -euo pipefail
           D=src/components/marketing/neural-brain
-          M=https://framerusercontent.com/modules/JVMmym8aZWgEpIGypowU/dZBfieHBLCQvZdQ9YpK1
-          curl -fsSL --retry 3 "$M/NeuralBrain.js" -o /tmp/nb.js
-          curl -fsSL --retry 3 "$M/brainData.js"  -o /tmp/bd.js
+          # The module entry the brief points at, and the mesh module it imports.
+          NB="https://framer.com/m/NeuralBrain-M6iuCB.js@dZBfieHBLCQvZdQ9YpK1"
+          BD="https://framerusercontent.com/modules/fmnchDyEyyJfGoPHx52T/12jiFm4YE8RFryFXgUNK/brainData.js"
+          curl -fsSL --retry 3 "$NB" -o /tmp/nb.js
+          curl -fsSL --retry 3 "$BD" -o /tmp/bd.js
           echo "NeuralBrain.js: $(wc -c < /tmp/nb.js) bytes"
           echo "brainData.js:   $(wc -c < /tmp/bd.js) bytes"
           grep -q addPropertyControls /tmp/nb.js
@@ -53,7 +55,7 @@ jobs:
           # Swap the Framer runtime for the local shim and point the mesh at the
           # colocated copy, so nothing is fetched from framer.com at run time.
           sed -i 's#from"framer"#from"./framerShim.js"#g' /tmp/nb.js
-          sed -i "s#$M/brainData.js#./brainData.js#g" /tmp/nb.js
+          sed -i "s#$BD#./brainData.js#g" /tmp/nb.js
           { echo '// @ts-nocheck'; cat /tmp/nb.js; } > "$D/NeuralBrainCore.js"
           cp /tmp/bd.js "$D/brainData.js"
           echo '--- resolved imports ---'
