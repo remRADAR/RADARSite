@@ -46,6 +46,6 @@ const eslintConfig = defineConfig(
     "test-results/**",
     "playwright-report/**",
   ]),
-]);
+);
 
 export default eslintConfig;
