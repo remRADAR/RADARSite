@@ -42,10 +42,11 @@ jobs:
 
       - name: Assert CacheMetadata is exported by the built Worker bundle
         run: |
-          echo "=== candidate worker bundles ==="
-          find dist -name '*.js' -o -name '*.mjs' | head -40
+          OUT=.cloudflare/output
+          echo "=== worker entry files ==="
+          find "$OUT" -name 'index.js' -path '*bundle*' | head -20
           echo "=== searching for the export ==="
-          if grep -rl "CacheMetadata" dist --include=*.js --include=*.mjs > /tmp/hits.txt; then
+          if grep -rl "CacheMetadata" "$OUT" --include=*.js > /tmp/hits.txt; then
             echo "CacheMetadata found in:"
             cat /tmp/hits.txt
             echo "=== export statements mentioning CacheMetadata ==="
