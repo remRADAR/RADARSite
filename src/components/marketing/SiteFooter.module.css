@@ -14,12 +14,42 @@
  * and the four local-time phases are visible again.
  */
 .footer {
-  /* Mode-aware: the Living Sky is graded per local time, but the surface it
-     sits on must still follow the site's dark/bright order. A hardcoded
-     #06080d left a black slab under a light-mode page. */
-  background-color: var(--footer-surface, #06080d);
+  /* The footer has its own design: a fixed dark photographic surface carrying
+     the Living Sky. Its contrast veil (.scrim in LivingSky.module.css) is a
+     fixed dark gradient in every phase, so the footer is ALWAYS a dark field —
+     a light-mode page must not flip it to a pale slab. */
+  background-color: #06080d;
+
+  /* Pin the whole colour set here rather than letting the footer inherit the
+     document's theme tokens.
+
+     The footer's children paint with .text-paper / .border-paper /
+     .text-muted-foreground. globals.css resolves those through --ink, and
+     light mode flips --ink to near-black. On a footer that is always dark,
+     that turned the marquee, every index heading, the rule lines and the
+     social icons black-on-black — invisible in bright mode.
+
+     Re-declaring the DARK values makes the footer mode-independent: it reads
+     identically in dark and bright, which is what "fixed white" means here.
+     LivingSky keys off none of these tokens and SocialLogoCarousel consumes
+     --ink/--flare, so both keep working unchanged. */
+  --paper: #050505;
+  --ink: #f7f7f2;
+  --flare: #ffffff;
+  --flare-foreground: #050505;
+  --muted-foreground: color-mix(in oklch, #f7f7f2 65%, transparent);
+  --border: #f7f7f2;
 }
 
-:global(:root.theme-light) .footer {
-  --footer-surface: #eceae2;
+/*
+ * Hover affordance.
+ *
+ * The links used `hover:text-flare`. With --flare pinned to white (the footer
+ * is fixed white by design) a colour change is now invisible, so the footer
+ * keeps its feedback as a small opacity step instead. Colour stays white; only
+ * its density changes.
+ */
+.footer a:hover,
+.footer a:focus-visible {
+  opacity: 0.72;
 }
