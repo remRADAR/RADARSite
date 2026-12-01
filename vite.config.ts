@@ -15,52 +15,11 @@ import { workersCacheCdnAdapter } from "@vinext/cloudflare/cache/workers-cache-c
 //
 // Workers Cache has no rows_written budget, so this configuration cannot
 // exhaust the account-wide quota. See docs/durable-objects-quota-fix-2026-11-29.md.
-//
-// The "CacheMetadata" Durable Object class is still live on the deployed
-// Worker from the previous Response Store configuration. Cloudflare refuses a
-// deploy whose uploaded code no longer exports a class that existing Durable
-// Objects depend on (error 10064 / config_export_not_in_code). The old
-// responseStoreAdapter injected `export { CacheMetadata, ... }` into the host
-// entry; workersCacheCdnAdapter does not. We re-add that single export here so
-// the bundle keeps exporting the class while the cache path itself stays on
-// Workers Cache. The class is never invoked by the new cache path.
-const CLOUDFLARE_WORKER_ENTRY_ID = "virtual:cloudflare/worker-entry";
-const CACHE_METADATA_EXPORT =
-  'export { CacheMetadata } from "@cloudflare/workers-response-store/service";';
-
-type HostEntryTransformArgs = { code: string; id: string };
-type HostEntryTransform = (args: HostEntryTransformArgs) => string | null;
-type CdnAdapterOutput = {
-  transformHostEntry?: HostEntryTransform;
-  [key: string]: unknown;
-};
-
-function withCacheMetadataExport<T extends { output: CdnAdapterOutput }>(
-  adapter: T,
-): T {
-  const output = adapter.output;
-  const baseTransform = output.transformHostEntry;
-
-  return {
-    ...adapter,
-    output: {
-      ...output,
-      transformHostEntry(args: HostEntryTransformArgs) {
-        const base = baseTransform ? baseTransform(args) : null;
-        const id = args.id.charCodeAt(0) === 0 ? args.id.slice(1) : args.id;
-        if (id !== CLOUDFLARE_WORKER_ENTRY_ID) return base;
-        const code = base ?? args.code;
-        return `${code}\n${CACHE_METADATA_EXPORT}\n`;
-      },
-    },
-  };
-}
-
 export default defineConfig({
   plugins: [
     vinext({
       cache: {
-        cdn: withCacheMetadataExport(workersCacheCdnAdapter()),
+        cdn: workersCacheCdnAdapter(),
       },
     }),
     cloudflare({
