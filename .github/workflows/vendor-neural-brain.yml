@@ -43,13 +43,16 @@ jobs:
         run: |
           set -euo pipefail
           D=src/components/marketing/neural-brain
-          # The module entry the brief points at, and the mesh module it imports.
-          NB="https://framer.com/m/NeuralBrain-M6iuCB.js@dZBfieHBLCQvZdQ9YpK1"
+          # framer.com/m/<name>.js@<hash> is only a redirect stub; the real
+          # module lives on framerusercontent. brainData is imported by it.
+          NB="https://framerusercontent.com/modules/JVMmym8aZWgEpIGypowU/dZBfieHBLCQvZdQ9YpK1/NeuralBrain.js"
           BD="https://framerusercontent.com/modules/fmnchDyEyyJfGoPHx52T/12jiFm4YE8RFryFXgUNK/brainData.js"
           curl -fsSL --retry 3 "$NB" -o /tmp/nb.js
           curl -fsSL --retry 3 "$BD" -o /tmp/bd.js
           echo "NeuralBrain.js: $(wc -c < /tmp/nb.js) bytes"
           echo "brainData.js:   $(wc -c < /tmp/bd.js) bytes"
+          # Guard against a redirect stub or an HTML error page being committed.
+          test "$(wc -c < /tmp/nb.js)" -gt 20000
           grep -q addPropertyControls /tmp/nb.js
           grep -q brainMeshVertices   /tmp/bd.js
           # Swap the Framer runtime for the local shim and point the mesh at the
