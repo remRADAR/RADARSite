@@ -1,0 +1,54 @@
+name: Vendor Framer component (one-off)
+on:
+  push:
+    branches: [feat/charts-crumpled-paper]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Skip if already vendored
+        id: check
+        run: |
+          if [ -s src/components/charts/framer/CrumpledPaperReveal.js ]; then
+            echo "already present"; echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Fetch and rewrite imports
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          mkdir -p src/components/charts/framer
+          curl -fsSL -o src/components/charts/framer/CrumpledPaperReveal.js "https://framerusercontent.com/modules/KGCdRVoz6YBrYGFTzraT/3Feb9oTfiWDzXiRce7c4/CrumpledPaperReveal.js"
+          wc -c src/components/charts/framer/CrumpledPaperReveal.js
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path("src/components/charts/framer/CrumpledPaperReveal.js")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace('from"framer"', 'from"./framer-shim"')
+          s = s.replace('from"framer-motion"', 'from"./framer-motion-shim"')
+          p.write_text(s, encoding="utf-8")
+          print("framer shim:", s.count('from"./framer-shim"'))
+          print("motion shim:", s.count('from"./framer-motion-shim"'))
+          PYEOF
+
+      - name: Commit
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          git config user.name "remRADAR"
+          git config user.email "mail@radarcharts.net"
+          git add src/components/charts/framer/CrumpledPaperReveal.js
+          git commit -m "feat(charts): vendor the Framer CrumpledPaperReveal component"
+          git push origin HEAD:feat/charts-crumpled-paper
