@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import Image from "next/image";
 import { HeroCinematic } from "./HeroCinematic";
 import { getActiveHeroSlides, heroConfig } from "@/lib/radar-content";
 import styles from "./EventArchiveHero.module.css";
@@ -15,17 +14,21 @@ export function EventArchiveHero() {
       </div>
       <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.logoFlow} aria-hidden="true">
-        <Image
-          src="/stayaktiv/stayaktiv-mark.webp"
+        {/* The animated STAY AKTIV mark. A plain <img> on purpose: next/image
+            would re-encode the GIF through the optimiser and flatten it to a
+            single frame, killing the animation. The GIF carries its own alpha,
+            so it sits on the hero with no background box. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/brand/stayaktiv-mark.gif"
           alt=""
-          width={418}
-          height={445}
-          sizes="(min-width: 768px) 13rem, 34vw"
+          width={384}
+          height={384}
           className={styles.logoBase}
-          priority
+          decoding="async"
+          loading="eager"
+          draggable={false}
         />
-        <span className={styles.logoCurrentUnder} />
-        <span className={styles.logoCurrent} />
       </div>
       <div className={styles.copy}>
         <p className={styles.eyebrow}>(stayAKTiV / Events)</p>
