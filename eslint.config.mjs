@@ -3,7 +3,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import metadataRules from "./eslint-rules/no-theme-color-in-metadata.mjs";
 
-const eslintConfig = defineConfig([
+const eslintConfig = defineConfig(
   ...nextVitals,
   ...nextTs,
   {
@@ -26,6 +26,14 @@ const eslintConfig = defineConfig([
       "react-hooks/refs": "off",
       "@typescript-eslint/no-unused-vars": "off",
     },
+  },
+  {
+    // Vendored third-party build, not our source: the Framer CrumpledPaperReveal
+    // module is shipped minified by Framer and is consumed as-is (its only edit is
+    // rewriting two imports to local shims). It fails several rules that are
+    // meaningless for generated code — notably react-hooks/refs for its WebGL
+    // engine — so lint the directory containing the shims but not the bundle.
+    ignores: ["src/components/charts/framer/CrumpledPaperReveal.js"],
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([
