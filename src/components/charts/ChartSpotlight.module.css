@@ -1,0 +1,180 @@
+/* Horizontal spotlight carousel on a chart page. */
+
+.spotlight {
+  --spot-accent: #b7ff00;
+  border-top: 1px solid color-mix(in srgb, var(--ink, #0a0a0a) 16%, transparent);
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.head {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.kicker {
+  font: 700 0.62rem/1.4 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.2em;
+  margin: 0 0 0.4rem;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.controls {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.counter {
+  font: 700 0.7rem/1 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.12em;
+  margin-right: 0.5rem;
+  opacity: 0.6;
+}
+
+.arrow {
+  align-items: center;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--ink, #0a0a0a) 24%, transparent);
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1rem;
+  height: 2.5rem;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  width: 2.5rem;
+}
+
+.arrow:hover:not(:disabled),
+.arrow:focus-visible:not(:disabled) {
+  background: color-mix(in srgb, var(--spot-accent) 22%, transparent);
+  border-color: var(--spot-accent);
+}
+
+.arrow:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.track {
+  display: flex;
+  gap: clamp(0.85rem, 1.6vw, 1.25rem);
+  list-style: none;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 0 0 0.75rem;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--spot-accent);
+  outline-offset: 4px;
+}
+
+.card {
+  flex: 0 0 clamp(15rem, 30vw, 21rem);
+  scroll-snap-align: start;
+}
+
+.cardLink {
+  background: color-mix(in srgb, var(--ink, #0a0a0a) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink, #0a0a0a) 14%, transparent);
+  border-radius: 4px;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  min-height: 13rem;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cardLink:hover,
+.cardLink:focus-visible {
+  background: color-mix(in srgb, var(--spot-accent) 10%, transparent);
+  border-color: var(--spot-accent);
+  transform: translateY(-2px);
+}
+
+.cardLabel {
+  font: 700 0.6rem/1.4 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.18em;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.cardTitle {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.cardCaption {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.cardCta {
+  font: 700 0.66rem/1 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.12em;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  text-transform: uppercase;
+}
+
+.dots {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.dot,
+.dotActive {
+  background: color-mix(in srgb, var(--ink, #0a0a0a) 22%, transparent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  height: 0.4rem;
+  padding: 0;
+  transition: background-color 0.2s ease, width 0.2s ease;
+  width: 0.4rem;
+}
+
+.dotActive {
+  background: var(--spot-accent);
+  width: 1.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+  .cardLink {
+    transition: none;
+  }
+  .cardLink:hover,
+  .cardLink:focus-visible {
+    transform: none;
+  }
+}
