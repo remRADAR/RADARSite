@@ -7,6 +7,7 @@ import { FaLinkedinIn } from "react-icons/fa6";
 import { SiFacebook, SiInstagram, SiThreads, SiTiktok, SiX, SiYoutube } from "react-icons/si";
 import { Link2 } from "lucide-react";
 import { Marquee } from "@/components/motion/Marquee";
+import styles from "./SiteFooter.module.css";
 import { LivingSky } from "./LivingSky";
 import { SocialLogoCarousel } from "./SocialLogoCarousel";
 import { RADARME_URL } from "@/lib/ia-content";
@@ -133,7 +134,7 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="on-dark relative isolate overflow-hidden bg-ink text-paper">
+    <footer className={`on-dark relative isolate overflow-hidden text-paper ${styles.footer}`}>
       <LivingSky />
       <div className="overflow-hidden border-b-2 border-paper py-6">
         <Marquee durationSeconds={24}>
