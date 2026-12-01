@@ -17,19 +17,31 @@ permissions:
 
 jobs:
   apply:
-    if: ${{ hashFiles('src/components/marketing/neural-brain/brainData.js') == '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: feat/podcast-neural-brain
 
+      # Loop guard: once the vendored mesh data is in the tree the work is done,
+      # so the commit this job pushes does not retrigger it.
+      - name: Check whether already applied
+        id: guard
+        run: |
+          if [ -f src/components/marketing/neural-brain/brainData.js ]; then
+            echo "applied=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "applied=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.guard.outputs.applied == 'false'
         with:
           node-version: 22
           cache: npm
 
       - name: Apply patch and vendor NeuralBrain
+        if: steps.guard.outputs.applied == 'false'
         run: |
           set -euo pipefail
           B=https://static.teamily.ai/sites/1e9e9069-bab0-4c88-bbab-793daf75ea0d/documents/podcast-neural-brain
@@ -62,6 +74,7 @@ jobs:
           git status --porcelain | head -40
 
       - name: Typecheck, lint, build
+        if: steps.guard.outputs.applied == 'false'
         run: |
           set -euo pipefail
           node --version
@@ -71,6 +84,7 @@ jobs:
           npm run build
 
       - name: Commit and push
+        if: steps.guard.outputs.applied == 'false'
         run: |
           set -euo pipefail
           git config user.name "Teamily Agent"
