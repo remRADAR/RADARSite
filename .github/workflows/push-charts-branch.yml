@@ -1,4 +1,4 @@
-name: Push charts branch (one-off)
+name: Bootstrap charts branch (one-off)
 on:
   push:
     branches: [chore/push-charts-branch]
@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 jobs:
-  push:
+  bootstrap:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -16,13 +16,63 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch bundle and push branch
+      - name: Materialise charts source
         run: |
           set -euo pipefail
-          curl -fsSL -o /tmp/charts.bundle "https://static.teamily.ai/files/a0cc8b4a-31df-4483-b746-e874acff2847/charts.bundle"
-          ls -l /tmp/charts.bundle
-          git bundle verify /tmp/charts.bundle
-          git fetch /tmp/charts.bundle feat/charts-crumpled-paper:refs/remotes/bundle/charts
-          git push origin refs/remotes/bundle/charts:refs/heads/feat/charts-crumpled-paper
-          echo "pushed:"
-          git rev-parse refs/remotes/bundle/charts
+          cat > /tmp/src.b64 <<'B64EOF'
+PLACEHOLDER
+B64EOF
+          tr -d ' \n\r\t' < /tmp/src.b64 | base64 -d > /tmp/charts-src.tgz
+          tar -tzf /tmp/charts-src.tgz | head -30
+          tar -xzf /tmp/charts-src.tgz -C .
+          echo '--- extracted ---'
+          ls -la src/components/charts src/components/charts/framer
+
+      - name: Vendor the Framer component
+        run: |
+          set -euo pipefail
+          mkdir -p src/components/charts/framer
+          curl -fsSL -o src/components/charts/framer/CrumpledPaperReveal.js 'https://framerusercontent.com/modules/KGCdRVoz6YBrYGFTzraT/3Feb9oTfiWDzXiRce7c4/CrumpledPaperReveal.js'
+          wc -c src/components/charts/framer/CrumpledPaperReveal.js
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path('src/components/charts/framer/CrumpledPaperReveal.js')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace('from"framer"', 'from"./framer-shim"')
+          s = s.replace('from"framer-motion"', 'from"./framer-motion-shim"')
+          p.write_text(s, encoding='utf-8')
+          print('framer shim:', s.count('from"./framer-shim"'))
+          print('motion shim:', s.count('from"./framer-motion-shim"'))
+          PYEOF
+
+      - name: Remove the old charts build
+        run: |
+          set -euo pipefail
+          git rm -r --quiet 'src/app/(marketing)/radarmusic/charts' || true
+          git rm --quiet src/components/marketing/RadarChartsExperience.tsx || true
+          git rm --quiet src/components/marketing/RadarChartsExperience.module.css || true
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'remRADAR'
+          git config user.email 'mail@radarcharts.net'
+          git checkout -B feat/charts-crumpled-paper
+          git add -A
+          cat > /tmp/msg.txt <<'MSGEOF'
+feat(charts): replace /charts with crumpled-paper index and per-chart pages
+
+Rebuild the charts page around the Framer CrumpledPaperReveal component.
+
+- Vendor CrumpledPaperReveal.js with local shims for the two Framer runtime
+  imports (framer, framer-motion), so no new dependencies are added.
+- /charts: one crumpled paper per official RADAR chart, each linking to its
+  own page and carrying the chart title and an image placeholder.
+- /charts/[slug]: title, featured image spot, pod player, story highlights,
+  and a horizontal spotlight carousel of chart embeds.
+- Remove the old single-frame dashboard and redirect /radarmusic/charts.
+MSGEOF
+          git commit -F /tmp/msg.txt
+          git push origin feat/charts-crumpled-paper
+          echo 'pushed:'
+          git rev-parse HEAD
