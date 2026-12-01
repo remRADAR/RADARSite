@@ -180,7 +180,7 @@ export function SocialLogoCarousel({
               tabIndex={decorative ? -1 : undefined}
               title={decorative ? undefined : label}
               data-logo-carousel-item
-              className="absolute left-0 top-1/2 flex items-center justify-center border-2 border-paper text-paper outline-offset-4 transition-colors hover:bg-flare hover:text-flare-foreground focus-visible:bg-flare focus-visible:text-flare-foreground"
+              className="absolute left-0 top-1/2 flex items-center justify-center text-paper outline-offset-4 transition-colors hover:text-flare focus-visible:text-flare"
               style={{
                 width: ITEM_SIZE,
                 height: ITEM_SIZE,
