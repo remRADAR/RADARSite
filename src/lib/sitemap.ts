@@ -8,17 +8,13 @@ import { getTrackStories } from "@/lib/track-story";
 import { buildReleaseSitemapEntries } from "@/lib/release-sitemap";
 export const revalidate = 3600;
 
-// These CMS rows were previously present in the runtime feed but resolved to
-// 404, so they were hidden from discovery. All three now return HTTP 200, so
-// the exclusion is stale and they are back in the sitemap. Keep this set for
-// genuinely broken records only.
 export const SITEMAP_EXCLUDED_ARTICLE_SLUGS = new Set<string>([]);
 
 export async function generateSitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await readContent();
   const { articles, artists, events, magazine, releases } = content;
   const tracks = getTrackStories(content);
-  const routes = ["/", "/radarmusic", "/releases", "/radarmusic/artists", "/radarmusic/releases", "/radarmusic/tracks", "/radarmusic/charts", "/radarmusic/podcast", "/radarmusic/legacies", "/playlists", "/ontheradar", "/ontheradar/articles", "/ontheradar/magazine", "/stayaktiv", "/omajiverse", "/work", "/about", "/remradar", "/about/ecosystem", "/motherland", "/privacy", "/terms"];
+  const routes = ["/", "/radarmusic", "/releases", "/radarmusic/artists", "/radarmusic/releases", "/radarmusic/tracks", "/charts", "/radarmusic/podcast", "/radarmusic/legacies", "/playlists", "/ontheradar", "/ontheradar/articles", "/ontheradar/magazine", "/stayaktiv", "/omajiverse", "/work", "/about", "/remradar", "/about/ecosystem", "/motherland", "/privacy", "/terms"];
   const date = (item: unknown) => {
     const record = item && typeof item === "object" ? item as Record<string, unknown> : {};
     const raw = record.updatedAt || record.sourceModifiedAt || record.modifiedAt || record.publishedAt;
@@ -40,9 +36,6 @@ export async function generateSitemap(): Promise<MetadataRoute.Sitemap> {
     const total = pageCount(articles.filter((article) => articleCategories(article).some((value) => value.toLowerCase() === label.toLowerCase())).length);
     return Array.from({ length: total }, (_, index) => entry(`/ontheradar/articles/category/${categorySlug(label)}/page/${index + 1}`));
   });
-  // Every published release link gets its own entry, generated from the same
-  // builder that feeds /sitemap-releases.xml and /releases/feed.xml, so a new
-  // release is discoverable without touching this file.
   const releaseLinkEntries = (await buildReleaseSitemapEntries()).map((item) => ({
     url: item.url,
     ...(item.lastModified ? { lastModified: new Date(item.lastModified) } : {}),
