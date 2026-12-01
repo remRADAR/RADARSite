@@ -3,7 +3,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import metadataRules from "./eslint-rules/no-theme-color-in-metadata.mjs";
 
-const eslintConfig = defineConfig([
+const eslintConfig = defineConfig(
   ...nextVitals,
   ...nextTs,
   {
@@ -14,6 +14,26 @@ const eslintConfig = defineConfig([
     files: ["src/components/marketing/KernLanyardPass.jsx"],
     // This imperative canvas renderer intentionally refreshes refs for its animation loop and JSX canvas targets.
     rules: { "react-hooks/refs": "off" },
+  },
+  {
+    files: ["src/components/marketing/neural-brain/**"],
+    // Vendored Framer export (published minified bundle), not our source.
+    // It ships @ts-nocheck and refreshes refs inside its own render path by design,
+    // so the project's strict rules cannot be satisfied without rewriting vendor code.
+    // Treat it as a third-party artifact: never edit it to chase lint output.
+    rules: {
+      "@typescript-eslint/ban-ts-comment": "off",
+      "react-hooks/refs": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
+  {
+    // Vendored third-party build, not our source: the Framer CrumpledPaperReveal
+    // module is shipped minified by Framer and is consumed as-is (its only edit is
+    // rewriting two imports to local shims). It fails several rules that are
+    // meaningless for generated code — notably react-hooks/refs for its WebGL
+    // engine — so lint the directory containing the shims but not the bundle.
+    ignores: ["src/components/charts/framer/CrumpledPaperReveal.js"],
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([
@@ -26,6 +46,6 @@ const eslintConfig = defineConfig([
     "test-results/**",
     "playwright-report/**",
   ]),
-]);
+);
 
 export default eslintConfig;

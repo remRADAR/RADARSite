@@ -13,6 +13,9 @@
   flex-direction: column;
   gap: clamp(3rem, 7vw, 6rem);
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  /* No-wrap labels can be a touch wider than the column on the narrowest
+     phones; clip the overflow instead of letting the page scroll sideways. */
+  overflow-x: clip;
 }
 
 .section {
@@ -38,15 +41,23 @@
   letter-spacing: 0.14em;
   margin: 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .title {
   font-family: var(--font-display, var(--font-sans), sans-serif);
-  font-size: clamp(2rem, 5.5vw, 4.5rem);
+  font-size: clamp(1.35rem, 4.6vw, 4.5rem);
   letter-spacing: -0.055em;
   line-height: 0.92;
   margin: 0.7rem 0 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .note {
@@ -80,6 +91,10 @@
   font: 700 0.58rem/1 var(--font-mono, monospace);
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .selector {
@@ -90,6 +105,10 @@
   letter-spacing: 0.1em;
   padding: 0.5rem 0.6rem;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .selector:focus-visible {
@@ -106,6 +125,10 @@
   letter-spacing: 0.16em;
   margin: 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .liveBadge {
@@ -146,6 +169,10 @@
   margin: 1.5rem 0 0;
   padding: 1rem 1.1rem;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 /* ---------- guest pods ---------- */
@@ -168,6 +195,10 @@
   letter-spacing: -0.03em;
   margin: 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .guestRole {
@@ -176,6 +207,10 @@
   letter-spacing: 0.16em;
   margin: 0.5rem 0 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .guestBody {
@@ -184,6 +219,10 @@
   letter-spacing: 0.06em;
   margin: 0.9rem 0 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 /* ---------- read along ---------- */
@@ -206,12 +245,20 @@
   color: var(--flare, #ffffff);
   font: 700 0.6rem/1.4 var(--font-mono, monospace);
   letter-spacing: 0.1em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
+/* Prose, deliberately the one exception to the no-wrap rule: a sentence cannot
+   hold one line in a narrow column without overflowing the page. Every LABEL
+   on this page is nowrap; this is body copy. */
 .said {
   color: var(--pod-muted);
   font: 500 0.95rem/1.6 var(--font-sans, sans-serif);
   margin: 0;
+  overflow-wrap: break-word;
 }
 
 /* ---------- strip ---------- */
@@ -234,6 +281,10 @@
   letter-spacing: 0.16em;
   margin: 0;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .stripActions {
@@ -249,6 +300,10 @@
   letter-spacing: 0.12em;
   padding: 0.4rem 0.55rem;
   text-transform: uppercase;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 @keyframes livePip {
@@ -265,5 +320,18 @@
 @media (prefers-reduced-motion: reduce) {
   .livePip {
     animation: none;
+  }
+}
+
+/* Phone width: the section titles are single-line now (their <br> is gone), so
+   the track steps down again to keep the longest one inside the column. */
+@media (max-width: 640px) {
+  .title {
+    font-size: clamp(1.15rem, 4.2vw, 1.8rem);
+  }
+  .guestBody {
+    font-size: 0.6rem;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
   }
 }

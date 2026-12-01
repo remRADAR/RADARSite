@@ -88,15 +88,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      // The Wiki pages are static documents under public/wiki/.
-      // Next.js only serves public files at their exact path, so /wiki would
-      // 404 without these rewrites. The pages use absolute asset paths
-      // (/radar-logo.webp) and sibling-relative page links, so they render
-      // correctly at both the pretty and the .html form of each URL.
       { source: "/wiki", destination: "/wiki/index.html" },
-      // Every page in the handbook family needs its own pretty URL. Listing
-      // them explicitly (rather than a catch-all) keeps unknown /wiki/* paths
-      // returning 404 instead of silently serving the home page.
       ...WIKI_PAGES.filter((page) => page !== "index").map((page) => ({
         source: `/wiki/${page}`,
         destination: `/wiki/${page}.html`,
@@ -112,6 +104,7 @@ const nextConfig: NextConfig = {
       { source: "/ontheradar/discovery", destination: "/ontheradar/articles/spotlight/page/1", permanent: true },
       { source: "/ontheradar/talk-to-us", destination: "/ontheradar/magazine", permanent: true },
       { source: "/ontheradar/motherland", destination: "/motherland", permanent: true },
+      { source: "/radarmusic/charts", destination: "/charts", permanent: true },
     ];
   },
   async headers() {
@@ -125,10 +118,6 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/hero-new/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
-      // Public art and media are shipped by name and only change on a deliberate
-      // deploy, but Workers Assets defaulted them to `max-age=0, must-revalidate`,
-      // so every visit re-downloaded multi-megabyte posters, photos and hero
-      // video. These rules are declared after the blanket page rule so they win.
       { source: "/motherland/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
       { source: "/events/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
       { source: "/editorial/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
@@ -136,18 +125,7 @@ const nextConfig: NextConfig = {
       { source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
       { source: "/brand-ticker/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=604800" }] },
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }] },
-      // Social cards are immutable per article revision and are fetched by
-      // crawlers in bursts. The blanket /api no-store rule above forced a full
-      // satori + resvg render on every request, which intermittently exceeded
-      // the Worker CPU budget (Cloudflare 1102). This more specific rule is
-      // declared last so it wins, and lets the route's own long-lived cache
-      // header stand.
       { source: "/api/social-card/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
-      // Release-link calendar files are public, unauthenticated, and read only
-      // a committed JSON snapshot (src/lib/release-fallback.ts). The blanket
-      // /api no-store rule above would otherwise force a fresh Worker
-      // invocation for every calendar download; this more specific rule is
-      // declared last so it wins, and lets the route's own cache header stand.
       { source: "/api/release-links/:path*/calendar", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400" }] },
     ];
   },

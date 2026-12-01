@@ -1,0 +1,217 @@
+/* A single chart page: title, featured image, pod player, highlights,
+   spotlight carousel. */
+
+.page {
+  --chart-accent: #b7ff00;
+  --ink: var(--ink, #0a0a0a);
+  --paper: var(--paper, #f7f7f2);
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  min-height: 100svh;
+  padding: clamp(1.25rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem) clamp(3rem, 6vw, 6rem);
+}
+
+.breadcrumb {
+  align-items: center;
+  display: flex;
+  font: 700 0.64rem/1.4 var(--font-mono, ui-monospace), monospace;
+  gap: 0.5rem;
+  letter-spacing: 0.14em;
+  margin: 0 auto;
+  max-width: 78rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.breadcrumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hero {
+  align-items: start;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  margin: 0 auto;
+  max-width: 78rem;
+  width: 100%;
+}
+
+.heroCopy {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.kicker {
+  font: 700 0.64rem/1.4 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.2em;
+  margin: 0;
+  opacity: 0.55;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(2.2rem, 6vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0;
+}
+
+.description {
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1.55;
+  margin: 0;
+  max-width: 46ch;
+  opacity: 0.75;
+}
+
+.spotifyLink {
+  align-items: center;
+  color: inherit;
+  display: inline-flex;
+  font: 700 0.7rem/1 var(--font-mono, ui-monospace), monospace;
+  gap: 0.4rem;
+  letter-spacing: 0.12em;
+  margin-top: 0.5rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.spotifyLink:hover,
+.spotifyLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.featured {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.featuredFrame {
+  aspect-ratio: 4 / 5;
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.featuredImage {
+  object-fit: cover;
+}
+
+.featuredCaption {
+  font: 600 0.62rem/1.4 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.playerSection,
+.highlights {
+  margin: 0 auto;
+  max-width: 78rem;
+  width: 100%;
+}
+
+.playerHead {
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.sectionTitle {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0.35rem 0 0;
+}
+
+.highlightGrid {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  margin: 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.highlight {
+  background: var(--paper);
+  display: grid;
+  gap: 0.4rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.highlightLabel {
+  font: 700 0.6rem/1.4 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.16em;
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.highlightValue {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.next {
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 78rem;
+  padding-top: 1.5rem;
+  width: 100%;
+}
+
+.nextLabel {
+  font: 700 0.62rem/1.4 var(--font-mono, ui-monospace), monospace;
+  letter-spacing: 0.18em;
+  opacity: 0.5;
+  text-transform: uppercase;
+}
+
+.nextLink {
+  color: inherit;
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nextLink:hover,
+.nextLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .featured {
+    max-width: 26rem;
+  }
+}

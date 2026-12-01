@@ -1,10 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { Magnetic } from "@/components/motion/Magnetic";
 import { useSiteConfig } from "@/lib/site-config-context";
-import { COMMUNITY_CHANNEL_URL } from "@/types/site-config";
+import { SocialMediaBanner } from "./SocialMediaBanner";
 import styles from "./CTASection.module.css";
 
 const MusicGlobe = dynamic(() => import("./MusicGlobe"), { ssr: false });
@@ -48,26 +46,8 @@ export function CTASection() {
             player={{ enabled: false, autoplay: false, autoAdvance: false, volume: 0 }}
           />
         </div>
-        <div className={styles.contact}>
-          <Magnetic strength={0.5}>
-            <a
-              href={COMMUNITY_CHANNEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Join the RADAR community"
-              className={styles.communityLink}
-            >
-              <Image
-                src="/images/community/join-community.png"
-                alt="Join the RADAR community"
-                width={1024}
-                height={1024}
-                className={styles.communityImage}
-              />
-            </a>
-          </Magnetic>
-        </div>
       </FadeIn>
+      <SocialMediaBanner />
     </section>
   );
 }
