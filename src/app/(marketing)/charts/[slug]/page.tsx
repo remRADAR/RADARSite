@@ -5,8 +5,8 @@ import {
   getNextPaperChart,
   getPaperChart,
   getPaperChartSlugs,
-  resolvePaperCharts,
 } from "@/lib/charts/paper-charts";
+import { resolvePaperCharts } from "@/lib/charts/paper-charts-live";
 import { buildPageMetadata } from "@/lib/seo";
 
 // The featured image is the playlist's live Spotify cover, so the page

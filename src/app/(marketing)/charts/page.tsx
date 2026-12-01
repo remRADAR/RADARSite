@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ChartsPaperGrid } from "@/components/charts/ChartsPaperGrid";
-import { resolvePaperCharts } from "@/lib/charts/paper-charts";
+import { resolvePaperCharts } from "@/lib/charts/paper-charts-live";
 import { buildPageMetadata } from "@/lib/seo";
 
 // The paper artwork is each playlist's live Spotify cover, read from the
