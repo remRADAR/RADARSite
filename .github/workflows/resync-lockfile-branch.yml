@@ -1,0 +1,47 @@
+name: Resync lockfile (branch-scoped, one-off)
+
+# One-off helper for the fix/restore-cache-metadata-export branch.
+# package-lock.json is too large to write through the contents API, so this
+# regenerates it on the branch with the same command the repo's sync-lockfile.yml
+# uses. Removed in a follow-up commit once the lockfile is committed.
+on:
+  push:
+    branches: [fix/restore-cache-metadata-export]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resync-lockfile-branch
+  cancel-in-progress: false
+
+jobs:
+  resync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/restore-cache-metadata-export
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Regenerate lockfile
+        run: npm install --package-lock-only --no-audit --no-fund
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "package-lock.json already in sync - nothing to do."
+            exit 0
+          fi
+          echo "lockfile was out of sync; committing the regenerated file."
+          node -e "const l=require('./package-lock.json');for(const k of ['react','react-dom','@react-three/fiber','react-server-dom-webpack','@cloudflare/workers-response-store'])console.log(k, l.packages['node_modules/'+k] && l.packages['node_modules/'+k].version)"
+          git config user.name "lockfile-sync-bot"
+          git config user.email "lockfile-sync-bot@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore(deps): resync package-lock.json for @cloudflare/workers-response-store"
+          git push origin HEAD:fix/restore-cache-metadata-export
