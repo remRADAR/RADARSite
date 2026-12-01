@@ -3,7 +3,8 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { EASE } from "@/lib/motion";
+import { DURATION, EASE, STAGGER } from "@/lib/motion";
+import { useTextReveal } from "@/lib/useTextReveal";
 import { heroConfig, getActiveHeroSlides } from "@/lib/radar-content";
 import {
   getSiteOverridesServerSnapshot,
@@ -35,14 +36,24 @@ export function Hero() {
   const subheadline = overrides.heroSubheadline || config.homepage.hero.subtitle || heroConfig.subheadline;
   const coordinates = overrides.geoSignature || config.homepage.hero.coordinates;
 
+  // Hero headline: clip-mask word reveal driven by the shared text-reveal
+  // engine (same easing/stagger tokens as every other reveal on the site).
+  // It plays on mount, after the media panels have landed.
+  const headlineRef = useTextReveal<HTMLHeadingElement>({
+    mode: "words",
+    stagger: STAGGER.word,
+    duration: DURATION.slow,
+    delay: 0.55,
+    trigger: "mount",
+  });
+
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const lines = root.querySelectorAll<HTMLElement>("[data-hero-line]");
     const meta = root.querySelectorAll<HTMLElement>("[data-hero-meta]");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      gsap.set([...Array.from(lines), ...Array.from(meta)], { clearProps: "all" });
+      gsap.set(Array.from(meta), { clearProps: "all" });
       return;
     }
     // Media reveal: the hero film fades up before the type arrives, so the
@@ -58,9 +69,12 @@ export function Hero() {
         stagger: 0.09,
       });
     }
-    tl.set(lines, { clipPath: "inset(0 0 100% 0)", yPercent: 12 }, "=-0.15")
-      .to(lines, { clipPath: "inset(0 0 0% 0)", yPercent: 0, duration: 0.9, ease: EASE.slam, stagger: 0.1 })
-      .from(meta, { opacity: 0, y: 10, duration: 0.5, stagger: 0.06, ease: EASE.out }, "-=0.5");
+    tl.fromTo(
+      meta,
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: EASE.out },
+      "-=0.35"
+    );
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.to("[data-hero-type]", {
@@ -97,8 +111,8 @@ export function Hero() {
       <div className="pointer-events-none absolute right-4 top-20 z-10 max-w-[calc(100%-2rem)] text-right font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-paper md:right-8 md:text-[11px]" data-hero-meta>{coordinates}</div>
 
       <div data-hero-type className="pointer-events-none relative z-10 w-full px-4 pb-8 md:px-8">
-        <h1 className="display max-w-[11ch] text-[clamp(2.25rem,11vw,11rem)] leading-[0.9] text-[#f7f7f2]">
-          {headline.map((line, index) => <span className="block overflow-hidden" key={line + "-" + index}><span data-hero-line className={index === headline.length - 1 ? "block" : "hero-readable-ink block"}>{index === headline.length - 1 ? <><span className="bg-flare px-2 text-flare-foreground">{line}</span></> : line}</span></span>)}
+        <h1 ref={headlineRef} className="display max-w-[11ch] text-[clamp(2.25rem,11vw,11rem)] leading-[0.9] text-[#f7f7f2]">
+          {headline.map((line, index) => <span className="block overflow-hidden" key={line + "-" + index}><span data-hero-line data-text-unit className={index === headline.length - 1 ? "block will-change-transform" : "hero-readable-ink block will-change-transform"}>{index === headline.length - 1 ? <><span className="bg-flare px-2 text-flare-foreground">{line}</span></> : line}</span></span>)}
         </h1>
         <p data-hero-meta className="hero-readable-support mt-6 max-w-[34rem] font-mono text-[11px] font-bold uppercase leading-[1.45] tracking-[0.12em] !text-[#f7f7f2] md:text-xs">{subheadline}</p>
       </div>

@@ -69,6 +69,7 @@
   --card: var(--paper);
   --card-foreground: var(--ink);
   --popover: var(--paper);
+  --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
   --secondary: #171717;
@@ -107,6 +108,21 @@
   --duration-base: 0.6s;
   --duration-slow: 1s;
   --theme-transition: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion system tokens — mirror src/lib/motion.ts so CSS and JS agree.
+     Durations, staggers, easings and parallax intensity all resolve here. */
+  --motion-duration-fast: 0.4s;
+  --motion-duration-base: 0.6s;
+  --motion-duration-slow: 0.9s;
+  --motion-duration-cinematic: 1.1s;
+  --motion-stagger-word: 0.055s;
+  --motion-stagger-line: 0.1s;
+  --motion-stagger-card: 0.08s;
+  --motion-ease-slam: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --motion-parallax-base: 14;
+  --motion-parallax-deep: 22;
 }
 
 html {
@@ -130,6 +146,7 @@ html {
   --card: var(--paper);
   --card-foreground: var(--ink);
   --popover: var(--paper);
+  --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
   --secondary: #e7e7df;
@@ -360,6 +377,39 @@ html {
     color: #f7f7f2 !important;
   }
 
+  /* ---------------------------------------------------------------- *
+     HERO FRAME
+     The hero is the first block in normal flow, directly under the
+     sticky header. Sizing it to 100svh made the section 58px taller
+     than the device viewport, so the subheadline fell below the fold
+     on every phone. Sizing it to the viewport *minus* the header keeps
+     the whole hero — headline, subheadline and meta — inside the
+     device frame at every width, with no scroll needed to read it.
+   * ---------------------------------------------------------------- */
+  .hero-shell {
+    min-height: calc(100svh - 3.625rem);
+  }
+
+  /* The floating playlist player is fixed to the bottom-right corner. On
+     narrow phones it used to sit on top of the last headline line, so the
+     type block reserves that corner instead of colliding with it. */
+  @media (max-width: 767px) {
+    .hero-shell [data-hero-type] {
+      padding-bottom: 7.5rem;
+    }
+  }
+
+  /* Very short viewports (landscape phones, 320x568): tighten the type
+     block so the headline and subheadline still fit the frame. */
+  @media (max-height: 620px) {
+    .hero-shell [data-hero-type] {
+      padding-bottom: 7.5rem;
+    }
+    .hero-shell [data-hero-meta].hero-readable-support {
+      margin-top: 0.75rem;
+    }
+  }
+
   .hero-shell .text-paper {
     color: #f7f7f2 !important;
   }
@@ -545,6 +595,112 @@ html {
   }
 }
 
+/* ------------------------------------------------------------------ *
+   MOTION SYSTEM UTILITIES
+   Shared, reusable motion primitives. These mirror the JS motion system
+   (src/lib/motion.ts) so CSS-only elements move on the same curve. They
+   change *how* things move only — never colour, type or layout.
+ * ------------------------------------------------------------------ */
+
+/* Selective GPU hint — apply to elements that actually animate, never globally. */
+.motion-will-change {
+  will-change: transform, opacity;
+}
+
+/* Clipping mask for text reveals: the unit rises into view from below. */
+.motion-clip {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.motion-unit {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Oversized parallax layer: 130% height, offset so edges never expose. */
+.motion-parallax-layer {
+  position: absolute;
+  inset-inline: 0;
+  top: -15%;
+  height: 130%;
+  will-change: transform;
+}
+
+/* Motion-only hover feedback: a lift + scale, no colour shift. */
+.motion-hover-lift {
+  transition:
+    transform var(--motion-duration-base) var(--motion-ease-out),
+    box-shadow var(--motion-duration-base) var(--motion-ease-out);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-hover-lift:hover {
+    transform: translate3d(0, -4px, 0) scale(1.01);
+  }
+}
+
+/* Nav / inline link underline that grows from the centre. */
+.motion-underline {
+  position: relative;
+}
+
+.motion-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform var(--motion-duration-base) var(--motion-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-underline:hover::after,
+  .motion-underline:focus-visible::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+/* Image scale-on-hover for media cards (motion only, no colour change). */
+.motion-media-zoom {
+  transition: transform var(--motion-duration-slow) var(--motion-ease-out);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-media-zoom:hover {
+    transform: scale(1.03);
+  }
+}
+
+/* Reduced motion: neutralise every motion utility, keep final states. */
+@media (prefers-reduced-motion: reduce) {
+  .motion-will-change,
+  .motion-unit,
+  .motion-parallax-layer,
+  .motion-hover-lift,
+  .motion-media-zoom {
+    will-change: auto;
+  }
+  .motion-hover-lift,
+  .motion-media-zoom {
+    transition: none;
+  }
+  .motion-hover-lift:hover,
+  .motion-media-zoom:hover {
+    transform: none;
+  }
+  .motion-underline::after {
+    transition: none;
+  }
+}
+
 .editorial-body { overflow-wrap: anywhere; font-family: var(--font-display), sans-serif; font-size: clamp(1.05rem, 1.7vw, 1.35rem); line-height: 1.55; }
 .editorial-body h2, .editorial-body h3, .editorial-body h4 { margin: 2.2rem 0 .8rem; font-weight: 900; line-height: .98; text-transform: uppercase; }
 .editorial-body h2 { font-size: clamp(2rem, 5vw, 4rem); }
@@ -622,4 +778,21 @@ html {
   .editorial-body .editorial-media,
   .editorial-body .editorial-embed { animation: none !important; }
   .editorial-body .editorial-embed.is-loading::after { animation: none; }
+}
+
+/* ------------------------------------------------------------------ *
+   DEVICE FRAME — no horizontal escape at any width
+   ------------------------------------------------------------------ *
+   An `auto` grid track is sized by its content's min-content width. When
+   a card holds an unbreakable token (a long slug, a wide mono label) the
+   track renders a few pixels wider than the phone, and the card's right
+   edge is clipped by the body's overflow:hidden. Allowing grid and flex
+   children to shrink below their min-content width makes the track obey
+   the container instead of its content — the correct behaviour for a
+   full-bleed editorial grid. Layout only: no colour, type, copy or
+   structure change.
+ * ------------------------------------------------------------------ */
+.grid > *,
+.flex > * {
+  min-width: 0;
 }

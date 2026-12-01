@@ -1,11 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { EASE, DURATION } from "@/lib/motion";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useInViewReveal } from "@/lib/useInViewReveal";
+import { DURATION, EASE, REVEAL } from "@/lib/motion";
 
 type RevealOptions = {
   y?: number;
@@ -15,51 +11,20 @@ type RevealOptions = {
   start?: string;
 };
 
-/** Fade/rise-on-scroll reveal shared by FadeIn and SlideUp. Respects prefers-reduced-motion. */
+/**
+ * Fade/rise-on-scroll reveal shared by FadeIn and SlideUp.
+ *
+ * Thin, backwards-compatible wrapper over the shared `useInViewReveal` engine
+ * so there is exactly one reveal implementation on the site. Respects
+ * prefers-reduced-motion and plays once (never replays on ordinary scroll).
+ */
 export function useScrollReveal<T extends HTMLElement>(opts: RevealOptions = {}) {
-  const ref = useRef<T>(null);
   const { y, duration, delay, ease, start } = opts;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add(
-      {
-        reduced: "(prefers-reduced-motion: reduce)",
-        full: "(prefers-reduced-motion: no-preference)",
-      },
-      (context) => {
-        const { reduced } = context.conditions as { reduced: boolean };
-
-        if (reduced) {
-          gsap.set(el, { opacity: 1, y: 0 });
-          return;
-        }
-
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: y ?? 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: duration ?? DURATION.base,
-            delay: delay ?? 0,
-            ease: ease ?? EASE.out,
-            scrollTrigger: {
-              trigger: el,
-              start: start ?? "top 85%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      }
-    );
-
-    return () => mm.revert();
-  }, [y, duration, delay, ease, start]);
-
-  return ref;
+  return useInViewReveal<T>({
+    y: y ?? REVEAL.distance,
+    duration: duration ?? DURATION.base,
+    delay,
+    ease: ease ?? EASE.out,
+    start: start ?? REVEAL.start,
+  });
 }

@@ -7,6 +7,7 @@ import { FaLinkedinIn } from "react-icons/fa6";
 import { SiFacebook, SiInstagram, SiThreads, SiTiktok, SiX, SiYoutube } from "react-icons/si";
 import { ChevronDown, Link2 } from "lucide-react";
 import { Marquee } from "@/components/motion/Marquee";
+import { SocialLogoCarousel } from "@/components/marketing/SocialLogoCarousel";
 import { RADARME_URL } from "@/lib/ia-content";
 import { getSiteOverridesServerSnapshot, getSiteOverridesSnapshot, parseSiteOverrides, subscribeToSiteOverrides } from "@/lib/site-overrides";
 
@@ -99,9 +100,12 @@ export function SiteFooter() {
         </div>
         <div className="border-b-2 border-paper p-6 md:border-b-0 md:border-r-2 md:p-8">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">(Social)</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {socialLinks.map(({ href, label }) => { const Icon = socialIconFor(label); return <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`Follow remRADAR on ${label}`} title={label} className="brut-border border-paper inline-flex h-11 w-11 items-center justify-center text-paper transition-colors hover:bg-flare hover:text-flare-foreground"><Icon aria-hidden size={19} /></a>; })}
-          </div>
+          {/* The social line is a logo-carousel strip (Framer "Logo 3D Carousel"
+              behaviour, ported to DOM links). It is locked to the same h-11 row
+              the icon grid used, so the footer grid is untouched. */}
+          <SocialLogoCarousel
+            items={socialLinks.map(({ href, label }) => ({ href, label, Icon: socialIconFor(label) }))}
+          />
         </div>
         <div className="p-6 md:p-8">
           <button

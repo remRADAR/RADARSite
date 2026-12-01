@@ -13,6 +13,9 @@ type MarqueeProps = {
  * Infinite horizontal ticker — pure CSS (two duplicated copies looping via
  * translateX -50%). Reliable, GPU-cheap, and pauses under reduced-motion
  * (handled in globals.css). Used as brutalist section dividers.
+ *
+ * The track is promoted to its own compositor layer so the loop never triggers
+ * layout or paint work while it runs.
  */
 export function Marquee({
   children,
@@ -34,7 +37,10 @@ export function Marquee({
   return (
     <div className={cn("flex w-full overflow-hidden [contain:paint]", className)}>
       <div
-        className={cn("flex w-max", reverse ? "animate-marquee-reverse" : "animate-marquee")}
+        className={cn(
+          "flex w-max will-change-transform",
+          reverse ? "animate-marquee-reverse" : "animate-marquee"
+        )}
         style={{ ["--marquee-duration" as string]: `${durationSeconds}s` }}
       >
         {copy}

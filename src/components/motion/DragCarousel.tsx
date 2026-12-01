@@ -4,6 +4,7 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
+import { EASE, SPRING } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(Draggable, InertiaPlugin);
@@ -19,6 +20,9 @@ type DragCarouselProps = {
  * the rest of the site's motion. Also supports trackpad horizontal / shift+wheel
  * scrolling (smoothed), while plain vertical wheel still scrolls the page.
  * Falls back to native horizontal scroll under reduced-motion / before init.
+ *
+ * The wheel smoothing now uses the shared spring/ease tokens so the glide
+ * matches every other interactive surface.
  */
 export function DragCarousel({ children, className, trackClassName }: DragCarouselProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -65,8 +69,8 @@ export function DragCarousel({ children, className, trackClassName }: DragCarous
       const next = gsap.utils.clamp(minX(), 0, current - horizontal * 1.1);
       gsap.to(track, {
         x: next,
-        duration: 0.5,
-        ease: "power3.out",
+        duration: SPRING.snappy.duration,
+        ease: EASE.out,
         overwrite: true,
         onUpdate: () => instances[0]?.update(),
       });
