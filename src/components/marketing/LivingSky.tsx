@@ -18,6 +18,33 @@ function phaseForHour(hour: number): SkyPhase {
 }
 
 /**
+ * Reconcile the clock phase with the screen mode.
+ *
+ * The sky is the footer's own animation and it must agree with the page it
+ * sits on: a night sky under a bright page (or a noon sky under a dark one)
+ * reads as a broken surface. The clock still drives the phase, but the mode
+ * has the final say on day vs night:
+ *
+ *   light mode -> never night/evening; fall back to afternoon
+ *   dark mode  -> never morning/afternoon; fall back to night
+ *
+ * Morning/afternoon and evening/night are the two halves, so a mode change
+ * only ever nudges the phase across that one boundary — the cloud drift and
+ * the tint crossfade keep running through it.
+ */
+function reconcilePhase(clockPhase: SkyPhase, mode: "light" | "dark"): SkyPhase {
+  const isDay = clockPhase === "morning" || clockPhase === "afternoon";
+  if (mode === "light" && !isDay) return "afternoon";
+  if (mode === "dark" && isDay) return "night";
+  return clockPhase;
+}
+
+function currentMode(): "light" | "dark" {
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.classList.contains("theme-light") ? "light" : "dark";
+}
+
+/**
  * The footer's Living Sky.
  *
  * Renders the approved master photograph as a static base layer and a
@@ -36,10 +63,19 @@ export function LivingSky() {
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const sync = () => setPhase(phaseForHour(new Date().getHours()));
+    const sync = () => setPhase(reconcilePhase(phaseForHour(new Date().getHours()), currentMode()));
     sync();
     const timer = window.setInterval(sync, 30_000);
-    return () => window.clearInterval(timer);
+
+    // The theme toggle flips a class on <html>; watch it so the sky crosses
+    // day/night the moment the mode changes, not on the next 30s tick.
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
