@@ -19,14 +19,48 @@ jobs:
       - name: Materialise charts source
         run: |
           set -euo pipefail
-          cat > /tmp/src.b64 <<'B64EOF'
-PLACEHOLDER
-B64EOF
-          tr -d ' \n\r\t' < /tmp/src.b64 | base64 -d > /tmp/charts-src.tgz
-          tar -tzf /tmp/charts-src.tgz | head -30
-          tar -xzf /tmp/charts-src.tgz -C .
-          echo '--- extracted ---'
-          ls -la src/components/charts src/components/charts/framer
+          mkdir -p src/components/charts/framer src/components/charts src/lib/charts src/app/'(marketing)'/charts/'[slug]' public/images/charts
+          cat > src/lib/charts/paper-charts.ts <<'EOF'
+import type { RadarSpotifyPlaylistPublic } from "@/types/radar-playlists";
+import { RADAR_DEFAULT_PLAYLISTS } from "@/lib/spotify/playlist-defaults";
+
+export type ChartHighlight = { label: string; value: string };
+export type ChartEmbed = { label: string; title: string; caption: string; href: string };
+export type PaperChart = {
+  slug: string; playlistId: string; title: string; description: string;
+  ownerName: string; spotifyUrl: string; image: string; imageAlt: string;
+  shape: number; accent: string; highlights: ChartHighlight[]; embeds: ChartEmbed[];
+};
+
+const PLACEHOLDER = "/images/charts/paper-placeholder.svg";
+function playlist(id: string) {
+  const found = RADAR_DEFAULT_PLAYLISTS.find((e) => e.id === id);
+  if (!found) throw new Error(`Unknown RADAR playlist: ${id}`);
+  return found;
+}
+
+export const PAPER_CHARTS: ReadonlyArray<PaperChart> = [
+  { slug: "top-10-radar", playlistId: "top-10-radar", title: playlist("top-10-radar").title, description: playlist("top-10-radar").description ?? "", ownerName: playlist("top-10-radar").ownerName ?? "remRADAR", spotifyUrl: playlist("top-10-radar").spotifyUrl, image: PLACEHOLDER, imageAlt: "TOP 10 RADAR — chart artwork placeholder", shape: 1, accent: "#b7ff00", highlights: [ { label: "Records", value: "10" }, { label: "Cadence", value: "Weekly" }, { label: "Scope", value: "Global signal" }, { label: "Source", value: "Spotify" } ], embeds: [ { label: "The ten", title: "This week's ten", caption: "The records currently moving the RADAR signal, in official Spotify order.", href: playlist("top-10-radar").spotifyUrl }, { label: "Movement", title: "Biggest climbers", caption: "The records gaining the most ground week over week.", href: playlist("top-10-radar").spotifyUrl }, { label: "New entry", title: "First appearance", caption: "The record that broke into the ten this week.", href: playlist("top-10-radar").spotifyUrl }, { label: "Holdover", title: "Still standing", caption: "The longest-running record inside the ten.", href: playlist("top-10-radar").spotifyUrl } ] },
+  { slug: "top-100-abuja", playlistId: "top-100-abuja", title: playlist("top-100-abuja").title, description: playlist("top-100-abuja").description ?? "", ownerName: playlist("top-100-abuja").ownerName ?? "remRADAR", spotifyUrl: playlist("top-100-abuja").spotifyUrl, image: PLACEHOLDER, imageAlt: "TOP 100 ABUJA — chart artwork placeholder", shape: 2, accent: "#ffb700", highlights: [ { label: "Records", value: "100" }, { label: "Cadence", value: "Weekly" }, { label: "Scope", value: "Abuja" }, { label: "Source", value: "Spotify" } ], embeds: [ { label: "The city", title: "Abuja, counted", caption: "One hundred records counted out of the capital, in official Spotify order.", href: playlist("top-100-abuja").spotifyUrl }, { label: "Airwaves", title: "Radio rotation", caption: "What the Abuja airwaves are actually playing.", href: playlist("top-100-abuja").spotifyUrl }, { label: "Clubs", title: "After dark", caption: "The records running the city's rooms and streets.", href: playlist("top-100-abuja").spotifyUrl }, { label: "Streets", title: "Word of mouth", caption: "What the city is passing around before the charts catch up.", href: playlist("top-100-abuja").spotifyUrl } ] },
+  { slug: "the-great-wall-abuja", playlistId: "the-great-wall-abuja", title: playlist("the-great-wall-abuja").title, description: playlist("the-great-wall-abuja").description ?? "", ownerName: playlist("the-great-wall-abuja").ownerName ?? "remRADAR", spotifyUrl: playlist("the-great-wall-abuja").spotifyUrl, image: PLACEHOLDER, imageAlt: "THE GREAT WALL ABUJA — chart artwork placeholder", shape: 3, accent: "#c77dff", highlights: [ { label: "Records", value: "Wall" }, { label: "Cadence", value: "Rolling" }, { label: "Scope", value: "Abuja" }, { label: "Source", value: "Spotify" } ], embeds: [ { label: "The wall", title: "Holding the line", caption: "The records that refuse to leave the wall, in official Spotify order.", href: playlist("the-great-wall-abuja").spotifyUrl }, { label: "Long run", title: "Endurance", caption: "The records with the longest unbroken stay.", href: playlist("the-great-wall-abuja").spotifyUrl }, { label: "Return", title: "Back on the wall", caption: "Records that left and found their way back.", href: playlist("the-great-wall-abuja").spotifyUrl }, { label: "Edge", title: "At the boundary", caption: "The records closest to falling off the wall.", href: playlist("the-great-wall-abuja").spotifyUrl } ] },
+];
+
+export function getPaperChart(slug: string): PaperChart | undefined {
+  return PAPER_CHARTS.find((c) => c.slug === slug);
+}
+export function getPaperChartSlugs(): string[] {
+  return PAPER_CHARTS.map((c) => c.slug);
+}
+export function getNextPaperChart(slug: string): PaperChart {
+  const i = PAPER_CHARTS.findIndex((c) => c.slug === slug);
+  return PAPER_CHARTS[(i + 1) % PAPER_CHARTS.length];
+}
+export function toIpodPlaylist(chart: PaperChart, live?: RadarSpotifyPlaylistPublic) {
+  return { id: chart.playlistId, title: chart.title, artworkUrl: live?.artworkUrl, spotifyUrl: chart.spotifyUrl, tracks: live?.tracks ?? [], ownerName: chart.ownerName, metadataStatus: live?.metadataStatus ?? ("pending" as const) };
+}
+EOF
+          echo 'paper-charts.ts written'
+          wc -l src/lib/charts/paper-charts.ts
 
       - name: Vendor the Framer component
         run: |
@@ -45,13 +79,6 @@ B64EOF
           print('motion shim:', s.count('from"./framer-motion-shim"'))
           PYEOF
 
-      - name: Remove the old charts build
-        run: |
-          set -euo pipefail
-          git rm -r --quiet 'src/app/(marketing)/radarmusic/charts' || true
-          git rm --quiet src/components/marketing/RadarChartsExperience.tsx || true
-          git rm --quiet src/components/marketing/RadarChartsExperience.module.css || true
-
       - name: Commit and push
         run: |
           set -euo pipefail
@@ -59,20 +86,7 @@ B64EOF
           git config user.email 'mail@radarcharts.net'
           git checkout -B feat/charts-crumpled-paper
           git add -A
-          cat > /tmp/msg.txt <<'MSGEOF'
-feat(charts): replace /charts with crumpled-paper index and per-chart pages
-
-Rebuild the charts page around the Framer CrumpledPaperReveal component.
-
-- Vendor CrumpledPaperReveal.js with local shims for the two Framer runtime
-  imports (framer, framer-motion), so no new dependencies are added.
-- /charts: one crumpled paper per official RADAR chart, each linking to its
-  own page and carrying the chart title and an image placeholder.
-- /charts/[slug]: title, featured image spot, pod player, story highlights,
-  and a horizontal spotlight carousel of chart embeds.
-- Remove the old single-frame dashboard and redirect /radarmusic/charts.
-MSGEOF
-          git commit -F /tmp/msg.txt
+          git commit -m 'wip(charts): vendor framer component and data layer'
           git push origin feat/charts-crumpled-paper
           echo 'pushed:'
           git rev-parse HEAD
