@@ -62,10 +62,11 @@
   .signature { right: 2rem; top: 6rem; }
 }
 
-/* stayAKTiV mark overlay (top-left of the hero) with a voltage current-flow
-   sweep. The streak layers are masked to the mark's own alpha channel, so the
-   current appears to travel through the logo strokes, not across the photo.
-   The mark itself flickers in sync like a live conductor. */
+/* stayAKTiV mark overlay (top-left of the hero).
+   The mark is an animated GIF with its own alpha channel, so it needs no
+   background, border or box-shadow — it sits directly on the hero photo.
+   The old voltage-sweep layers are gone: they were masked to the static PNG
+   and would have painted a frozen silhouette over the moving mark. */
 .logoFlow {
   position: absolute;
   top: 2.25rem;
@@ -74,64 +75,22 @@
   width: clamp(8.5rem, 36vw, 13rem);
   aspect-ratio: 1 / 1;
   pointer-events: none;
+  background: transparent;
 }
 .logoBase {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: left top;
-  animation: voltageFlicker 2.6s ease-in-out infinite;
-}
-.logoCurrent,
-.logoCurrentUnder {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(
-    115deg,
-    transparent 30%,
-    rgba(168, 229, 31, .55) 42%,
-    rgba(255, 255, 255, .95) 50%,
-    rgba(168, 229, 31, .55) 58%,
-    transparent 70%
-  );
-  background-size: 260% 100%;
-  background-repeat: no-repeat;
-  -webkit-mask-image: url("/api/brand/stayaktiv-logo");
-  mask-image: url("/api/brand/stayaktiv-logo");
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-position: left top;
-  mask-position: left top;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  mix-blend-mode: screen;
-  animation: currentFlow 2.6s linear infinite;
-}
-.logoCurrentUnder {
-  opacity: .55;
-  background-image: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(168, 229, 31, .45) 50%,
-    transparent 65%
-  );
-  animation-duration: 3.4s;
-  animation-delay: -1.2s;
-}
-@keyframes currentFlow {
-  from { background-position: 100% 0; }
-  to { background-position: 0% 0; }
-}
-@keyframes voltageFlicker {
-  0%, 100% { filter: drop-shadow(0 0 5px rgba(168, 229, 31, .28)); }
-  8% { filter: drop-shadow(0 0 9px rgba(168, 229, 31, .5)) brightness(1.12); }
-  9% { filter: drop-shadow(0 0 4px rgba(168, 229, 31, .2)); }
-  12% { filter: drop-shadow(0 0 11px rgba(168, 229, 31, .6)) brightness(1.18); }
-  14% { filter: drop-shadow(0 0 5px rgba(168, 229, 31, .3)); }
-  55% { filter: drop-shadow(0 0 6px rgba(168, 229, 31, .32)); }
-  60% { filter: drop-shadow(0 0 10px rgba(168, 229, 31, .55)) brightness(1.1); }
-  63% { filter: drop-shadow(0 0 5px rgba(168, 229, 31, .26)); }
+  background: transparent;
+  border: 0;
+  /* A soft lift so the chrome reads against a bright hero frame. No
+     brightness flicker: it made the mark look grainy. */
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .45));
 }
 @media (prefers-reduced-motion: reduce) {
-  .logoBase { animation: none; }
-  .logoCurrent,
-  .logoCurrentUnder { display: none; }
+  /* The GIF is the mark itself, not decoration — it keeps playing. Only the
+     glow is dropped. */
+  .logoBase { filter: none; }
 }
