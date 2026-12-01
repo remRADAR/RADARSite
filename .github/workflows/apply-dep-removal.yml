@@ -1,5 +1,8 @@
 name: Apply dep removal (one-off)
-on: workflow_dispatch
+on:
+  push:
+    branches:
+      - fix/tombstone-cache-metadata
 
 permissions:
   contents: write
@@ -10,10 +13,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: fix/tombstone-cache-metadata
+
+      - name: Guard - skip if already applied
+        id: guard
+        run: |
+          if node -e 'const d=require("./package-lock.json");process.exit("@cloudflare/workers-response-store" in d.packages[""].dependencies?0:1)'; then
+            echo "needed=true" >> $GITHUB_OUTPUT
+          else
+            echo "needed=false" >> $GITHUB_OUTPUT
+            echo "Already applied - nothing to do."
+          fi
 
       - name: Apply exact lockfile edit
+        if: steps.guard.outputs.needed == 'true'
         run: |
           node -e '
             const fs = require("fs");
@@ -38,13 +50,15 @@ jobs:
           '
 
       - name: Verify lockfile is in sync
+        if: steps.guard.outputs.needed == 'true'
         run: npm ci --dry-run --ignore-scripts --no-audit --no-fund 2>&1 | tail -3
 
       - name: Commit
+        if: steps.guard.outputs.needed == 'true'
         run: |
           git config user.name "teamily-agent"
           git config user.email "agent@teamily.ai"
           git add package-lock.json
           git diff --cached --stat
-          git commit -m "chore(deps): drop unused @cloudflare/workers-response-store direct dependency" || echo "no changes"
+          git commit -m "chore(deps): drop unused @cloudflare/workers-response-store direct dependency [skip ci]" || echo "no changes"
           git push origin HEAD:fix/tombstone-cache-metadata
