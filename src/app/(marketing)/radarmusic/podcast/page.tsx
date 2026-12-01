@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { DimbBabyOpener } from "@/components/marketing/DimbBabyOpener";
-import { DimbFrames } from "@/components/marketing/DimbFrames";
-import { DimbLogoOpener } from "@/components/marketing/DimbLogoOpener";
+import { DimbBrainOpener } from "@/components/marketing/DimbBrainOpener";
 import { DimbPodcast } from "@/components/marketing/DimbPodcast";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -16,14 +14,13 @@ export default function PodcastPage() {
   return (
     <main>
       {/* The page is sitemap-listed, so it needs a single h1 for heading
-          hierarchy; the visual title is rendered by the openers. */}
+          hierarchy; the visual title is rendered by the opener. */}
       <h1 className="sr-only">DuMb — the RADARMusic podcast</h1>
-      {/* Frames 1 and 2: the photograph composition, then the animated
-          logotype. On phones these snap as two full-screen experiences. */}
-      <DimbFrames>
-        <DimbBabyOpener />
-        <DimbLogoOpener />
-      </DimbFrames>
+      {/* The two-frame opening is now one frame. The second frame (the black
+          screen carrying the animated logotype) is gone, and with it the
+          scroll-snap wrapper that reserved a viewport for it - so the space it
+          left behind is closed rather than merely emptied. */}
+      <DimbBrainOpener />
       <DimbPodcast />
     </main>
   );
