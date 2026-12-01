@@ -20,34 +20,38 @@ export function CTASection() {
   const cta = { headline: config.homepage.ctaSection.headline.split(" ") };
   return (
     <section className={`on-dark relative isolate overflow-hidden text-paper ${styles.section}`} data-testid="cta-section">
-      <div className={`relative z-10 flex items-center justify-between px-4 py-6 md:px-8 ${styles.header}`}>
+      <div className={`relative z-20 flex items-center justify-between px-4 py-6 md:px-8 ${styles.header}`}>
         <p className="font-mono text-xs font-bold uppercase tracking-widest">(05) Start</p>
         <p className="font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">Put it on the RADAR</p>
       </div>
-      <FadeIn className={`relative z-10 border-t-2 border-paper px-4 py-20 md:px-8 md:py-32 ${styles.content}`}>
-        <h2 className={`display leading-[0.85] ${styles.headline}`}>
-          {cta.headline.map((line, index) => (
-            <span key={`${line}-${index}`} className={`block ${styles.headlineLine}`}>{index === cta.headline.length - 1 ? <span className="text-flare">{line}</span> : line}</span>
-          ))}
-        </h2>
-        <div className={styles.globeStage} data-testid="cta-globe-stage">
-          <MusicGlobe
-            locations={globeLocations}
-            globeScale={0.92}
-            glow={0.7}
-            dotDensity={0.62}
-            colors={{ land: "#B8C7E6", glow: "#3D6BFF", accent: "#FFD08A", text: "#FFFFFF", card: "rgba(8, 10, 18, 0.72)" }}
-            motion={{ autoRotate: true, speed: 6, interaction: 1, tilt: 15 }}
-            particles={{ count: 500, size: 1 }}
-            storms={{ enabled: true, intensity: 1, radius: 1, particleCount: 55, particleSize: 1, speed: 1, rings: 3, ringSpeed: 1, scaleByValue: true }}
-            connections={{ mode: "hub", speed: 0.4 }}
-            markers={{ size: 1, scaleByValue: true, labels: false }}
-            readout={{ show: false, unit: "" }}
-            player={{ enabled: false, autoplay: false, autoAdvance: false, volume: 0 }}
-          />
-        </div>
-      </FadeIn>
-      <SocialMediaBanner />
+      {/* Stage: the cross-lined community landings are the back layer, the
+          headline sits above them, and the globe overlays in front of both. */}
+      <div className={styles.stage}>
+        <SocialMediaBanner className={styles.communityBack} />
+        <FadeIn className={`relative z-10 border-t-2 border-paper px-4 py-20 md:px-8 md:py-32 ${styles.content}`}>
+          <h2 className={`display leading-[0.85] ${styles.headline}`}>
+            {cta.headline.map((line, index) => (
+              <span key={`${line}-${index}`} className={`block ${styles.headlineLine}`}>{index === cta.headline.length - 1 ? <span className="text-flare">{line}</span> : line}</span>
+            ))}
+          </h2>
+          <div className={styles.globeStage} data-testid="cta-globe-stage">
+            <MusicGlobe
+              locations={globeLocations}
+              globeScale={0.92}
+              glow={0.7}
+              dotDensity={0.62}
+              colors={{ land: "#B8C7E6", glow: "#3D6BFF", accent: "#FFD08A", text: "#FFFFFF", card: "rgba(8, 10, 18, 0.72)" }}
+              motion={{ autoRotate: true, speed: 6, interaction: 1, tilt: 15 }}
+              particles={{ count: 500, size: 1 }}
+              storms={{ enabled: true, intensity: 1, radius: 1, particleCount: 55, particleSize: 1, speed: 1, rings: 3, ringSpeed: 1, scaleByValue: true }}
+              connections={{ mode: "hub", speed: 0.4 }}
+              markers={{ size: 1, scaleByValue: true, labels: false }}
+              readout={{ show: false, unit: "" }}
+              player={{ enabled: false, autoplay: false, autoAdvance: false, volume: 0 }}
+            />
+          </div>
+        </FadeIn>
+      </div>
     </section>
   );
 }

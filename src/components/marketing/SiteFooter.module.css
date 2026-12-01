@@ -1,0 +1,25 @@
+/*
+ * Footer surface.
+ *
+ * The footer used to carry `bg-ink`, which a global utility in globals.css
+ * redefines as an opaque `--paper` background with `!important`:
+ *
+ *   .bg-ink, .bg-paper { background-color: var(--paper) !important; }
+ *
+ * That painted an opaque layer over the footer, and the Living Sky sits at
+ * `z-index: -1` inside the footer's own stacking context — so the whole
+ * animated scene, the marquee included, was hidden behind a flat fill and the
+ * footer looked like nothing was happening. The surface is set here instead,
+ * as a plain class the utility cannot override, so the sky, its cloud drift
+ * and the four local-time phases are visible again.
+ */
+.footer {
+  /* Mode-aware: the Living Sky is graded per local time, but the surface it
+     sits on must still follow the site's dark/bright order. A hardcoded
+     #06080d left a black slab under a light-mode page. */
+  background-color: var(--footer-surface, #06080d);
+}
+
+:global(:root.theme-light) .footer {
+  --footer-surface: #eceae2;
+}

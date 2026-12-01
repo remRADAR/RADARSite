@@ -3,7 +3,7 @@
  *
  * Measurements were taken from the mockup (1170x1617, content rule spanning
  * x=46..1123, so a 1077px content width) and converted to proportional clamps
- * so the same rhythm holds from a 360px phone up to a wide desktop:
+ * so the same rythm holds from a 360px phone up to a wide desktop:
  *
  *   heading cap height   73px  -> 6.8% of content width
  *   number / sub label   18px  -> 0.25x heading
@@ -614,6 +614,19 @@
   .menuButton {
     min-width: 3.5rem;
     padding: 0 0.55rem;
+  }
+
+  /* The 2.25rem icon plus the 3.5rem min-width overflowed a 320px header once
+     the brand wordmark was accounted for. Shrink the ring on phones so the
+     row fits without clipping. */
+  .menuIcon {
+    width: 1.75rem;
+    height: 1.75rem;
+    gap: 0.24rem;
+  }
+
+  .menuLine {
+    width: 0.62rem;
   }
 
   .brand {
