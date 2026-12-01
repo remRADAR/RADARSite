@@ -35,28 +35,25 @@ type CdnAdapterOutput = {
   [key: string]: unknown;
 };
 
-function withCacheMetadataExport<T extends object>(adapter: T): T {
-  const cdn = (adapter as { cdn: { output: CdnAdapterOutput; [key: string]: unknown } })
-    .cdn;
-  const output = cdn.output;
+function withCacheMetadataExport<T extends { output: CdnAdapterOutput }>(
+  adapter: T,
+): T {
+  const output = adapter.output;
   const baseTransform = output.transformHostEntry;
 
   return {
     ...adapter,
-    cdn: {
-      ...cdn,
-      output: {
-        ...output,
-        transformHostEntry(args: HostEntryTransformArgs) {
-          const base = baseTransform ? baseTransform(args) : null;
-          const id = args.id.charCodeAt(0) === 0 ? args.id.slice(1) : args.id;
-          if (id !== CLOUDFLARE_WORKER_ENTRY_ID) return base;
-          const code = base ?? args.code;
-          return `${code}\n${CACHE_METADATA_EXPORT}\n`;
-        },
+    output: {
+      ...output,
+      transformHostEntry(args: HostEntryTransformArgs) {
+        const base = baseTransform ? baseTransform(args) : null;
+        const id = args.id.charCodeAt(0) === 0 ? args.id.slice(1) : args.id;
+        if (id !== CLOUDFLARE_WORKER_ENTRY_ID) return base;
+        const code = base ?? args.code;
+        return `${code}\n${CACHE_METADATA_EXPORT}\n`;
       },
     },
-  } as T;
+  };
 }
 
 export default defineConfig({
