@@ -1,0 +1,25 @@
+name: Push charts branch (one-off)
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch bundle and push branch
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/charts.bundle "https://static.teamily.ai/files/a0cc8b4a-31df-4483-b746-e874acff2847/charts.bundle"
+          ls -l /tmp/charts.bundle
+          git bundle verify /tmp/charts.bundle
+          git fetch /tmp/charts.bundle feat/charts-crumpled-paper:refs/remotes/bundle/charts
+          git push origin refs/remotes/bundle/charts:refs/heads/feat/charts-crumpled-paper
+          echo "pushed:"
+          git rev-parse refs/remotes/bundle/charts
