@@ -116,9 +116,7 @@ export function DimbPodcast() {
           <div>
             <p className={styles.eyebrow}>DuMb / LISTEN &amp; WATCH</p>
             <h2 id="dimb-player" className={styles.title}>
-              The podcast,
-              <br />
-              on the pod.
+              The podcast, on the pod.
             </h2>
           </div>
           <p className={styles.note}>
@@ -187,9 +185,7 @@ export function DimbPodcast() {
           <div>
             <p className={styles.eyebrow}>DuMb / GUESTS</p>
             <h2 id="dimb-guests" className={styles.title}>
-              The guest
-              <br />
-              pods.
+              The guest pods.
             </h2>
           </div>
           <p className={styles.note}>Each guest&apos;s own records, with the one track they brought into the room.</p>
@@ -210,9 +206,7 @@ export function DimbPodcast() {
           <div>
             <p className={styles.eyebrow}>DuMb / READ ALONG</p>
             <h2 id="dimb-read" className={styles.title}>
-              The transcript
-              <br />
-              sits beside it.
+              The transcript sits beside it.
             </h2>
           </div>
         </div>
