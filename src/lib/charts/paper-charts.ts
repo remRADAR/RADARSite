@@ -1,5 +1,6 @@
 import type { RadarSpotifyPlaylistPublic } from "@/types/radar-playlists";
 import { RADAR_DEFAULT_PLAYLISTS } from "@/lib/spotify/playlist-defaults";
+import { readRadarPlaylistStore, radarPlaylistStoreConfigured } from "@/lib/spotify/playlist-store";
 
 export type ChartHighlight = { label: string; value: string };
 export type ChartEmbed = { label: string; title: string; caption: string; href: string };
@@ -103,6 +104,50 @@ export const PAPER_CHARTS: ReadonlyArray<PaperChart> = [
 
 export function getPaperChart(slug: string): PaperChart | undefined {
   return PAPER_CHARTS.find((chart) => chart.slug === slug);
+}
+
+/**
+ * Resolve each chart's paper artwork to its live Spotify playlist cover.
+ *
+ * The cover is not scraped from the playlist page: the Spotify sync already
+ * stores the largest image Spotify reports for each playlist as `artworkUrl`
+ * in the RADAR playlist store, and that value is refreshed on every sync. So
+ * reading it here means the paper follows the playlist cover automatically —
+ * when the cover changes in Spotify, the next sync updates `artworkUrl` and
+ * the paper picks it up on the next revalidation. No scraping, no hardcoded
+ * image URLs, and nothing to update by hand.
+ *
+ * Falls back to the bundled placeholder for any chart whose artwork has not
+ * been synchronised yet, or when the store is unreachable — a missing cover
+ * must never break the page.
+ */
+export async function resolvePaperCharts(): Promise<ReadonlyArray<PaperChart>> {
+  if (!radarPlaylistStoreConfigured()) return PAPER_CHARTS;
+
+  let covers: Map<string, string>;
+  try {
+    const snapshot = await readRadarPlaylistStore();
+    covers = new Map(
+      (snapshot?.state.config.playlists ?? [])
+        .filter((entry) => typeof entry.artworkUrl === "string" && entry.artworkUrl.length > 0)
+        .map((entry) => [entry.id, entry.artworkUrl as string]),
+    );
+  } catch {
+    // A store outage degrades to the placeholder rather than failing the page.
+    return PAPER_CHARTS;
+  }
+
+  if (covers.size === 0) return PAPER_CHARTS;
+
+  return PAPER_CHARTS.map((chart) => {
+    const cover = covers.get(chart.playlistId);
+    if (!cover) return chart;
+    return {
+      ...chart,
+      image: cover,
+      imageAlt: `${chart.title} — official Spotify playlist cover`,
+    };
+  });
 }
 
 export function getPaperChartSlugs(): string[] {

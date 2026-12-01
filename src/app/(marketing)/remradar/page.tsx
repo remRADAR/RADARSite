@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import { FounderLanyard } from "@/components/marketing/FounderLanyard";
+import { FounderPortfolioReveal } from "@/components/marketing/FounderPortfolioReveal";
 import { StructuredData } from "@/components/StructuredData";
 
 // Brand purpose and the five-part artist-support model are adapted from REM's
@@ -110,7 +111,9 @@ export default function RemRadarPage() {
           </p>
         </div>
         <div className="min-w-0 p-4 md:p-8">
-          <FounderLanyard />
+          <FounderPortfolioReveal>
+            <FounderLanyard />
+          </FounderPortfolioReveal>
         </div>
       </section>
 
@@ -126,7 +129,7 @@ export default function RemRadarPage() {
             >
               FROM FIRST SIGNAL TO LASTING SUPPORT.
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed texd-muted-foreground md:text-lg">
               REM describes its work as a connected path for emerging artists—from discovery and
               identity through distribution, community, and sustainable growth.
             </p>
