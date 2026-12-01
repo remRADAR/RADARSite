@@ -1,12 +1,12 @@
-name: Apply podcast NeuralBrain change
+name: Vendor NeuralBrain
 
-# One-off. The change touches 27 files (15 text edits, 12 binary asset
-# deletions, two vendored JS modules totalling 264 KB), too large for the
-# contents API. Applies the reviewed patch, vendors NeuralBrain from the
-# Framer CDN, verifies, and commits to this branch.
+# One-off. The vendored NeuralBrain runtime and its brain mesh data total
+# 264 KB, too large for the contents API, so this fetches them from the
+# canonical Framer CDN, rewrites the imports to local paths, verifies, and
+# commits. Removed once the branch is merged.
 #
-# Loop guard: runs only while the vendored mesh data is absent, so the commit
-# it pushes does not retrigger it. Removed once the branch is merged.
+# Loop guard: runs only while the mesh data is absent, so its own commit does
+# not retrigger it.
 
 on:
   push:
@@ -16,16 +16,14 @@ permissions:
   contents: write
 
 jobs:
-  apply:
+  vendor:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: feat/podcast-neural-brain
 
-      # Loop guard: once the vendored mesh data is in the tree the work is done,
-      # so the commit this job pushes does not retrigger it.
-      - name: Check whether already applied
+      - name: Check whether already vendored
         id: guard
         run: |
           if [ -f src/components/marketing/neural-brain/brainData.js ]; then
@@ -40,20 +38,11 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Apply patch and vendor NeuralBrain
+      - name: Fetch and rewrite
         if: steps.guard.outputs.applied == 'false'
         run: |
           set -euo pipefail
-          B=https://static.teamily.ai/sites/1e9e9069-bab0-4c88-bbab-793daf75ea0d/documents/podcast-neural-brain
-          curl -fsSL --retry 3 "$B/change.patch" -o /tmp/change.patch
-          curl -fsSL --retry 3 "$B/deletes.txt"   -o /tmp/deletes.txt
-          echo "patch: $(wc -c < /tmp/change.patch) bytes"
-          git apply --verbose --whitespace=nowarn /tmp/change.patch
-          while IFS= read -r f; do
-            if [ -n "$f" ]; then git rm -f --quiet "$f"; fi
-          done < /tmp/deletes.txt
           D=src/components/marketing/neural-brain
-          mkdir -p "$D"
           M=https://framerusercontent.com/modules/JVMmym8aZWgEpIGypowU/dZBfieHBLCQvZdQ9YpK1
           curl -fsSL --retry 3 "$M/NeuralBrain.js" -o /tmp/nb.js
           curl -fsSL --retry 3 "$M/brainData.js"  -o /tmp/bd.js
@@ -70,8 +59,6 @@ jobs:
           echo '--- resolved imports ---'
           grep -oE 'from"[^"]+"' "$D/NeuralBrainCore.js" | sort -u
           ! grep -q 'framerusercontent.com' "$D/NeuralBrainCore.js"
-          echo '--- changed files ---'
-          git status --porcelain | head -40
 
       - name: Typecheck, lint, build
         if: steps.guard.outputs.applied == 'false'
@@ -91,5 +78,5 @@ jobs:
           git config user.email "agent@teamily.ai"
           git add -A
           git diff --cached --stat
-          git commit -m "feat(podcast): replace baby opener with NeuralBrain, drop eye frame, single-line text"
+          git commit -m "chore(podcast): vendor NeuralBrain runtime and mesh data"
           git push
