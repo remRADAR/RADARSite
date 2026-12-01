@@ -1,0 +1,248 @@
+/*
+ * Living Sky — footer atmosphere.
+ *
+ * Layer order inside .scene:
+ *   .frame   one full-bleed frame filling the whole footer
+ *   .base    the approved master photograph, static
+ *   .skyClip the sky-only cut of that same photograph, drifting
+ *   .tint    one crossfading gradient per local-time phase
+ *   .scrim   fixed contrast veil that keeps footer text legible in every phase
+ *
+ * The footer's own aspect ratio swings from ~0.26 (a tall phone stack) to ~3.5
+ * (a short ultrawide bar). The photograph fills that frame edge to edge at
+ * every width — never distorted, never letterboxed — and each breakpoint
+ * carries its own focal point so the statue and stadium stay in the crop
+ * instead of sliding out of it.
+ *
+ * The sky layer carries an alpha cut on the horizon (see
+ * scripts/living-sky-assets.mjs), so nothing below the skyline can ever move.
+ * Transform-only animation keeps this on the compositor; both layers stop when
+ * the footer is offscreen or the visitor prefers reduced motion.
+ */
+
+/* Negative z-index keeps the scene above the footer's own bg-ink but below
+   every content block; the footer isolates, so it cannot escape the stacking
+   context. */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #06080d;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  transition: filter 14s linear;
+  transform: translateZ(0);
+}
+
+.base,
+.sky {
+  position: absolute;
+  inset: 0;
+  /* Anchor to the top of the photograph: on wide screens the cover crop then
+     eats foreground road and, on tall ones, nothing at all — the sky survives
+     at every width, which is the point of the section. */
+  background-position: 50% 0%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.base {
+  background-image: url("/media/living-sky/scene-desktop.webp");
+}
+
+.skyClip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sky {
+  background-image: url("/media/living-sky/sky-desktop.webp");
+  transform-origin: 50% 90%;
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Two speeds: the near cut carries the clouds, the far cut adds a slower,
+   quieter haze behind them so the drift reads as depth rather than sliding. */
+.skyNear {
+  animation-name: driftNear;
+  animation-duration: 210s;
+}
+
+.skyFar {
+  opacity: 0.4;
+  filter: blur(1.5px);
+  animation-name: driftFar;
+  animation-duration: 320s;
+}
+
+.skyClip[data-active="false"] .sky {
+  animation-play-state: paused;
+}
+
+@keyframes driftNear {
+  from {
+    transform: scale(1.02) translate3d(-0.5%, 0.15%, 0);
+  }
+  to {
+    transform: scale(1.075) translate3d(0.9%, -0.35%, 0);
+  }
+}
+
+@keyframes driftFar {
+  from {
+    transform: scale(1.05) translate3d(0.7%, -0.2%, 0);
+  }
+  to {
+    transform: scale(1.11) translate3d(-0.8%, 0.3%, 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Atmospheric states.
+ *
+ * Exposure, colour temperature and contrast only — never detail. Each phase is
+ * graded to be recognisable at a glance through the scrim: warm gold morning,
+ * bright neutral afternoon, burnt sunset evening, deep blue night.
+ * ------------------------------------------------------------------------- */
+
+.scene[data-phase="morning"] .stage {
+  filter: brightness(1.16) saturate(1.16) contrast(0.94);
+}
+
+.scene[data-phase="afternoon"] .stage {
+  filter: brightness(1.3) saturate(0.76) contrast(1.02) hue-rotate(6deg);
+}
+
+.scene[data-phase="evening"] .stage {
+  filter: brightness(1) saturate(1.32) contrast(1.06) hue-rotate(-7deg);
+}
+
+.scene[data-phase="night"] .stage {
+  filter: brightness(0.8) saturate(0.6) contrast(1.04) hue-rotate(-14deg);
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 9s ease-in-out;
+}
+
+.tint[data-on="true"] {
+  opacity: 1;
+}
+
+/* Morning: low gold sun washing in from the left, cool shadow top-right. */
+.tint[data-tint="morning"] {
+  background:
+    radial-gradient(66% 58% at 0% 36%, rgb(255 176 92 / 56%), transparent 63%),
+    radial-gradient(90% 54% at 94% 2%, rgb(64 96 144 / 24%), transparent 70%),
+    linear-gradient(196deg, rgb(255 200 132 / 16%), transparent 54%);
+}
+
+/* Afternoon: high, clean daylight — lifted whites, cool cast, airy. */
+.tint[data-tint="afternoon"] {
+  background:
+    radial-gradient(120% 86% at 44% -16%, rgb(176 216 255 / 58%), transparent 66%),
+    radial-gradient(80% 46% at 82% 16%, rgb(236 250 255 / 18%), transparent 70%),
+    linear-gradient(180deg, rgb(108 168 214 / 26%), rgb(214 242 255 / 6%));
+}
+
+/* Evening: burnt sunset — amber core, magenta sky, indigo falling behind. */
+.tint[data-tint="evening"] {
+  background:
+    radial-gradient(62% 56% at 0% 38%, rgb(255 128 34 / 50%), transparent 61%),
+    radial-gradient(116% 66% at 74% 0%, rgb(156 48 140 / 48%), transparent 72%),
+    linear-gradient(180deg, rgb(28 12 52 / 32%), rgb(255 100 38 / 16%));
+}
+
+/* Night: blue hour — deep navy, crushed saturation, subtle city glow. */
+.tint[data-tint="night"] {
+  background:
+    radial-gradient(120% 76% at 50% 0%, rgb(22 54 120 / 52%), transparent 76%),
+    radial-gradient(58% 38% at 50% 56%, rgb(255 176 92 / 10%), transparent 72%),
+    linear-gradient(180deg, rgb(1 5 22 / 48%), rgb(2 6 18 / 38%));
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(6 8 13 / 34%) 0%,
+    rgb(6 8 13 / 44%) 42%,
+    rgb(6 8 13 / 62%) 78%,
+    rgb(6 8 13 / 74%) 100%
+  );
+}
+
+/* Phones: the portrait master, framed on the statue and the stadium rather
+   than the empty city at the far right. */
+@media (max-width: 767px) {
+  .base {
+    background-image: url("/media/living-sky/scene-mobile.webp");
+  }
+
+  .sky {
+    background-image: url("/media/living-sky/sky-mobile.webp");
+  }
+
+  .base,
+  .sky {
+    background-position: 36% 0%;
+  }
+
+  /* The phone crop sits on the bright stadium and sunrise, so the veil runs a
+     little denser here to keep the small mono links readable. */
+  .scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(6 8 13 / 50%) 0%,
+      rgb(6 8 13 / 56%) 40%,
+      rgb(6 8 13 / 68%) 78%,
+      rgb(6 8 13 / 80%) 100%
+    );
+  }
+}
+
+/* The narrowest tablet widths are nearly square: hold the statue in frame. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .base,
+  .sky {
+    background-position: 26% 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    transition: none;
+  }
+
+  .sky {
+    animation: none;
+    transform: scale(1.02);
+  }
+
+  .skyFar {
+    opacity: 0.3;
+  }
+
+  .tint {
+    transition: none;
+  }
+}
