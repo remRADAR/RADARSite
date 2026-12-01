@@ -1,4 +1,4 @@
-import { bindings, defineConfig, defineWorker } from "cf/config";
+import { bindings, defineConfig, defineWorker, exports } from "cf/config";
 import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
 
 // Response caching is served by Cloudflare's Workers Cache on the
@@ -18,6 +18,17 @@ export default defineConfig({
     ...cache,
     name: "radarsite-staging",
     entrypoint: "vinext/server/fetch-handler",
+    // The "CacheMetadata" Durable Object class was provisioned by the previous
+    // Response Store configuration and its namespace still exists on the
+    // deployed Worker. The Workers Cache configuration no longer declares it,
+    // and the class is no longer exported by the code, so Cloudflare rejects
+    // the deploy with `provisioned_class_missing_from_config` unless the
+    // namespace is explicitly retired. This tombstone retires it once; it can
+    // be removed after a successful deploy.
+    exports: {
+      ...cache.exports,
+      CacheMetadata: exports.durableObject({ state: "deleted" }),
+    },
     compatibilityDate: "2026-10-28",
     compatibilityFlags: ["nodejs_compat"],
     assets: {
