@@ -3,8 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./FounderPortfolioReveal.module.css";
 
-const PORTFOLIO_URL = "/documents/cza-of-rem-portfolio.html";
-const INFOGRAPHIC = "/images/founder/cza-portfolio-infographic.jpg";
+// Both assets are referenced from the founder's own delivery URLs rather than
+// vendored into the repo: the infographic is a 1080x1920 sheet and the
+// portfolio is a 344KB standalone HTML document, so bundling them would add
+// half a megabyte of binaries to every build for two files that change
+// independently of the site. Swap these for local paths if they ever need to
+// be served from our own origin.
+const PORTFOLIO_URL =
+  "https://imserver.teamily.ai/im_api/object/5250041296965348/msg_file_1a231e2787984dff3c49b56c9de1919e_1/CZA%20OF%20REM%20-%20PORTFOLIO.html";
+const INFOGRAPHIC =
+  "https://teamily-storage.becdn.net/im/images/5250041296965348/a35e2903-1f24-4c60-8492-5dabe1cd9d6a.msg_picture_1a231e2787984dff3c49b56c9de1919e_0.jpg";
 
 type FounderPortfolioRevealProps = {
   /** Rendered inside the trigger; the pass itself is the button face. */
