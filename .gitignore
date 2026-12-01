@@ -64,3 +64,6 @@ android/keystore.properties
 *.jks
 *.keystore
 evidence/build-output/
+
+# Living Sky scratch renders (source masters live in assets/living-sky)
+.tmp-livingsky/

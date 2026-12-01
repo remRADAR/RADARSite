@@ -2,15 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSyncExternalStore, useState, type ComponentType } from "react";
+import { useSyncExternalStore, type ComponentType } from "react";
 import { FaLinkedinIn } from "react-icons/fa6";
 import { SiFacebook, SiInstagram, SiThreads, SiTiktok, SiX, SiYoutube } from "react-icons/si";
-import { ChevronDown, Link2 } from "lucide-react";
+import { Link2 } from "lucide-react";
 import { Marquee } from "@/components/motion/Marquee";
+import { LivingSky } from "./LivingSky";
+import { SocialLogoCarousel } from "./SocialLogoCarousel";
 import { RADARME_URL } from "@/lib/ia-content";
 import { getSiteOverridesServerSnapshot, getSiteOverridesSnapshot, parseSiteOverrides, subscribeToSiteOverrides } from "@/lib/site-overrides";
 
-const NAV = [{ href: "/radarmusic", label: "THE RADARMusic" }, { href: "/ontheradar", label: "ON THE RADAR" }, { href: "/about", label: "ABOUT" }, { href: "/privacy", label: "PRIVACY" }, { href: "/terms", label: "TERMS" }, { href: RADARME_URL, label: "RADARMe ↗" }];
 const SOCIALS = [
   { href: "https://www.instagram.com/remradar/", label: "Instagram", Icon: SiInstagram },
   { href: "https://x.com/RADARCharts", label: "X", Icon: SiX },
@@ -19,6 +20,54 @@ const SOCIALS = [
   { href: "https://www.linkedin.com/company/radarcharts/", label: "LinkedIn", Icon: FaLinkedinIn },
   { href: "https://www.youtube.com/@remradar", label: "YouTube", Icon: SiYoutube },
   { href: "https://www.tiktok.com/@radarcharts", label: "TikTok", Icon: SiTiktok },
+];
+
+const SUBMISSIONS_EMAIL = "submissions@radarcharts.net";
+const MUSIC_EMAIL = "music@radarcharts.net";
+
+type FooterLink = { label: string; href: string; external?: boolean };
+
+/**
+ * Footer indexes only carry destinations that exist in this app. Items from the
+ * RADARCharts master footer brief without a page (artist development,
+ * representation, marketing, documentation, sync, partnerships, story/press
+ * submission flows, most policy pages) are deliberately absent rather than
+ * rendered as dead or invented links.
+ */
+const FOOTER_INDEXES: Array<{ title: string; links: FooterLink[] }> = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Music", href: "/radarmusic" },
+      { label: "Charts", href: "/radarmusic/charts" },
+      { label: "Spotlight", href: "/ontheradar/articles/spotlight/page/1" },
+      { label: "Press", href: "/ontheradar/articles/press/page/1" },
+      { label: "Magazine & Episodes", href: "/ontheradar/magazine" },
+      { label: "RADARMe", href: RADARME_URL, external: true },
+    ],
+  },
+  {
+    title: "The Ecosystem",
+    links: [
+      { label: "About RADARCharts", href: "/about" },
+      { label: "The RADARCharts Ecosystem", href: "/about/ecosystem" },
+    ],
+  },
+  {
+    title: "Participate",
+    links: [
+      { label: "Submit Music", href: `mailto:${MUSIC_EMAIL}` },
+      { label: "Submit a Story", href: `mailto:${SUBMISSIONS_EMAIL}` },
+      { label: "Submit Press Release", href: `mailto:${SUBMISSIONS_EMAIL}` },
+    ],
+  },
+  {
+    title: "Information",
+    links: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Use", href: "/terms" },
+    ],
+  },
 ];
 
 /**
@@ -49,16 +98,43 @@ const SOCIAL_ICONS = new Map(SOCIALS.map((social) => [social.label, social.Icon]
 const socialIconFor = (label: string): ComponentType<SocialIconProps> =>
   (SOCIAL_ICONS.get(canonicalSocialLabel(label)) ?? Link2) as unknown as ComponentType<SocialIconProps>;
 
+function FooterLinkItem({ href, label, external }: FooterLink) {
+  const className = "w-fit font-mono text-sm font-bold uppercase tracking-widest transition-colors hover:text-flare";
+  if (external || href.startsWith("http") || href.startsWith("mailto:")) {
+    return (
+      <a href={href} className={className} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+        {label}
+      </a>
+    );
+  }
+  return <Link href={href} className={className}>{label}</Link>;
+}
+
 export function SiteFooter() {
   const snapshot = useSyncExternalStore(subscribeToSiteOverrides, getSiteOverridesSnapshot, getSiteOverridesServerSnapshot);
   const overrides = parseSiteOverrides(snapshot);
   const socialLinks = overrides.socialLinks.filter((link) => link.enabled);
-  const nav = (overrides.footerNav.length ? overrides.footerNav.filter((item) => item.visible).sort((a, b) => a.group.localeCompare(b.group)).map((item) => ({ href: item.url, label: item.label, newTab: item.newTab })) : NAV).map((item) => item.label === "RADARMe ↗" ? { ...item, href: overrides.radarMeUrl || RADARME_URL } : item);
-  const [indexOpen, setIndexOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
+  const radarMeUrl = overrides.radarMeUrl || RADARME_URL;
+  const year = new Date().getFullYear();
+
+  const indexes = FOOTER_INDEXES.map((index) => ({
+    ...index,
+    links: index.links.map((link) => (link.label === "RADARMe" ? { ...link, href: radarMeUrl } : link)),
+  }));
+
+  // Studio-authored footer links are additive: an editor can add a column
+  // without losing the built-in indexes.
+  const studioIndex = overrides.footerNav.filter((item) => item.visible);
+  if (studioIndex.length) {
+    indexes.push({
+      title: "Site Index",
+      links: studioIndex.map((item) => ({ label: item.label, href: item.url, external: item.newTab || item.url.startsWith("http") })),
+    });
+  }
 
   return (
-    <footer className="on-dark bg-ink text-paper">
+    <footer className="on-dark relative isolate overflow-hidden bg-ink text-paper">
+      <LivingSky />
       <div className="overflow-hidden border-b-2 border-paper py-6">
         <Marquee durationSeconds={24}>
           <span className="mx-8 display text-[clamp(2.5rem,7vw,6rem)] leading-none">remRADAR</span>
@@ -72,63 +148,53 @@ export function SiteFooter() {
           />
         </Marquee>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3">
-        <div className="border-b-2 border-paper p-6 md:border-b-0 md:border-r-2 md:p-8">
-          <button
-            type="button"
-            onClick={() => setIndexOpen((open) => !open)}
-            aria-expanded={indexOpen}
-            aria-controls="site-footer-index"
-            className="flex w-fit items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-flare"
-          >
-            (Index)
-            <ChevronDown
-              aria-hidden
-              size={13}
-              strokeWidth={2.5}
-              className={`transition-transform duration-200 ${indexOpen ? "rotate-180" : ""}`}
-            />
-          </button>
-          <nav
-            id="site-footer-index"
-            aria-hidden={!indexOpen}
-            className={`mt-4 flex flex-col gap-2 overflow-hidden transition-all duration-200 ${indexOpen ? "max-h-96 visible opacity-100" : "max-h-0 invisible opacity-0"}`}
-          >
-            {nav.map((n) => n.href.startsWith("http") ? <a key={n.label} href={n.href} target="_blank" rel="noreferrer" className="w-fit font-mono text-sm font-bold uppercase tracking-widest transition-colors hover:text-flare">{n.label}</a> : <Link key={n.label} href={n.href} className="w-fit font-mono text-sm font-bold uppercase tracking-widest transition-colors hover:text-flare">{n.label}</Link>)}
-          </nav>
-        </div>
+
+      <nav aria-label="Footer" className="grid grid-cols-2 border-b-2 border-paper md:grid-cols-4">
+        {indexes.map((index) => (
+          <div key={index.title} className="border-b-2 border-paper p-6 md:border-b-0 md:border-r-2 md:p-8 md:last:border-r-0">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+              ({index.title})
+            </p>
+            <ul className="mt-4 flex flex-col gap-2">
+              {index.links.map((link) => (
+                <li key={`${index.title}-${link.label}`} className="flex">
+                  <FooterLinkItem {...link} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <div className="grid grid-cols-1 border-b-2 border-paper md:grid-cols-2">
         <div className="border-b-2 border-paper p-6 md:border-b-0 md:border-r-2 md:p-8">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">(Social)</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {socialLinks.map(({ href, label }) => { const Icon = socialIconFor(label); return <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`Follow remRADAR on ${label}`} title={label} className="brut-border border-paper inline-flex h-11 w-11 items-center justify-center text-paper transition-colors hover:bg-flare hover:text-flare-foreground"><Icon aria-hidden size={19} /></a>; })}
-          </div>
+          <SocialLogoCarousel
+            className="mt-4"
+            items={socialLinks.map(({ href, label }) => ({ href, label, Icon: socialIconFor(label) }))}
+          />
         </div>
         <div className="p-6 md:p-8">
-          <button
-            type="button"
-            onClick={() => setAboutOpen((open) => !open)}
-            aria-expanded={aboutOpen}
-            aria-controls="site-footer-about"
-            className="flex w-fit items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:text-flare"
-          >
-            (remRADAR)
-            <ChevronDown
-              aria-hidden
-              size={13}
-              strokeWidth={2.5}
-              className={`transition-transform duration-200 ${aboutOpen ? "rotate-180" : ""}`}
-            />
-          </button>
-          <div
-            id="site-footer-about"
-            className={`overflow-hidden transition-all duration-200 ${aboutOpen ? "mt-4 max-h-40 visible opacity-100" : "mt-0 max-h-0 invisible opacity-0"}`}
-          >
-            <p className="font-mono text-sm uppercase leading-relaxed tracking-wide">A music ecosystem for artists, releases, stories, projects, and the people moving culture forward.</p>
+          <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-muted-foreground">(RADARCharts)</p>
+          <p className="mt-4 max-w-md font-mono text-sm uppercase leading-relaxed tracking-wide">
+            A music ecosystem for artists, releases, stories, projects, and the people moving culture forward.
+            RADARCharts operates within the REM ecosystem.
+          </p>
+          <p className="mt-5 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-widest text-flare">
+            Protect the music. Protect the fans.
+          </p>
+          <div className="mt-5 flex flex-col gap-1 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+            <a href={`mailto:${SUBMISSIONS_EMAIL}`} className="w-fit transition-colors hover:text-flare">{SUBMISSIONS_EMAIL}</a>
+            <a href={`mailto:${MUSIC_EMAIL}`} className="w-fit transition-colors hover:text-flare">{MUSIC_EMAIL}</a>
+            <a href="https://www.instagram.com/remradar/" target="_blank" rel="noreferrer" className="w-fit transition-colors hover:text-flare">
+              @remradar
+            </a>
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-between border-t-2 border-paper px-6 py-4 md:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">© REM 2026</p>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 px-6 py-4 md:px-8">
+        <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">© REM {year}</p>
         <p className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">All rights reserved</p>
       </div>
     </footer>

@@ -13,7 +13,7 @@ export function EventArchiveHero() {
         <HeroCinematic slides={slides} fallbackSrc={heroConfig.reducedMotionFallback} resolveSrc={(slide) => slide.src} />
       </div>
       <div className={styles.scrim} aria-hidden="true" />
-      <div className={styles.logoFlow}>
+      <div className={styles.logoFlow} aria-hidden="true">
         {/* The animated STAY AKTIV mark. A plain <img> on purpose: next/image
             would re-encode the GIF through the optimiser and flatten it to a
             single frame, killing the animation. The GIF carries its own alpha,
@@ -21,7 +21,7 @@ export function EventArchiveHero() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/brand/stayaktiv-mark.gif"
-          alt="STAY AKTIV"
+          alt=""
           width={384}
           height={384}
           className={styles.logoBase}
