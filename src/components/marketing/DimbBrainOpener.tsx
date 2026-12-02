@@ -4,6 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import NeuralBrain from "./neural-brain/NeuralBrainCore";
 import styles from "./DimbBrainOpener.module.css";
 
+const FALLBACK_INK = "#D9DEE8";
+
+function readInkToken(): string {
+  if (typeof window === "undefined") return FALLBACK_INK;
+  const value = getComputedStyle(document.documentElement)
+    .getPropertyValue("--ink")
+    .trim();
+  return value || FALLBACK_INK;
+}
+
 /**
  * Frame 1 of the DuMb podcast opener.
  *
@@ -28,6 +38,18 @@ export function DimbBrainOpener() {
   const [mounted, setMounted] = useState(
     () => typeof window !== "undefined" && typeof IntersectionObserver === "undefined",
   );
+  // The canvas used to hard-paint a black field with fixed pale particles, so
+  // in light mode it sat as a black box on paper. Now the canvas stays
+  // transparent and its particles take the live --ink token, so the figure
+  // inverts with the theme like every other outline on the site.
+  const [ink, setInk] = useState(readInkToken);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => setInk(readInkToken()));
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -69,8 +91,9 @@ export function DimbBrainOpener() {
                 autoRotationSpeed={0.035}
                 pulseEnabled
                 pulseInterval={4.4}
-                backgroundColor="#000000"
-                particleColor="#D9DEE8"
+                backgroundColor="transparent"
+                particleColor={ink}
+                meshColor={ink}
               />
             </div>
           ) : (

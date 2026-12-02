@@ -53,7 +53,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  // The browser and installed-app chrome follow the same field the page does:
+  // ink on paper in light mode, paper on ink in dark mode.
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f2" },
+  ],
 };
 
 export default function RootLayout({
