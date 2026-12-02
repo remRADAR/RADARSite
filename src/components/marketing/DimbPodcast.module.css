@@ -13,6 +13,11 @@
   flex-direction: column;
   gap: clamp(3rem, 7vw, 6rem);
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  /* Same safe-area contract as the opener: when the page runs standalone,
+     nothing important sits under the home indicator or the display cutout. */
+  padding-left: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left));
+  padding-right: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right));
+  padding-bottom: max(clamp(3rem, 6vw, 5rem), env(safe-area-inset-bottom));
   /* No-wrap labels can be a touch wider than the column on the narrowest
      phones; clip the overflow instead of letting the page scroll sideways. */
   overflow-x: clip;
@@ -333,5 +338,49 @@
     font-size: 0.6rem;
     line-height: 1.55;
     letter-spacing: 0.02em;
+  }
+}
+
+/* Small phones: the section head, the transcript stamps and the strip all
+   tighten so 320-380px columns read as composed, not squeezed. */
+@media (max-width: 480px) {
+  .page {
+    gap: clamp(2.25rem, 9vw, 3.5rem);
+  }
+  .sectionHead {
+    gap: 1rem 1.25rem;
+    padding-bottom: 0.75rem;
+  }
+  .note {
+    max-width: 100%;
+  }
+  .playerBar {
+    gap: 0.75rem;
+  }
+  .transcriptLine {
+    gap: 0.75rem;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    padding: 0.85rem 0;
+  }
+  .strip {
+    gap: 0.75rem;
+  }
+  .stripActions {
+    width: 100%;
+  }
+  .chip {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+/* Wide desktop / TV: the column holds its 1180px cap while the vertical
+   rhythm opens up, so 4K does not read as a stretched phone layout. */
+@media (min-width: 1440px) {
+  .page {
+    gap: clamp(4rem, 5vw, 7rem);
+  }
+  .split {
+    gap: 3.5rem;
   }
 }

@@ -40,11 +40,17 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Allows the page to promote an installed-but-waiting worker without a reload
+// cycle it did not ask for: the worker only skips waiting on explicit signal.
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") self.skipWaiting();
+});
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  // Only top-level navigations are considered, and only when they fail. Every
-  // successful request is served straight from the network, uncached.
-  if (request.mode !== "navigate") return;
+  // Only top-level GET navigations are considered, and only when they fail.
+  // Every successful request is served straight from the network, uncached.
+  if (request.mode !== "navigate" || request.method !== "GET") return;
   event.respondWith(
     fetch(request).catch(() =>
       caches
