@@ -21,7 +21,7 @@ export function WorkEntry({ project, reverse, className, photo }: WorkEntryProps
   const overrideSnapshot = useSyncExternalStore(subscribeToSiteOverrides, getSiteOverridesSnapshot, getSiteOverridesServerSnapshot);
   const overrides = parseSiteOverrides(overrideSnapshot);
   const managedPhoto = overrides.media[`work:${project.slug}`];
-  const renderedPhoto = managedPhoto ? { url: managedPhoto, width: 1680, height: 945, alt: project.title, credit: { name: "RADARCharts", link: "https://radarcharts.com" } } : photo;
+  const renderedPhoto = managedPhoto ? { url: managedPhoto, width: 1680, height: 945, alt: project.title, credit: { name: "RADARCharts", link: "https://radarcharts.net" } } : photo;
   const index = String(caseStudies.findIndex((c) => c.slug === project.slug) + 1).padStart(2, "0");
 
   return (

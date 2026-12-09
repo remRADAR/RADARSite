@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Badge, Button, Icon, cx, type IconName } from "@/components/admin/studio-ui";
 
-export type StudioView = "dashboard" | "articles" | "media" | "music" | "charts" | "tracks" | "site" | "health" | "tools";
+export type StudioView = "dashboard" | "articles" | "media" | "music" | "charts" | "tracks" | "cutouts" | "site" | "health" | "tools";
 
 type NavItem = { view: StudioView; label: string; icon: IconName; hint: string };
 type NavGroup = { title: string; items: NavItem[] };
@@ -26,6 +26,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { view: "music", label: "Release links", icon: "music", hint: "Release panels" },
       { view: "charts", label: "Charts", icon: "chart", hint: "Playlists" },
+      { view: "cutouts", label: "Cutout gaps", icon: "track", hint: "Songs without cutouts" },
     ],
   },
   {
@@ -45,6 +46,7 @@ const VIEW_TITLES: Record<StudioView, string> = {
   music: "Release links",
   charts: "Charts",
   tracks: "Track stories",
+  cutouts: "Cutout gaps",
   site: "Site composition",
   health: "Health check",
   tools: "Tools",
@@ -144,7 +146,7 @@ export function StudioShell({
       </header>
 
       <div className="flex">
-        {/* Sidebar — desktop */}
+        {/* Sidebar - desktop */}
         <aside className="sticky top-[3.25rem] hidden h-[calc(100vh-3.25rem)] w-60 shrink-0 overflow-y-auto border-r border-neutral-800 bg-neutral-950 px-2 py-4 lg:block">
           {nav}
           <div className="mt-6 border-t border-neutral-800 px-3 pt-4">
@@ -155,7 +157,7 @@ export function StudioShell({
           </div>
         </aside>
 
-        {/* Sidebar — mobile drawer */}
+        {/* Sidebar - mobile drawer */}
         {mobileOpen ? (
           <div className="fixed inset-0 z-30 lg:hidden">
             <button type="button" className="absolute inset-0 bg-black/70" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />

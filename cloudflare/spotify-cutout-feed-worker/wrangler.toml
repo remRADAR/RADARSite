@@ -1,0 +1,16 @@
+name = "radarcharts-cutout-feed"
+main = "src/index.ts"
+compatibility_date = "2026-09-24"
+previews = {}
+
+[triggers]
+# Hourly. The refresh is idempotent: it rebuilds the feed from the live
+# published content store and overwrites the snapshot only when it succeeds.
+# Every published song therefore has a current cutout within the hour of any
+# editorial change.
+crons = ["15 * * * *"]
+
+[vars]
+RADAR_CUTOUT_FEED_URL = "https://radarcharts.net/api/spotify/cutouts/refresh"
+# Set the secret before deployment:
+# wrangler secret put RADAR_CUTOUT_FEED_TOKEN

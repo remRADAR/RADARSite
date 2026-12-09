@@ -58,4 +58,37 @@ export function normalizeTrackStory(input: unknown): TrackStory {
 export function getAllTrackStories(content: ContentCollections): TrackStory[] { return (content.tracks || []).flatMap((record) => { try { return [normalizeTrackStory(record)]; } catch { return []; } }); }
 export function getTrackStories(content: ContentCollections): TrackStory[] { return getAllTrackStories(content).filter((item) => item.status === "published"); }
 export function trackPath(track: Pick<TrackStory, "slug">) { return `/radarmusic/tracks/${encodeURIComponent(track.slug)}`; }
-export function musicRecordingStructuredData(track: TrackStory, canonicalUrl: string) { return { "@context": "https://schema.org", "@type": "MusicRecording", "@id": `${canonicalUrl}#recording`, name: track.title, url: canonicalUrl, byArtist: { "@type": "MusicGroup", name: track.artistName, ...(track.artistSlug ? { url: `/radarmusic/artists/${track.artistSlug}` } : {}) }, ...(track.releaseTitle ? { inAlbum: { "@type": "MusicAlbum", name: track.releaseTitle, ...(track.releaseSlug ? { url: `/radarmusic/releases/${track.releaseSlug}` } : {}) } } : {}), sameAs: track.sourceUrls, description: track.description || track.background }; }
+
+/**
+ * The single mapping from a cutout card to a schema.org CreativeWork.
+ *
+ * Both the track page JSON-LD (below) and the public cutout feed
+ * (src/lib/spotify/cutout-feed.ts) call this, so the two surfaces cannot drift.
+ * It lives here rather than in cutout-feed.ts because cutout-feed.ts already
+ * imports from this module; the reverse import would be a cycle.
+ */
+export function cutoutAboutJsonLd(cards: StorySyncCard[], fallbackUrl: string) {
+  return cards.map((card) => ({
+    "@type": "CreativeWork" as const,
+    name: card.title,
+    text: card.body,
+    position: card.atSeconds,
+    url: card.sourceUrl || fallbackUrl,
+  }));
+}
+
+/** Card bodies joined into one plain-text abstract, capped at 1000 chars. */
+export function cutoutAbstract(cards: StorySyncCard[], max = 1000) {
+  const joined = cards.map((card) => card.body.replace(/\s+/g, " ").trim()).filter(Boolean).join(" ");
+  return joined.length <= max ? joined : `${joined.slice(0, max - 1).trimEnd()}…`;
+}
+
+export function musicRecordingStructuredData(track: TrackStory, canonicalUrl: string) {
+  // Sort by timestamp so the page JSON-LD matches the feed exactly: the feed
+  // orders cards by atSeconds, and a raw CMS record may not be pre-sorted.
+  const cards = (Array.isArray(track.storySyncCards) ? track.storySyncCards : [])
+    .slice()
+    .sort((a, b) => a.atSeconds - b.atSeconds);
+  const abstract = cutoutAbstract(cards);
+  return { "@context": "https://schema.org", "@type": "MusicRecording", "@id": `${canonicalUrl}#recording`, name: track.title, url: canonicalUrl, byArtist: { "@type": "MusicGroup", name: track.artistName, ...(track.artistSlug ? { url: `/radarmusic/artists/${track.artistSlug}` } : {}) }, ...(track.releaseTitle ? { inAlbum: { "@type": "MusicAlbum", name: track.releaseTitle, ...(track.releaseSlug ? { url: `/radarmusic/releases/${track.releaseSlug}` } : {}) } } : {}), sameAs: track.sourceUrls, description: track.description || track.background, ...(abstract ? { abstract } : {}), ...(cards.length ? { about: cutoutAboutJsonLd(cards, canonicalUrl) } : {}) };
+}
