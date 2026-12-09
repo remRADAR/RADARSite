@@ -116,7 +116,9 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const body = init?.body ? (typeof init.body === "string" && init.body.trimStart().startsWith("{") ? JSON.parse(init.body) : String(init.body)) : null;
   calls.push({ method, url, body });
 
-  if (url.includes("accounts.spotify.com")) {
+  // Compare the parsed hostname, not a substring: "accounts.spotify.com" can
+  // appear in a path or query of an unrelated host.
+  if (new URL(url).hostname === "accounts.spotify.com") {
     return new Response(JSON.stringify({ access_token: "access", expires_in: 3600 }), { status: 200, headers: { "content-type": "application/json" } });
   }
   if (method === "POST" && url.endsWith("/me/playlists")) {

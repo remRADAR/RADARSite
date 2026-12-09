@@ -71,7 +71,32 @@ assert.equal(feed.counts.totalCards, 2);
 for (const t of feed.tracks) {
   assert.ok(t.cutoutUrl.startsWith("https://radarcharts.net/"), `cutoutUrl must be on .net: ${t.cutoutUrl}`);
 }
-assert.equal(JSON.stringify(feed).includes("radarcharts.com"), false, "serialised feed must contain no .com host");
+// Every absolute URL in the serialised feed must resolve to the canonical host.
+// Parsed, not substring-matched: "radarcharts.com" appearing anywhere in a
+// string proves nothing about which host a URL actually points at.
+const CANONICAL_HOST = "radarcharts.net";
+const urlsInFeed: string[] = [];
+(function collect(node: unknown): void {
+  if (typeof node === "string") {
+    if (/^https?:\/\//i.test(node)) urlsInFeed.push(node);
+    return;
+  }
+  if (Array.isArray(node)) {
+    for (const item of node) collect(item);
+    return;
+  }
+  if (node && typeof node === "object") {
+    for (const value of Object.values(node as Record<string, unknown>)) collect(value);
+  }
+})(feed);
+assert.ok(urlsInFeed.length > 0, "feed must contain absolute URLs to check");
+for (const raw of urlsInFeed) {
+  assert.equal(
+    new URL(raw).hostname,
+    CANONICAL_HOST,
+    `every feed URL must be on ${CANONICAL_HOST}, got ${raw}`,
+  );
+}
 
 // cards are ordered by timestamp
 const cards = feed.tracks.find((t) => t.slug === "song-with-cards")!.cards;

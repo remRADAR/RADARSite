@@ -27,6 +27,15 @@ import { createHash, randomBytes } from "node:crypto";
 const REDIRECT_URI = "http://127.0.0.1:8888/callback";
 const SCOPES = ["playlist-modify-public", "playlist-modify-private"];
 
+/**
+ * Strip control characters before anything from a network response reaches a
+ * terminal. Without this, a crafted `scope` value could emit ANSI escapes or
+ * newlines and forge log lines (log injection).
+ */
+function safeForLog(value) {
+  return String(value ?? "").replace(/[\u0000-\u001f\u007f-\u009f]/g, "");
+}
+
 const clientId = process.env.SPOTIFY_CLIENT_ID;
 const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
 
@@ -71,8 +80,8 @@ const server = createServer(async (req, res) => {
     process.exit(1);
   }
   if (returnedState !== state) {
-    res.writeHead(400, { "content-type": "text/plain" }).end("State mismatch — aborting.");
-    console.error("State mismatch — aborting.");
+    res.writeHead(400, { "content-type": "text/plain" }).end("State mismatch \u2014 aborting.");
+    console.error("State mismatch \u2014 aborting.");
     server.close();
     process.exit(1);
   }
@@ -100,18 +109,18 @@ const server = createServer(async (req, res) => {
   const payload = await tokenResponse.json().catch(() => null);
 
   if (!tokenResponse.ok || !payload?.refresh_token) {
-    const detail = JSON.stringify(payload).slice(0, 400);
+    const detail = safeForLog(JSON.stringify(payload)).slice(0, 400);
     res.writeHead(500, { "content-type": "text/plain" }).end("Token exchange failed.");
-    console.error(`Token exchange failed (HTTP ${tokenResponse.status}): ${detail}`);
+    console.error(`Token exchange failed (HTTP ${safeForLog(tokenResponse.status)}): ${detail}`);
     server.close();
     process.exit(1);
   }
 
-  res.writeHead(200, { "content-type": "text/plain" }).end("Done — you can close this tab.");
+  res.writeHead(200, { "content-type": "text/plain" }).end("Done \u2014 you can close this tab.");
 
-  console.log("\nGranted scopes :", payload.scope);
-  console.log("Access token   : (expires in " + payload.expires_in + "s — not needed, derive it from the refresh token)");
-  console.log("\nSPOTIFY_WRITE_REFRESH_TOKEN=" + payload.refresh_token + "\n");
+  console.log("\nGranted scopes :", safeForLog(payload.scope));
+  console.log("Access token   : (expires in " + safeForLog(payload.expires_in) + "s \u2014 not needed, derive it from the refresh token)");
+  console.log("\nSPOTIFY_WRITE_REFRESH_TOKEN=" + safeForLog(payload.refresh_token) + "\n");
   console.log("Store that as a secret. Treat it like a password.\n");
 
   server.close();
@@ -119,5 +128,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(8888, "127.0.0.1", () => {
-  console.log("Waiting for the callback on " + REDIRECT_URI + " …");
+  console.log("Waiting for the callback on " + REDIRECT_URI + " \u2026");
 });
