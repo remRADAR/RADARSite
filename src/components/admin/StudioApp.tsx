@@ -13,6 +13,7 @@ import { DEFAULT_TAXONOMY, emptyArticle, type EditorArticle, type StudioTaxonomy
 import { ChartsManagementStudio } from "@/components/admin/ChartsManagementStudio";
 import { ReleaseLinksStudio } from "@/components/admin/ReleaseLinksStudio";
 import { TrackStoryStudio } from "@/components/admin/TrackStoryStudio";
+import { StudioCutoutGapsPanel } from "@/components/admin/StudioCutoutGapsPanel";
 import { AdminSplitStudio } from "@/components/admin/AdminSplitStudio";
 import { StudioPendingIssuesPanel } from "@/components/admin/StudioPendingIssuesPanel";
 import { MigrationControlPanel } from "@/components/admin/MigrationControlPanel";
@@ -39,7 +40,7 @@ export function StudioApp() {
 
   const openArticle = useCallback(async (id: string) => {
     setOpening(true);
-    setMessage("Opening article…");
+    setMessage("Opening article...");
     try {
       const response = await fetch(`/api/studio?view=article&id=${encodeURIComponent(id)}`, { cache: "no-store" });
       if (!response.ok) throw new Error("The article could not be opened.");
@@ -76,7 +77,7 @@ export function StudioApp() {
         }
       }
       setSaving(true);
-      setMessage(nextArticle.status === "published" ? "Publishing…" : "Saving draft…");
+      setMessage(nextArticle.status === "published" ? "Publishing..." : "Saving draft...");
       try {
         const response = await fetch("/api/studio", {
           method: "PUT",
@@ -161,6 +162,12 @@ export function StudioApp() {
         return (
           <LegacyPanel>
             <TrackStoryStudio />
+          </LegacyPanel>
+        );
+      case "cutouts":
+        return (
+          <LegacyPanel>
+            <StudioCutoutGapsPanel />
           </LegacyPanel>
         );
       case "site":

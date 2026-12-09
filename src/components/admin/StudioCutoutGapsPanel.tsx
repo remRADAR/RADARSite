@@ -74,7 +74,7 @@ export function StudioCutoutGapsPanel() {
             </p>
           </div>
           <button type="button" className={button} onClick={() => void check()} disabled={loading}>
-            {loading ? "Checking\u2026" : "Run check again"}
+            {loading ? "Checking..." : "Run check again"}
           </button>
         </div>
 
@@ -170,7 +170,7 @@ export function StudioCutoutGapsPanel() {
                                 Track page
                               </a>
                             ) : (
-                              <span className="font-mono text-[10px] text-neutral-600">\u2014</span>
+                              <span className="font-mono text-[10px] text-neutral-600">&mdash;</span>
                             )}
                           </td>
                         </tr>
@@ -182,7 +182,7 @@ export function StudioCutoutGapsPanel() {
             )}
 
             <p className="mt-4 font-mono text-[9px] uppercase text-neutral-600">
-              Last checked {new Date(payload.checkedAt).toLocaleString()} \u00b7 feed revision {payload.revision.slice(0, 12)}
+              Last checked {new Date(payload.checkedAt).toLocaleString()} &middot; feed revision {payload.revision.slice(0, 12)}
             </p>
           </>
         )}
