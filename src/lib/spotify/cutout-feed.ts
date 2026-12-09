@@ -8,7 +8,7 @@ import { trackPath, cutoutAboutJsonLd, type TrackStory } from "@/lib/track-story
  * Builds the structured payload that carries our published article cutouts
  * (TrackStory `storySyncCards`) for every published track.
  *
- * IMPORTANT — what this feed is and is not:
+ * IMPORTANT \u2014 what this feed is and is not:
  *   Spotify exposes NO public API, endpoint, scope or program that lets a third
  *   party write the in-player notes shown under a track ("About the Song" /
  *   Storyline / Behind the Lyrics). That surface is partner-gated and Spotify
@@ -54,7 +54,7 @@ export type CutoutTrack = {
   relatedArticleSlugs: string[];
   cards: CutoutCard[];
   cardCount: number;
-  /** True when the track is published but has no cards yet — surfaced so the
+  /** True when the track is published but has no cards yet \u2014 surfaced so the
    *  editorial team can see the gap instead of it silently disappearing. */
   missingCutout: boolean;
 };
@@ -64,7 +64,7 @@ export type CutoutFeed = {
   generator: "radarcharts";
   generatedAt: string;
   siteOrigin: string;
-  /** sha256 over the tracks array — lets a consumer detect changes cheaply. */
+  /** sha256 over the tracks array \u2014 lets a consumer detect changes cheaply. */
   revision: string;
   counts: {
     publishedTracks: number;
@@ -92,8 +92,18 @@ function asArray<T>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
 
+/**
+ * Strip trailing slashes without a regex. `/\/+$/` is flagged by static
+ * analysis as super-linear on backtracking; a loop is O(n) and obvious.
+ */
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47 /* "/" */) end -= 1;
+  return value.slice(0, end);
+}
+
 export function defaultSiteOrigin() {
-  return (process.env.RADAR_SITE_ORIGIN || CUTOUT_FEED_ORIGIN_FALLBACK).replace(/\/+$/, "");
+  return stripTrailingSlashes(process.env.RADAR_SITE_ORIGIN || CUTOUT_FEED_ORIGIN_FALLBACK);
 }
 
 function toCutoutTrack(track: TrackStory, siteOrigin: string): CutoutTrack {
@@ -132,12 +142,12 @@ function toCutoutTrack(track: TrackStory, siteOrigin: string): CutoutTrack {
 }
 
 export function buildCutoutFeed(content: ContentCollections, options: BuildCutoutFeedOptions = {}): CutoutFeed {
-  const siteOrigin = (options.siteOrigin || defaultSiteOrigin()).replace(/\/+$/, "");
+  const siteOrigin = stripTrailingSlashes(options.siteOrigin || defaultSiteOrigin());
   const generatedAt = options.generatedAt || new Date().toISOString();
 
   // getTrackStories() filters to status === "published", but it also drops any
   // record that fails normalizeTrackStory(). A track with a malformed Spotify id
-  // would therefore disappear from the feed silently — exactly the gap this feed
+  // would therefore disappear from the feed silently \u2014 exactly the gap this feed
   // exists to surface. So filter by status here and let toCutoutTrack() null the
   // bad id instead.
   const allTracks = (content.tracks || []) as TrackStory[];
@@ -177,7 +187,7 @@ export function cutoutFeedGaps(feed: CutoutFeed): { slug: string; title: string;
     .map((track) => ({ slug: track.slug, title: track.title, artistName: track.artistName }));
 }
 
-/** One row per card — for editorial review in a spreadsheet. */
+/** One row per card \u2014 for editorial review in a spreadsheet. */
 export function cutoutFeedToCsv(feed: CutoutFeed): string {
   const header = ["spotify_track_id", "spotify_uri", "track_title", "artist", "release", "card_id", "at_seconds", "card_title", "card_body", "source_url", "cutout_url"];
   const escape = (value: unknown) => {
