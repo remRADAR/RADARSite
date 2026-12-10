@@ -18,8 +18,6 @@ export type PaperChart = {
   embeds: ChartEmbed[];
 };
 
-const PLACEHOLDER = "/images/charts/paper-placeholder.svg";
-
 function playlist(id: string) {
   const found = RADAR_DEFAULT_PLAYLISTS.find((entry) => entry.id === id);
   if (!found) throw new Error(`Unknown RADAR playlist: ${id}`);
@@ -34,8 +32,8 @@ export const PAPER_CHARTS: ReadonlyArray<PaperChart> = [
     description: playlist("top-10-radar").description ?? "",
     ownerName: playlist("top-10-radar").ownerName ?? "remRADAR",
     spotifyUrl: playlist("top-10-radar").spotifyUrl,
-    image: PLACEHOLDER,
-    imageAlt: "TOP 10 RADAR — chart artwork placeholder",
+    image: "/images/charts/top-10-radar.png",
+    imageAlt: "TOP 10 RADAR chart artwork",
     shape: 1,
     accent: "#b7ff00",
     highlights: [
@@ -58,8 +56,8 @@ export const PAPER_CHARTS: ReadonlyArray<PaperChart> = [
     description: playlist("top-100-abuja").description ?? "",
     ownerName: playlist("top-100-abuja").ownerName ?? "remRADAR",
     spotifyUrl: playlist("top-100-abuja").spotifyUrl,
-    image: PLACEHOLDER,
-    imageAlt: "TOP 100 ABUJA — chart artwork placeholder",
+    image: "/images/charts/top-100-abuja.png",
+    imageAlt: "TOP 100 ABUJA chart artwork",
     shape: 2,
     accent: "#ffb700",
     highlights: [
@@ -82,8 +80,8 @@ export const PAPER_CHARTS: ReadonlyArray<PaperChart> = [
     description: playlist("the-great-wall-abuja").description ?? "",
     ownerName: playlist("the-great-wall-abuja").ownerName ?? "remRADAR",
     spotifyUrl: playlist("the-great-wall-abuja").spotifyUrl,
-    image: PLACEHOLDER,
-    imageAlt: "THE GREAT WALL ABUJA — chart artwork placeholder",
+    image: "/images/charts/the-great-wall-abuja.png",
+    imageAlt: "THE GREAT WALL ABUJA chart artwork",
     shape: 3,
     accent: "#c77dff",
     highlights: [

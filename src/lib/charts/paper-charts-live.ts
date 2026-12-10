@@ -42,6 +42,9 @@ export async function resolvePaperCharts(): Promise<ReadonlyArray<PaperChart>> {
   if (covers.size === 0) return PAPER_CHARTS;
 
   return PAPER_CHARTS.map((chart) => {
+    // Bundled chart artwork is intentional for the paper-fold landing page;
+    // only legacy placeholder cards may fall back to a synced playlist cover.
+    if (!chart.image.endsWith("/paper-placeholder.svg")) return chart;
     const cover = covers.get(chart.playlistId);
     if (!cover) return chart;
     return {
