@@ -10,14 +10,82 @@ type ChartsPaperGridProps = {
   charts: ReadonlyArray<PaperChart>;
 };
 
+function isFocusableElement(element: Element): element is HTMLElement {
+  return (
+    element instanceof HTMLElement &&
+    !element.hasAttribute("disabled") &&
+    element.getAttribute("aria-hidden") !== "true"
+  );
+}
+
 export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
   const [mounted, setMounted] = useState(false);
+  const [unfoldedSlug, setUnfoldedSlug] = useState<string | null>(null);
+  const [activeChart, setActiveChart] = useState<PaperChart | null>(null);
+  const [isZoomed, setIsZoomed] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(id);
   }, []);
+
+  useEffect(() => {
+    if (!activeChart) return;
+
+    previousFocusRef.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusId = requestAnimationFrame(() => closeButtonRef.current?.focus());
+    return () => {
+      cancelAnimationFrame(focusId);
+      document.body.style.overflow = previousOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [activeChart]);
+
+  const closeModal = () => {
+    setActiveChart(null);
+    setIsZoomed(false);
+  };
+
+  const openModal = (chart: PaperChart) => {
+    setActiveChart(chart);
+    setIsZoomed(false);
+  };
+
+  const handleModalKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+
+    const focusable = Array.from(
+      modalRef.current?.querySelectorAll(
+        "button:not([disabled]), a[href], [tabindex]:not([tabindex=\"-1\"])",
+      ) ?? [],
+    ).filter(isFocusableElement);
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   return (
     <div className={styles.page}>
@@ -35,7 +103,17 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
       <div className={styles.grid} ref={gridRef}>
         {charts.map((chart, index) => (
           <article key={chart.slug} className={styles.paperCell}>
-            <div className={styles.paperStage}>
+            <div
+              className={styles.paperStage}
+              onClickCapture={(event) => {
+                if (unfoldedSlug !== chart.slug) return;
+                const target = event.target as HTMLElement;
+                if (!target.closest(".crumple-reveal-sheet")) return;
+                event.preventDefault();
+                event.stopPropagation();
+                openModal(chart);
+              }}
+            >
               {mounted ? (
                 <CrumpledPaperReveal
                   image={{ src: chart.image, alt: chart.imageAlt }}
@@ -50,6 +128,12 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
                   finish="satin"
                   light={60}
                   ballSize={140}
+                  onUnfold={() => setUnfoldedSlug(chart.slug)}
+                  onCrumple={() =>
+                    setUnfoldedSlug((current) =>
+                      current === chart.slug ? null : current,
+                    )
+                  }
                   style={{ width: "100%", height: "100%" }}
                 />
               ) : (
@@ -84,6 +168,75 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
           always follows Spotify.
         </p>
       </footer>
+
+      {activeChart ? (
+        <div
+          className={styles.modalBackdrop}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) closeModal();
+          }}
+        >
+          <section
+            ref={modalRef}
+            className={`${styles.zoomModal} ${isZoomed ? styles.zoomModalZoomed : ""}`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`chart-modal-title-${activeChart.slug}`}
+            onKeyDown={handleModalKeyDown}
+          >
+            <div className={styles.modalHeader}>
+              <div>
+                <p className={styles.modalKicker}>Chart artwork</p>
+                <h2
+                  id={`chart-modal-title-${activeChart.slug}`}
+                  className={styles.modalTitle}
+                >
+                  {activeChart.title}
+                </h2>
+              </div>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                className={styles.modalClose}
+                onClick={closeModal}
+                aria-label="Close chart artwork preview"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+
+            <div className={styles.modalArtworkFrame}>
+              <img
+                className={styles.modalArtwork}
+                src={activeChart.image}
+                alt={activeChart.imageAlt}
+                draggable={false}
+              />
+            </div>
+
+            <div className={styles.modalFooter}>
+              <p>Click zoom to inspect the artwork at a larger scale.</p>
+              <div className={styles.modalActions}>
+                <button
+                  type="button"
+                  className={styles.modalZoomButton}
+                  onClick={() => setIsZoomed((current) => !current)}
+                  aria-pressed={isZoomed}
+                >
+                  {isZoomed ? "Reset zoom" : "Zoom image"}
+                </button>
+                <Link
+                  href={`/charts/${activeChart.slug}`}
+                  className={styles.modalChartLink}
+                  onClick={closeModal}
+                >
+                  Open full chart <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
+      ) : null}
     </div>
   );
 }
