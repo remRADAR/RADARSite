@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -8,12 +7,8 @@ import {
   Disc3,
   Music2,
   Play,
-  Radio,
-  Sparkles,
   Video,
 } from "lucide-react";
-
-type VideoLane = "radar" | "rem";
 
 type Release = {
   title: string;
@@ -36,7 +31,6 @@ const SPOTIFY_ARTIST =
   "https://open.spotify.com/artist/2thjjN7ve20wGRxYOjqszO?si=YTinJmgGShGvxQ-PCMhi2w&utm_source=copy-link";
 const REM_SPOTIFY_ARTIST =
   "https://open.spotify.com/artist/3Ubmm0KKdzb2EfZBZOcy8S?si=FJI-cPFuQEKu_0iYq3CKug&utm_source=copy-link";
-const RADAR_YOUTUBE = "https://youtube.com/@remradar";
 const REM_YOUTUBE = "https://youtube.com/@remmgt";
 
 const releases: Release[] = [
@@ -66,54 +60,29 @@ const releases: Release[] = [
   },
 ];
 
-const videos: Record<VideoLane, Video[]> = {
-  radar: [
-    {
-      title: "Besting",
-      detail: "TELMAN GRAY · official channel",
-      image: "/media/remradar/videos/besting.jpg",
-      href: "https://www.youtube.com/watch?v=PZOZgK9cOOY",
-      duration: "02:46",
-    },
-    {
-      title: "Holy Ghost",
-      detail: "TELMAN GRAY · official channel",
-      image: "/media/remradar/videos/holy-ghost.jpg",
-      href: "https://www.youtube.com/watch?v=Hv74Pe4qRRw",
-      duration: "01:37",
-    },
-    {
-      title: "Benzema",
-      detail: "TELMAN GRAY · official channel",
-      image: "/media/remradar/videos/benzema.jpg",
-      href: "https://www.youtube.com/watch?v=JM8cSDagkJM",
-      duration: "02:29",
-    },
-  ],
-  rem: [
-    {
-      title: "REM Cypher 3: Caesar’s Anthem",
-      detail: "DXNZEL · Adthekvng · Tobii WTW · Xane · Zumzy Brown",
-      image: "/media/remradar/videos/caesars-anthem.jpg",
-      href: "https://www.youtube.com/watch?v=dAUZSi7IzuI",
-      duration: "05:26",
-    },
-    {
-      title: "The 11th Bar: REM Cypher",
-      detail: "GD · AD · DXNZEL · Saskay · Zumzy Brown",
-      image: "/media/remradar/videos/the-11th-bar.jpg",
-      href: "https://www.youtube.com/watch?v=f2FY3V3Whkw",
-      duration: "05:25",
-    },
-    {
-      title: "What Makes Zumzy Brown the BEST Rapper in 2025?",
-      detail: "Royal Empire Management archive",
-      image: "/media/remradar/videos/zumzy-brown.jpg",
-      href: "https://www.youtube.com/watch?v=X1H5PeYCcDA",
-      duration: "05:24",
-    },
-  ],
-};
+const videos: Video[] = [
+  {
+    title: "REM Cypher 3: Caesar’s Anthem",
+    detail: "DXNZEL · Adthekvng · Tobii WTW · Xane · Zumzy Brown",
+    image: "/media/remradar/videos/caesars-anthem.jpg",
+    href: "https://www.youtube.com/watch?v=dAUZSi7IzuI",
+    duration: "05:26",
+  },
+  {
+    title: "The 11th Bar: REM Cypher",
+    detail: "GD · AD · DXNZEL · Saskay · Zumzy Brown",
+    image: "/media/remradar/videos/the-11th-bar.jpg",
+    href: "https://www.youtube.com/watch?v=f2FY3V3Whkw",
+    duration: "05:25",
+  },
+  {
+    title: "What Makes Zumzy Brown the BEST Rapper in 2025?",
+    detail: "Royal Empire Management archive",
+    image: "/media/remradar/videos/zumzy-brown.jpg",
+    href: "https://www.youtube.com/watch?v=X1H5PeYCcDA",
+    duration: "05:24",
+  },
+];
 
 const signalLinks = [
   { href: "#catalog", label: "Catalog", number: "01" },
@@ -122,8 +91,7 @@ const signalLinks = [
 ];
 
 export function RemRadarPortfolio() {
-  const [videoLane, setVideoLane] = useState<VideoLane>("radar");
-  const visibleVideos = useMemo(() => videos[videoLane], [videoLane]);
+  const visibleVideos = videos;
 
   return (
     <div className="remradar-page" data-testid="remradar-portfolio">
@@ -179,23 +147,17 @@ export function RemRadarPortfolio() {
             </div>
           </div>
 
-          <div className="remradar-hero-art" aria-label="Celestial RADARMusic reference">
+          <div className="remradar-hero-art" aria-label="Carved remRADAR star logo">
             <div className="remradar-orbit orbit-one" aria-hidden="true" />
             <div className="remradar-orbit orbit-two" aria-hidden="true" />
             <div className="remradar-poster">
               <img
-                src="/media/remradar/radar-reference.png"
-                alt="Celestial RADARMusic moon reference"
-                width={1170}
-                height={2124}
+                src="/media/remradar/carved-remradar-logo.png"
+                alt="Carved remRADAR star logo"
+                width={2048}
+                height={2048}
                 decoding="async"
               />
-              <div className="remradar-poster-scrim" aria-hidden="true" />
-              <div className="remradar-signal-star" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </div>
               <div className="remradar-poster-label poster-label-top">RADARMusic / 01</div>
               <div className="remradar-poster-label poster-label-bottom">
                 a signal worth following
@@ -279,24 +241,6 @@ export function RemRadarPortfolio() {
               <p className="remradar-kicker">(02 / official visuals)</p>
               <h2>Watch the orbit.</h2>
             </div>
-            <div className="remradar-lane-switch" role="group" aria-label="Choose a video archive">
-              <button
-                type="button"
-                className={videoLane === "radar" ? "is-active" : ""}
-                onClick={() => setVideoLane("radar")}
-                aria-pressed={videoLane === "radar"}
-              >
-                remRADAR
-              </button>
-              <button
-                type="button"
-                className={videoLane === "rem" ? "is-active" : ""}
-                onClick={() => setVideoLane("rem")}
-                aria-pressed={videoLane === "rem"}
-              >
-                REM archive
-              </button>
-            </div>
           </div>
           <div className="remradar-video-layout">
             <div className="remradar-video-list">
@@ -326,30 +270,6 @@ export function RemRadarPortfolio() {
                 </a>
               ))}
             </div>
-            <aside className="remradar-channel-card">
-              <div className="remradar-channel-icon">
-                <Video size={18} aria-hidden="true" />
-              </div>
-              <p className="remradar-kicker">live channel</p>
-              <h3>{videoLane === "radar" ? "RADARCharts by REM" : "Royal Empire Management"}</h3>
-              <p>
-                {videoLane === "radar"
-                  ? "The official remRADAR channel for artist signals, catalog stories, and the next RADARMan."
-                  : "The REM archive: cyphers, interviews, tours, and the records that built the Royal Empire."}
-              </p>
-              <a
-                href={videoLane === "radar" ? RADAR_YOUTUBE : REM_YOUTUBE}
-                target="_blank"
-                rel="noreferrer"
-                className="remradar-text-link"
-              >
-                Visit channel <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <div className="remradar-channel-rule" />
-              <div className="remradar-channel-note">
-                <Radio size={14} aria-hidden="true" /> Official source links only
-              </div>
-            </aside>
           </div>
         </section>
 
@@ -380,18 +300,9 @@ export function RemRadarPortfolio() {
                   rel="noreferrer"
                 >
                   <Video size={16} aria-hidden="true" />
-                  REM on YouTube <ArrowUpRight size={14} aria-hidden="true" />
+                  Royal Empire Management on YouTube <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
-            </div>
-            <div
-              className="remradar-rem-mark"
-              aria-label="Royal Empire Management established 2019"
-            >
-              <Sparkles size={22} aria-hidden="true" />
-              <strong>REM</strong>
-              <span>THE ROYAL EMPIRE</span>
-              <small>2019 / ABUJA</small>
             </div>
           </div>
         </section>
