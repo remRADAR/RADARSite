@@ -52,11 +52,59 @@ const releases: Release[] = [
   },
   {
     title: "The Industry Messiah",
-    artist: "CZAofREM · remRADAR · REM",
+    artist: "ROYAL EMPIRE MANAGEMENT · CZAofREM · remRADAR",
     detail: "2026 · single · ℗ REM",
-    tag: "the origin point",
+    tag: "REM catalog",
     image: "/media/remradar/releases/the-industry-messiah.jpg",
     href: "https://open.spotify.com/album/0teO0j4VXlsQExed0e0aHI",
+  },
+  {
+    title: "Yarinya (Alternate Versions)",
+    artist: "ROYAL EMPIRE MANAGEMENT · Uzzi king · Jayzkid",
+    detail: "2024 · single · 1 song",
+    tag: "REM catalog",
+    image: "/media/remradar/releases/yarinya-alternate-versions.jpg",
+    href: "https://open.spotify.com/album/3yOKFZXEQlStfyifCR6Aom",
+  },
+  {
+    title: "Yours Truly, Lamar",
+    artist: "ROYAL EMPIRE MANAGEMENT · spaceryde",
+    detail: "2023 · single · 3 songs",
+    tag: "REM catalog",
+    image: "/media/remradar/releases/yours-truly-lamar.jpg",
+    href: "https://open.spotify.com/album/4rkWARzXWyAztlmEEdKAeC",
+  },
+  {
+    title: "Law the Cypher",
+    artist: "ROYAL EMPIRE MANAGEMENT · Zumzy Brown",
+    detail: "2023 · EP · 5 songs",
+    tag: "REM catalog",
+    image: "/media/remradar/releases/law-the-cypher.jpg",
+    href: "https://open.spotify.com/album/6r1lYKC9OyTcbVt2HwmwpZ",
+  },
+  {
+    title: "Ogini (Remixes)",
+    artist: "ROYAL EMPIRE MANAGEMENT · spaceryde",
+    detail: "2023 · EP · 4 songs",
+    tag: "REM catalog",
+    image: "/media/remradar/releases/ogini-remixes.jpg",
+    href: "https://open.spotify.com/album/2JiA3MOi8jk4TovpiffthF",
+  },
+  {
+    title: "PEACE BE UNTO REM!",
+    artist: "ROYAL EMPIRE MANAGEMENT",
+    detail: "2022 · EP · 3 songs",
+    tag: "REM catalog",
+    image: "/media/remradar/releases/peace-be-unto-rem.jpg",
+    href: "https://open.spotify.com/album/2C7JPRwb2BDae3AKdlGmx2",
+  },
+  {
+    title: "LAZARUS EFFECT: LONG LIVE ZUMZY",
+    artist: "ROYAL EMPIRE MANAGEMENT · Zumzy Brown",
+    detail: "2022 · single · 1 song",
+    tag: "REM catalog",
+    image: "/media/remradar/releases/lazarus-effect.jpg",
+    href: "https://open.spotify.com/album/4a9yX4Lj0QvfpNqiUZ7gs6",
   },
 ];
 
@@ -196,8 +244,8 @@ export function RemRadarPortfolio() {
             </div>
             <p>
               A focused shelf for the official music orbit: current releases, catalog markers, and
-              the artists carried by the REM ecosystem. Every release below is surfaced on the
-              linked remRADAR Spotify profile.
+              the artists carried by the REM ecosystem. Every release below is surfaced on an
+              official remRADAR or Royal Empire Management Spotify profile.
             </p>
           </div>
 
