@@ -49,7 +49,7 @@ const groups = [
   {
     number: "03",
     label: "THE REM ORIGIN",
-    href: "/remradar",
+    href: "/rem",
     children: [
       { href: "/about", label: "About RADARCharts" },
       { href: "/about/ecosystem", label: "Ecosystem" },
