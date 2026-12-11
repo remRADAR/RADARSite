@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { RemRadarPortfolio } from "@/components/remradar/RemRadarPortfolio";
 
+export const dynamic = "force-static";
+export const revalidate = false;
+
 export const metadata: Metadata = {
   title: "remRADAR — Official Media Signal",
   description:
@@ -12,7 +15,7 @@ export const metadata: Metadata = {
       "Official releases, official videos, and the living catalog behind RADARCharts by REM.",
     url: "https://radarcharts.net/remradar",
     type: "website",
-    images: [{ url: "/media/remradar/radar-reference.png", alt: "Celestial RADARMusic moon reference" }],
+    images: [{ url: "/media/remradar/carved-remradar-logo.png", alt: "Carved remRADAR star logo" }],
   },
 };
 
