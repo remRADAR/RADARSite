@@ -33,8 +33,13 @@
   The activity block below is therefore nested inside <application>, and the
   flavour manifest only overrides attributes — the FileProvider and the
   INTERNET permission come from src/main/AndroidManifest.xml via manifest merge.
+
+  MERGE NOTE: src/main also declares android:configChanges on MainActivity, with a
+  different value list. Two differing values fail the merger, so this flavour
+  declares tools:replace to state plainly that the TV list wins.
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-feature android:name="android.software.leanback" android:required="true" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -49,7 +54,7 @@
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
-    <!-- 720p / 1080p / 4K`panels are all supported; no density or size is excluded. -->
+    <!-- 720p / 1080pb / 4K`panels are all supported; no density or size is excluded. -->
     <supports-screens
         android:smallScreens="true"
         android:normalScreens="true"
@@ -67,7 +72,8 @@
             android:name=".MainActivity"
             android:exported="true"
             android:screenOrientation="landscape"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density|fontScale">
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density|fontScale"
+            tools:replace="android:configChanges">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
