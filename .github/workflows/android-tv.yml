@@ -373,195 +373,17 @@ jobs:
           emulator-options: >-
             -no-window -no-audio -no-boot-anim -no-snapshot
             -gpu swiftshader_indirect -camera-back none -camera-front none
-          script: |
-            set -euo pipefail
-
-            PKG="${{ steps.apk.outputs.package }}"
-            ACT="${{ steps.apk.outputs.activity }}"
-            APK="${{ steps.apk.outputs.apk }}"
-            API="${{ matrix.api-level }}"
-            echo "== target: $PKG / $ACT on API $API =="
-
-            # --- platform-compat helpers -------------------------------------
-            # `pidof` only exists in toybox from Android 6 onward and is missing
-            # or unreliable on some API 24 TV images, so fall back to parsing
-            # `ps`. Both forms are normalised to a bare PID (or empty).
-            # `pidof` can return SEVERAL pids (WebView sandboxed processes on
-            # API 26+ are named `<pkg>:sandboxed_processN`), so take the first
-            # token rather than stripping spaces and gluing them together.
-            pkg_pid() {
-              local p
-              p=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' \
-                  | awk '{print $1; exit}' || true)
-              if [ -z "$p" ]; then
-                # API 24 `ps` has no -A flag; plain `ps` lists all processes.
-                # Match the NAME column exactly ($NF) so a `:sandboxed_process`
-                # child is never mistaken for the app process itself.
-                p=$(adb shell ps 2>/dev/null | tr -d '\r' \
-                    | awk -v pkg="$PKG" '$NF == pkg {print $2; exit}' || true)
-              fi
-              echo "$p"
-            }
-
-            # `dumpsys window` prints mCurrentFocus on every API, but the field
-            # is absent on some API 24 builds unless the `windows` sub-command
-            # is used. Try both and concatenate.
-            focused_window() {
-              {
-                adb shell dumpsys window 2>/dev/null | tr -d '\r' || true
-                adb shell dumpsys window windows 2>/dev/null | tr -d '\r' || true
-              } | grep -E "mCurrentFocus|mFocusedApp" || true
-            }
-            # ----------------------------------------------------------------
-
-            adb wait-for-device
-            # Wait for the TV launcher to finish booting, not just for adbd.
-            # The deadline follows the matrix boot-timeout: API 24 under
-            # swiftshader is far slower than API 30/34, and a fixed 180s window
-            # would fail it for being slow rather than for being broken.
-            BOOT_DEADLINE=${{ matrix.boot-timeout }}
-            ELAPSED=0
-            while [ "$ELAPSED" -lt "$BOOT_DEADLINE" ]; do
-              BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
-              if [ "$BOOTED" = "1" ]; then echo "boot_completed after ${ELAPSED}s"; break; fi
-              sleep 2
-              ELAPSED=$((ELAPSED + 2))
-            done
-            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" != "1" ]; then
-              echo "::error::Emulator did not finish booting within ${BOOT_DEADLINE}s"
-              exit 1
-            fi
-            # Some API 24 TV images report boot_completed before the launcher
-            # window exists; give the home screen a moment so the focus check
-            # later is not racing it.
-            sleep 5
-            adb shell input keyevent 82 || true   # dismiss keyguard
-            # API 24-28 TV images can come up on a first-run setup overlay
-            # (language / "accept" screen) that sits above the launcher. It is
-            # not the app's fault, but it would make the focus assertion below
-            # fail for the wrong reason, so clear it defensively.
-            for _ in 1 2 3; do
-              adb shell input keyevent KEYCODE_BACK || true
-              sleep 1
-            done
-            adb shell input keyevent KEYCODE_HOME || true
-            sleep 2
-
-            echo "== install =="
-            INSTALL_OUT=$(adb install -r -t "$APK" 2>&1) || true
-            echo "$INSTALL_OUT"
-            echo "$INSTALL_OUT" | grep -q "Success" || {
-              echo "::error::APK failed to install on Android TV API $API"
-              exit 1
-            }
-
-            adb logcat -c || true
-
-            echo "== launch =="
-            START_OUT=$(adb shell am start -W -n "$PKG/$ACT" 2>&1) || true
-            echo "$START_OUT"
-            echo "$START_OUT" | grep -qE "Status: ok|LaunchState: COLD|LaunchState: WARM" || {
-              echo "::error::App did not launch (am start did not report ok)"
-              exit 1
-            }
-
-            # Settle: the shell loads the live site over the network, so give the
-            # WebView time to attach and the first paint to happen.
-            sleep 25
-
-            echo "== still alive? =="
-            PID=$(pkg_pid)
-            if [ -z "$PID" ]; then
-              echo "::error::App process is gone 25s after launch - it crashed or was killed"
-              adb logcat -d -v brief | tail -200
-              exit 1
-            fi
-            echo "pid=$PID"
-
-            echo "== still foreground? =="
-            FOCUS=$(focused_window)
-            echo "$FOCUS"
-            echo "$FOCUS" | grep -q "$PKG" || {
-              echo "::error::App is running but no longer the focused window"
-              exit 1
-            }
-            echo "$FOCUS" | grep -qiE "Application Not Responding|has stopped|isn't responding" && {
-              echo "::error::Crash/ANR dialog is on screen"
-              exit 1
-            } || true
-
-            echo "== crash scan in logcat =="
-            CRASHES=$(adb logcat -d -v brief 2>/dev/null \
-              | grep -E "FATAL EXCEPTION|ANR in $PKG|Force finishing activity.*$PKG" || true)
-            if [ -n "$CRASHES" ]; then
-              echo "$CRASHES"
-              echo "::error::Crash or ANR recorded in logcat"
-              exit 1
-            fi
-            echo "no FATAL EXCEPTION / ANR in logcat"
-
-            # --- assertion 9: the WebView actually painted -------------------
-            # Everything above proves the process is alive and focused. None of
-            # it proves anything was drawn: a WebView that never loaded its URL
-            # leaves a healthy, focused, blank screen. Capture a frame and
-            # reject it if it is a single flat colour.
-            #
-            # The capture is retried because `screencap` can return a
-            # partially-written PNG on a slow emulator, and because the first
-            # frame after a cold start can legitimately still be the splash.
-            echo "== did the WebView paint? =="
-            PAINT_OK=0
-            for attempt in 1 2 3; do
-              adb exec-out screencap -p > "/tmp/tv-paint-$API.png" 2>/dev/null || true
-              if [ -s "/tmp/tv-paint-$API.png" ] \
-                 && python3 scripts/check-tv-screenshot.py "/tmp/tv-paint-$API.png"; then
-                PAINT_OK=1
-                break
-              fi
-              echo "paint check attempt $attempt did not pass; retrying in 5s"
-              sleep 5
-            done
-            if [ "$PAINT_OK" -ne 1 ]; then
-              # Keep the blank frame for the artifact upload below, otherwise a
-              # paint failure would leave nothing to look at.
-              cp "/tmp/tv-paint-$API.png" "/tmp/tv-api-$API.png" 2>/dev/null || true
-              echo "::error::The app is running and focused but the WebView painted nothing (blank screen) on API $API"
-              adb logcat -d -v brief 2>/dev/null \
-                | grep -iE "chromium|webview|console|net::|ERR_" | tail -40 || true
-              exit 1
-            fi
-
-            echo "== D-pad smoke: focus must move and the app must survive =="
-            for k in DPAD_DOWN DPAD_DOWN DPAD_RIGHT DPAD_LEFT DPAD_UP; do
-              adb shell input keyevent "$k"
-              sleep 0.4
-            done
-            adb shell input keyevent DPAD_CENTER
-            sleep 2
-            adb shell input keyevent KEYCODE_BACK
-            sleep 2
-
-            PID2=$(pkg_pid)
-            if [ -z "$PID2" ]; then
-              echo "::error::App died during D-pad navigation"
-              adb logcat -d -v brief | tail -200
-              exit 1
-            fi
-            echo "survived D-pad navigation, pid=$PID2"
-
-            CRASHES2=$(adb logcat -d -v brief 2>/dev/null \
-              | grep -E "FATAL EXCEPTION|ANR in $PKG" || true)
-            if [ -n "$CRASHES2" ]; then
-              echo "$CRASHES2"
-              echo "::error::Crash or ANR after D-pad navigation"
-              exit 1
-            fi
-
-            echo "== screenshot =="
-            adb exec-out screencap -p > "/tmp/tv-api-$API.png" || true
-            ls -l "/tmp/tv-api-$API.png" || true
-
-            echo "SMOKE TEST PASSED on Android TV API $API"
+          # The action runs each LINE of `script:` as its own `sh -c`, so a
+          # multi-line program (functions, if/for blocks, variables carried
+          # across lines) is impossible here. The whole test lives in
+          # scripts/tv-smoke.sh and is invoked as one line.
+          script: bash scripts/tv-smoke.sh
+        env:
+          PKG: ${{ steps.apk.outputs.package }}
+          ACT: ${{ steps.apk.outputs.activity }}
+          APK: ${{ steps.apk.outputs.apk }}
+          API: ${{ matrix.api-level }}
+          BOOT_DEADLINE: ${{ matrix.boot-timeout }}
 
       - name: Upload emulator screenshot
         if: always()
@@ -574,16 +396,18 @@ jobs:
 
       - name: Report smoke failure
         if: failure()
+        # The emulator is already dead by the time this runs, so it must NOT
+        # touch adb: a bare `adb shell` with no device blocks forever waiting
+        # for one, which is what hung the first run for 43 minutes until the
+        # job timeout cancelled it. scripts/tv-smoke.sh writes the report from
+        # inside the emulator session, while adb still has a device.
         run: |
-          {
-            echo "=== API ${{ matrix.api-level }} ==="
-            echo "--- logcat (last 120) ---"
-            adb logcat -d -v brief 2>/dev/null | tail -120 || echo "no logcat"
-            echo "--- package present? ---"
-            adb shell pm list packages 2>/dev/null | grep -i radar || echo "package not installed"
-            echo "--- focus ---"
-            adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" || true
-          } > /tmp/smoke-report.txt 2>&1
-          cat /tmp/smoke-report.txt
-          curl -sS -m 30 --data-binary @/tmp/smoke-report.txt \
-            "https://ntfy.sh/radartv-smoke-${{ matrix.api-level }}-7f3a91" >/dev/null 2>&1 || true
+          if [ -f /tmp/smoke-report.txt ]; then
+            cat /tmp/smoke-report.txt
+            curl -sS -m 30 --data-binary @/tmp/smoke-report.txt \
+              "https://ntfy.sh/radartv-smoke-${{ matrix.api-level }}-7f3a91" >/dev/null 2>&1 || true
+          else
+            echo "No in-session report was written (the failure happened before"
+            echo "the smoke script started, or the emulator never came up)."
+            echo "See the 'Boot Android TV AVD' step log above."
+          fi
