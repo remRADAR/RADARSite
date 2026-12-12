@@ -170,15 +170,22 @@ if echo "$FOCUS" | grep -qiE "Application Not Responding|has stopped|isn't respo
 fi
 
 # --- assertion 7: no crash or ANR in logcat ---------------------------------
+# The scan must be scoped to THIS app. A bare `FATAL EXCEPTION` grep matches
+# any process on the device, and the Android TV system image ships services
+# that crash on their own during boot - on API 28 the DVR service throws
+#     E/AndroidRuntime( 3786): FATAL EXCEPTION: AsyncDvrDbTask-0
+# while the app under test (pid 3888) is perfectly healthy. That is a false
+# failure, so match the app's own pid, its package name, or an ANR naming it.
 echo "== crash scan in logcat =="
 CRASHES=$(adb logcat -d -v brief 2>/dev/null \
-  | grep -E "FATAL EXCEPTION|ANR in $PKG|Force finishing activity.*$PKG" || true)
+  | grep -E "FATAL EXCEPTION|ANR in $PKG|Force finishing activity.*$PKG" \
+  | grep -E "\( *$PID\)|$PKG" || true)
 if [ -n "$CRASHES" ]; then
   echo "$CRASHES"
   echo "::error::Crash or ANR recorded in logcat"
   exit 1
 fi
-echo "no FATAL EXCEPTION / ANR in logcat"
+echo "no FATAL EXCEPTION / ANR attributable to $PKG (pid $PID)"
 
 # --- assertion 8: the WebView actually painted ------------------------------
 # Everything above proves the process is alive and focused. None of it proves
@@ -230,7 +237,8 @@ fi
 echo "survived D-pad navigation, pid=$PID2"
 
 CRASHES2=$(adb logcat -d -v brief 2>/dev/null \
-  | grep -E "FATAL EXCEPTION|ANR in $PKG" || true)
+  | grep -E "FATAL EXCEPTION|ANR in $PKG" \
+  | grep -E "\( *$PID2\)|$PKG" || true)
 if [ -n "$CRASHES2" ]; then
   echo "$CRASHES2"
   echo "::error::Crash or ANR after D-pad navigation"
