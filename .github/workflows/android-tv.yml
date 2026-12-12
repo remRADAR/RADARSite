@@ -254,8 +254,8 @@ jobs:
           - api-level: 24
             arch: x86
             profile: tv_1080p
-            ram-size: "2048"
-            heap-size: "512"
+            ram-size: "2048M"
+            heap-size: "512M"
             cores: 2
             boot-timeout: 900
           # Mi Box S (1st gen) and Fire OS 6 generation. Android 8.0 TV.
@@ -266,8 +266,8 @@ jobs:
           - api-level: 26
             arch: x86
             profile: tv_1080p
-            ram-size: "2048"
-            heap-size: "512"
+            ram-size: "2048M"
+            heap-size: "512M"
             cores: 2
             boot-timeout: 800
           # Shield TV (2017/2019) and Fire OS 7 generation. Android 9 TV.
@@ -277,22 +277,22 @@ jobs:
           - api-level: 28
             arch: x86
             profile: tv_1080p
-            ram-size: "2560"
-            heap-size: "512"
+            ram-size: "2560M"
+            heap-size: "512M"
             cores: 2
             boot-timeout: 750
           - api-level: 30
             arch: x86
             profile: tv_1080p
-            ram-size: "3072"
-            heap-size: "512"
+            ram-size: "3072M"
+            heap-size: "512M"
             cores: 2
             boot-timeout: 600
           - api-level: 34
             arch: x86
             profile: tv_1080p
-            ram-size: "3072"
-            heap-size: "512"
+            ram-size: "3072M"
+            heap-size: "512M"
             cores: 2
             boot-timeout: 600
 
