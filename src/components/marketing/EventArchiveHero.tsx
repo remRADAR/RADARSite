@@ -15,7 +15,7 @@ export function EventArchiveHero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           poster={poster}
           aria-hidden="true"
           disablePictureInPicture
