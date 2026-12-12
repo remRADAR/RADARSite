@@ -270,46 +270,116 @@
   min-height: 600px;
 }
 
-.remradar-poster {
+.remradar-emblem-stage {
   position: relative;
-  width: min(100%, 500px);
+  display: grid;
+  place-items: center;
+  width: min(100%, 540px);
   aspect-ratio: 1;
-  overflow: hidden;
-  border: 1px solid rgba(246, 244, 238, 0.28);
-  background: #f1f1ef;
-  box-shadow:
-    0 24px 90px rgba(0, 0, 0, 0.52),
-    0 0 80px rgba(145, 105, 99, 0.1);
-  transform: rotate(2.5deg);
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
 }
 
-.remradar-poster:hover {
-  transform: rotate(0deg) scale(1.015);
+.remradar-emblem-stage::before,
+.remradar-emblem-stage::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.remradar-poster img {
+.remradar-emblem-stage::before {
+  z-index: -2;
+  background: radial-gradient(circle, rgba(218, 164, 50, 0.26), rgba(218, 164, 50, 0.06) 38%, transparent 72%);
+  filter: blur(22px);
+  animation: emblemPulse 3.8s ease-in-out infinite;
+}
+
+.remradar-emblem-stage::after {
+  z-index: -1;
+  border: 1px solid rgba(226, 183, 86, 0.26);
+  box-shadow: 0 0 38px rgba(226, 183, 86, 0.14), inset 0 0 38px rgba(226, 183, 86, 0.08);
+  transform: scale(0.86);
+  animation: emblemRing 4.8s ease-out infinite;
+}
+
+.remradar-emblem-stage img {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-  filter: saturate(0.84) contrast(1.05) brightness(0.9);
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(239, 190, 74, 0.34)) drop-shadow(0 24px 42px rgba(0, 0, 0, 0.42));
+  animation: emblemVoltage 3.1s ease-in-out infinite;
 }
 
-.remradar-poster-label {
+.remradar-lightning {
   position: absolute;
-  left: 1.3rem;
-  color: rgba(246, 244, 238, 0.72);
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  z-index: 3;
+  width: 54%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 246, 206, 0.95) 42%, #dca631 58%, transparent);
+  box-shadow: 0 0 8px rgba(255, 224, 133, 0.9), 0 0 22px rgba(216, 159, 37, 0.62);
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 
-.poster-label-top {
-  top: 1.4rem;
+.lightning-one {
+  --strike-angle: -32deg;
+  top: 29%;
+  left: 18%;
+  transform: rotate(var(--strike-angle));
+  animation: lightningStrike 3.6s 0.2s ease-in-out infinite;
 }
-.poster-label-bottom {
-  bottom: 1.4rem;
+.lightning-two {
+  --strike-angle: 24deg;
+  top: 55%;
+  right: 8%;
+  transform: rotate(var(--strike-angle));
+  animation: lightningStrike 3.6s 1.1s ease-in-out infinite;
+}
+.lightning-three {
+  --strike-angle: -18deg;
+  top: 70%;
+  left: 12%;
+  width: 43%;
+  transform: rotate(var(--strike-angle));
+  animation: lightningStrike 3.6s 2s ease-in-out infinite;
+}
+.lightning-four {
+  --strike-angle: 68deg;
+  top: 40%;
+  right: 2%;
+  width: 36%;
+  transform: rotate(var(--strike-angle));
+  animation: lightningStrike 3.6s 2.7s ease-in-out infinite;
+}
+
+@keyframes lightningStrike {
+  0%, 66%, 100% { opacity: 0; transform: translateX(-18px) rotate(var(--strike-angle)) scaleX(0.35); }
+  69% { opacity: 1; transform: translateX(0) rotate(var(--strike-angle)) scaleX(1); }
+  73% { opacity: 0.18; transform: translateX(7px) rotate(var(--strike-angle)) scaleX(0.82); }
+  77% { opacity: 0; transform: translateX(18px) rotate(var(--strike-angle)) scaleX(0.32); }
+}
+
+@keyframes emblemPulse {
+  0%, 100% { opacity: 0.48; transform: scale(0.92); }
+  50% { opacity: 0.82; transform: scale(1.08); }
+}
+
+@keyframes emblemRing {
+  0% { opacity: 0; transform: scale(0.76); }
+  24% { opacity: 0.7; }
+  62%, 100% { opacity: 0; transform: scale(1.12); }
+}
+
+@keyframes emblemVoltage {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(239, 190, 74, 0.34)) drop-shadow(0 24px 42px rgba(0, 0, 0, 0.42)); }
+  8% { filter: drop-shadow(0 0 18px rgba(255, 225, 132, 0.82)) drop-shadow(0 24px 42px rgba(0, 0, 0, 0.42)); }
+  10% { filter: drop-shadow(0 0 7px rgba(239, 190, 74, 0.3)) drop-shadow(0 24px 42px rgba(0, 0, 0, 0.42)); }
+  14% { filter: drop-shadow(0 0 24px rgba(255, 225, 132, 0.92)) drop-shadow(0 24px 42px rgba(0, 0, 0, 0.42)); }
 }
 
 .remradar-orbit {
@@ -821,7 +891,7 @@
   .remradar-hero-art {
     min-height: 450px;
   }
-  .remradar-poster {
+  .remradar-emblem-stage {
     width: min(82vw, 420px);
   }
   .orbit-link-left {
@@ -868,11 +938,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .remradar-poster,
   .remradar-button,
   .remradar-release-card,
   .remradar-video-card,
   .remradar-orbit-link {
     transition: none;
+  }
+
+  .remradar-emblem-stage::before,
+  .remradar-emblem-stage::after,
+  .remradar-emblem-stage img,
+  .remradar-lightning {
+    animation: none;
+  }
+
+  .remradar-lightning {
+    display: none;
   }
 }

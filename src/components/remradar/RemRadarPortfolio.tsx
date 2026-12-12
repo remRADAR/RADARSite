@@ -195,21 +195,21 @@ export function RemRadarPortfolio() {
             </div>
           </div>
 
-          <div className="remradar-hero-art" aria-label="Carved remRADAR star logo">
+          <div className="remradar-hero-art" aria-label="Royal Empire Management gold lion emblem">
             <div className="remradar-orbit orbit-one" aria-hidden="true" />
             <div className="remradar-orbit orbit-two" aria-hidden="true" />
-            <div className="remradar-poster">
+            <div className="remradar-emblem-stage">
+              <span className="remradar-lightning lightning-one" aria-hidden="true" />
+              <span className="remradar-lightning lightning-two" aria-hidden="true" />
+              <span className="remradar-lightning lightning-three" aria-hidden="true" />
+              <span className="remradar-lightning lightning-four" aria-hidden="true" />
               <img
-                src="/media/remradar/carved-remradar-logo.png"
-                alt="Carved remRADAR star logo"
-                width={2048}
-                height={2048}
+                src="/media/remradar/rem-gold-emblem.png"
+                alt="Royal Empire Management gold lion emblem"
+                width={1080}
+                height={1080}
                 decoding="async"
               />
-              <div className="remradar-poster-label poster-label-top">RADARMusic / 01</div>
-              <div className="remradar-poster-label poster-label-bottom">
-                a signal worth following
-              </div>
             </div>
             <a className="remradar-orbit-link orbit-link-left" href="#catalog">
               <span className="remradar-orbit-point" />
