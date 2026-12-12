@@ -1,0 +1,63 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050505;
+  opacity: 0.36;
+}
+
+:global(.podcastUniverse) {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  background: #050505;
+  color: #f7f7f2;
+}
+
+:global(.podcastUniverse > *) {
+  position: relative;
+  z-index: 1;
+}
+
+:global(.podcastUniverse > .podcastUniverseBackground) {
+  position: fixed;
+  z-index: 0;
+}
+
+.background::before,
+.background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.background::before {
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 18%, rgb(255 255 255 / 0.06), transparent 32rem),
+    linear-gradient(180deg, rgb(5 5 5 / 0.08) 0%, rgb(5 5 5 / 0.42) 70%, rgb(5 5 5 / 0.78) 100%);
+}
+
+.background::after {
+  z-index: 2;
+  background: linear-gradient(90deg, rgb(5 5 5 / 0.25), transparent 22%, transparent 78%, rgb(5 5 5 / 0.25));
+}
+
+:global(.podcastUniverse footer) {
+  background-color: transparent !important;
+}
+
+@media (max-width: 640px) {
+  .background {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background {
+    opacity: 0.22;
+  }
+}
