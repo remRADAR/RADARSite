@@ -1,8 +1,8 @@
 name: Bootstrap TV branch
 
 # One-shot: restores the real feat/android-tv-v2 history from a git bundle and
-# force-pushes it. Records every step to a diag branch so the outcome is
-# readable even when the push itself is what fails.
+# force-pushes it. The force-push replaces this file, so the workflow removes
+# itself. Safe to re-run: it no-ops when the branch already matches the bundle.
 
 on:
   push:
@@ -26,48 +26,31 @@ jobs:
           fetch-depth: 0
           ref: feat/android-tv-v2
 
-      - name: Configure git
+      - name: Restore branch from bundle
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set -euo pipefail
 
-      - name: Diagnose and restore
-        run: |
-          set -uo pipefail
-          LOG=/tmp/diag.txt
-          : > "$LOG"
+          # The bundle's prerequisite is main's tip. actions/checkout only
+          # fetches the checked-out ref, so pull main in before verifying or
+          # `git bundle verify` fails with "bundle requires this ref".
+          git fetch --no-tags origin main:refs/remotes/origin/main || true
 
-          echo "== 1. basic write test ==" | tee -a "$LOG"
-          git checkout -B tv-diag
-          echo "probe $(date -u +%FT%TZ)" > .tv-diag-probe
-          git add .tv-diag-probe
-          git commit -m "diag: write probe" >>"$LOG" 2>&1
-          if git push --force origin tv-diag >>"$LOG" 2>&1; then
-            echo "BASIC_PUSH=OK" | tee -a "$LOG"
-          else
-            echo "BASIC_PUSH=FAIL" | tee -a "$LOG"
-          fi
-
-          echo "== 2. bundle fetch ==" | tee -a "$LOG"
           URL="https://static.teamily.ai/sites/11b1178a-34cf-4d7b-b1a8-ef6ad23b2867/documents/android-tv-push_v2/android-tv-v2.bundle"
-          curl -fsSL --retry 3 -o /tmp/tv.bundle "$URL" >>"$LOG" 2>&1
-          echo "bytes=$(stat -c%s /tmp/tv.bundle 2>/dev/null || echo 0)" | tee -a "$LOG"
-          echo "sha256=$(sha256sum /tmp/tv.bundle 2>/dev/null | cut -d' ' -f1)" | tee -a "$LOG"
-          git bundle verify /tmp/tv.bundle >>"$LOG" 2>&1 && echo "BUNDLE_VERIFY=OK" | tee -a "$LOG" || echo "BUNDLE_VERIFY=FAIL" | tee -a "$LOG"
-          git fetch /tmp/tv.bundle refs/heads/feat/android-tv-v2:refs/remotes/bundle/tv >>"$LOG" 2>&1 && echo "BUNDLE_FETCH=OK" | tee -a "$LOG" || echo "BUNDLE_FETCH=FAIL" | tee -a "$LOG"
-          TIP=$(git rev-parse refs/remotes/bundle/tv 2>/dev/null || echo none)
-          echo "TIP=$TIP" | tee -a "$LOG"
+          curl -fsSL --retry 3 -o /tmp/tv.bundle "$URL"
+          echo "bundle bytes:  $(stat -c%s /tmp/tv.bundle)"
+          echo "bundle sha256: $(sha256sum /tmp/tv.bundle | cut -d' ' -f1)"
 
-          echo "== 3. bundle push ==" | tee -a "$LOG"
-          if git push --force origin "refs/remotes/bundle/tv:refs/heads/feat/android-tv-v2" >>"$LOG" 2>&1; then
-            echo "BUNDLE_PUSH=OK" | tee -a "$LOG"
-          else
-            echo "BUNDLE_PUSH=FAIL" | tee -a "$LOG"
+          git bundle verify /tmp/tv.bundle
+          git fetch /tmp/tv.bundle refs/heads/feat/android-tv-v2:refs/remotes/bundle/tv
+
+          TIP=$(git rev-parse refs/remotes/bundle/tv)
+          echo "bundle tip: $TIP"
+          echo "current:    $(git rev-parse HEAD)"
+
+          if [ "$TIP" = "$(git rev-parse HEAD)" ]; then
+            echo "Branch already at bundle tip - nothing to do."
+            exit 0
           fi
 
-          echo "== 4. publish diag ==" | tee -a "$LOG"
-          git checkout tv-diag >>"$LOG" 2>&1
-          cp "$LOG" .tv-diag-log.txt
-          git add .tv-diag-log.txt
-          git commit -m "diag: log" >>"$LOG" 2>&1 || true
-          git push --force origin tv-diag >>"$LOG" 2>&1 || true
+          git push --force origin "refs/remotes/bundle/tv:refs/heads/feat/android-tv-v2"
+          echo "Pushed $TIP to feat/android-tv-v2"
