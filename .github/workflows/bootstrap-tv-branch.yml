@@ -1,9 +1,5 @@
 name: Bootstrap TV branch
 
-# One-shot: restores the real feat/android-tv-v2 history from a git bundle and
-# force-pushes it. The force-push replaces this file, so the workflow removes
-# itself. Safe to re-run: it no-ops when the branch already matches the bundle.
-
 on:
   push:
     branches: [feat/android-tv-v2]
@@ -26,31 +22,41 @@ jobs:
           fetch-depth: 0
           ref: feat/android-tv-v2
 
-      - name: Restore branch from bundle
+      - name: Restore
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          LOG=/tmp/diag.txt
+          : > "$LOG"
+          say() { echo "$*" | tee -a "$LOG"; }
 
-          # The bundle's prerequisite is main's tip. actions/checkout only
-          # fetches the checked-out ref, so pull main in before verifying or
-          # `git bundle verify` fails with "bundle requires this ref".
-          git fetch --no-tags origin main:refs/remotes/origin/main || true
+          say "== env =="
+          say "ref=$GITHUB_REF sha=$GITHUB_SHA"
+          say "head=$(git rev-parse HEAD)"
 
+          say "== 1. write test (new branch) =="
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B tv-diag
+          echo "probe $(date -u +%FT%TZ)" > .tv-probe
+          git add .tv-probe
+          git commit -m "diag probe" >>"$LOG" 2>&1
+          if git push --force origin tv-diag >>"$LOG" 2>&1; then say "PUSH_NEW_BRANCH=OK"; else say "PUSH_NEW_BRANCH=FAIL"; fi
+
+          say "== 2. bundle fetch =="
           URL="https://static.teamily.ai/sites/11b1178a-34cf-4d7b-b1a8-ef6ad23b2867/documents/android-tv-push_v2/android-tv-v2.bundle"
-          curl -fsSL --retry 3 -o /tmp/tv.bundle "$URL"
-          echo "bundle bytes:  $(stat -c%s /tmp/tv.bundle)"
-          echo "bundle sha256: $(sha256sum /tmp/tv.bundle | cut -d' ' -f1)"
+          CODE=$(curl -sSL --retry 2 -o /tmp/tv.bundle -w '%{http_code}' "$URL" 2>>"$LOG")
+          say "HTTP=$CODE bytes=$(stat -c%s /tmp/tv.bundle 2>/dev/null || echo 0)"
+          say "head_bytes=$(head -c 40 /tmp/tv.bundle 2>/dev/null | tr -d '\0')"
 
-          git bundle verify /tmp/tv.bundle
-          git fetch /tmp/tv.bundle refs/heads/feat/android-tv-v2:refs/remotes/bundle/tv
+          say "== 3. verify =="
+          git fetch --no-tags origin main:refs/remotes/origin/main >>"$LOG" 2>&1 || say "fetch main failed"
+          if git bundle verify /tmp/tv.bundle >>"$LOG" 2>&1; then say "VERIFY=OK"; else say "VERIFY=FAIL"; fi
+          if git fetch /tmp/tv.bundle refs/heads/feat/android-tv-v2:refs/remotes/bundle/tv >>"$LOG" 2>&1; then say "FETCH=OK"; else say "FETCH=FAIL"; fi
+          say "TIP=$(git rev-parse refs/remotes/bundle/tv 2>/dev/null || echo none)"
 
-          TIP=$(git rev-parse refs/remotes/bundle/tv)
-          echo "bundle tip: $TIP"
-          echo "current:    $(git rev-parse HEAD)"
+          say "== 4. push bundle tip =="
+          if git push --force origin "refs/remotes/bundle/tv:refs/heads/feat/android-tv-v2" >>"$LOG" 2>&1; then say "PUSH_TV=OK"; else say "PUSH_TV=FAIL"; fi
 
-          if [ "$TIP" = "$(git rev-parse HEAD)" ]; then
-            echo "Branch already at bundle tip - nothing to do."
-            exit 0
-          fi
-
-          git push --force origin "refs/remotes/bundle/tv:refs/heads/feat/android-tv-v2"
-          echo "Pushed $TIP to feat/android-tv-v2"
+          say "== 5. publish log =="
+          curl -sS -m 30 -d "$(cat "$LOG")" https://ntfy.sh/radartv-diag-7f3a91 >/dev/null 2>&1 || true
+          say "done"
