@@ -94,16 +94,23 @@ export function ChartSpotlight({ embeds, accent }: ChartSpotlightProps) {
             <span aria-hidden="true"> / </span>
             {String(embeds.length).padStart(2, "0")}
           </span>
-          <button type="button" className={styles.arrow} onClick={() => step(-1)} disabled={atStart} aria-label="Previous embed">
+          <button type="button" className={styles.arrow} data-tv-focusable="spotlight-prev" onClick={() => step(-1)} disabled={atStart} aria-label="Previous embed">
             <span aria-hidden="true">←</span>
           </button>
-          <button type="button" className={styles.arrow} onClick={() => step(1)} disabled={atEnd} aria-label="Next embed">
+          <button type="button" className={styles.arrow} data-tv-focusable="spotlight-next" onClick={() => step(1)} disabled={atEnd} aria-label="Next embed">
             <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
 
-      <ul className={styles.track} ref={trackRef} onKeyDown={onKeyDown} tabIndex={0} aria-label="Chart embeds">
+      <ul
+        className={styles.track}
+        ref={trackRef}
+        onKeyDown={onKeyDown}
+        tabIndex={-1}
+        data-tv-rail="chart-spotlight"
+        aria-label="Chart embeds"
+      >
         {embeds.map((embed, index) => (
           <li
             key={`${embed.label}-${index}`}
@@ -111,7 +118,13 @@ export function ChartSpotlight({ embeds, accent }: ChartSpotlightProps) {
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${embeds.length}: ${embed.title}`}
           >
-            <a className={styles.cardLink} href={embed.href} target="_blank" rel="noopener noreferrer">
+            <a
+              className={styles.cardLink}
+              href={embed.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-tv-focusable={`spotlight:${index}`}
+            >
               <span className={styles.cardLabel}>{embed.label}</span>
               <span className={styles.cardTitle}>{embed.title}</span>
               <span className={styles.cardCaption}>{embed.caption}</span>

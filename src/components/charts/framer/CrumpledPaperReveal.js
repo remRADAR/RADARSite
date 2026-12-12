@@ -199,16 +199,21 @@ void main(){
   vec3 paper = toLinear(uPaper);
   vec3 albedo = paper;
   if (front) {
-    vec3 ic = toLinear(texture(uImage, uCover.xy + clamp(img,0.0,1.0)*uCover.zw).rgb);
-    albedo = mix(paper, ic, inImg);
+    vec4 ic4 = texture(uImage, uCover.xy + clamp(img,0.0,1.0)*uCover.zw);
+    vec3 ic = toLinear(ic4.rgb);
+    // Transparent covers (most of them) carry RGB 0,0,0 under alpha 0. Compositing
+    // on .rgb alone paints those pixels black and the sheet reads as a black ball.
+    // Weight the print by its own alpha so the paper shows through instead.
+    albedo = mix(paper, ic, inImg * ic4.a);
     // ink cracks and worn fibres along the folds show the paper through the print
     float wht = crack + max(fold, 0.0) * 0.015 + lf * 0.16 * uFoldAmt;
     albedo = mix(albedo, paper * 1.02, clamp(wht, 0.0, 0.6) * inImg);
   } else {
     vec2 mimg = vec2(1.0-img.x, img.y);
-    vec3 ic = toLinear(texture(uImage, uCover.xy + clamp(mimg,0.0,1.0)*uCover.zw).rgb);
+    vec4 ic4 = texture(uImage, uCover.xy + clamp(mimg,0.0,1.0)*uCover.zw);
+    vec3 ic = toLinear(ic4.rgb);
     float lum = dot(ic, vec3(0.3,0.59,0.11));
-    albedo = paper * mix(1.0, 0.82 + 0.18*lum/max(dot(paper,vec3(0.3,0.59,0.11)),0.01), uShow*inImg);
+    albedo = paper * mix(1.0, 0.82 + 0.18*lum/max(dot(paper,vec3(0.3,0.59,0.11)),0.01), uShow*inImg*ic4.a);
   }
   albedo *= 1.0 + grain*uGrain*mix(0.06, 0.09, 1.0-inImg);
 

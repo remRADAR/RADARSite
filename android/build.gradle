@@ -4,9 +4,16 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.9.1'
-        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.0'
-        classpath 'com.google.gms:google-services:4.4.2'
+        // AGP 8.13.0 — the version @capacitor/android 8.7.1 pins in its own
+        // module buildscript. Declaring 8.12 here would be silently overridden to
+        // 8.13.0 by Gradle's classpath conflict resolution (highest wins), so the
+        // root declaration must match to keep the build honest.
+        // AGP 8.13 supports compileSdk 36 natively (max API level 36.1), so
+        // android.suppressUnsupportedCompileSdk is no longer needed.
+        // Requires Gradle 8.13+; the wrapper is on 8.14.3 (Capacitor 8 baseline).
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.20'
+        classpath 'com.google.gms:google-services:4.4.4'
     }
 }
 

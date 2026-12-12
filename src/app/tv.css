@@ -1,0 +1,134 @@
+/*
+ * RADARSite — 10-foot (Android TV) layer.
+ *
+ * Everything here is scoped to `html[data-tv-mode="true"]`, which TvRuntime sets
+ * only on a television. The phone PWA and the desktop site are byte-identical
+ * to before: no rule in this file can match without that attribute.
+ *
+ * Three jobs:
+ *   1. Scale — a 1080p TV at three metres needs a bigger root and bigger type.
+ *   2. Overscan — 5% of a TV panel can be cropped by the set. Every page keeps
+ *      its content inside a safe area, and the fixed chrome respects it.
+ *   3. Focus — one unmistakable ring, on every focusable, on every background.
+ */
+
+html[data-tv-mode="true"] {
+  /* 20px root: 1rem = 20px, so the site's rem-based type scales ~25% up. */
+  font-size: 20px;
+  scroll-behavior: smooth;
+}
+
+html[data-tv-mode="true"] body {
+  /* The TV bar is fixed; reserve its height so nothing hides under it. */
+  padding-top: 5.2rem;
+  /* No text selection or drag on a remote. */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------------------------------------------------------------- overscan */
+
+/*
+ * The safe area. 5% inset on every edge is the broadcast standard and covers
+ * the worst panels. Applied to the page container, not the body, so the fixed
+ * bar can still bleed to the true edge.
+ */
+html[data-tv-mode="true"] main {
+  padding-left: max(0px, 5vw);
+  padding-right: max(0px, 5vw);
+}
+
+html[data-tv-mode="true"] main > * {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------- web chrome */
+
+/*
+ * The web header is a full-screen overlay menu with a small close icon — a dead
+ * end on a remote. The TV bar replaces it. The floating playlist widget is
+ * drag-positioned and hover-revealed, so it is hidden too; the charts pages
+ * carry their own Spotify pod.
+ */
+html[data-tv-mode="true"] [data-web-chrome="header"],
+html[data-tv-mode="true"] [data-web-chrome="floater"] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------- focus */
+
+/*
+ * One ring, everywhere. `:focus-visible` alone is not enough: a TV remote's
+ * synthetic focus does not always satisfy the heuristic, so the engine also
+ * sets `data-tv-focused`. Both selectors are covered.
+ */
+html[data-tv-mode="true"] :focus-visible,
+html[data-tv-mode="true"] [data-tv-focused] {
+  outline: 4px solid #ffffff;
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* On a light surface the white ring vanishes; invert it there. */
+html[data-tv-mode="true"] .on-light :focus-visible,
+html[data-tv-mode="true"] .on-light [data-tv-focused] {
+  outline-color: #050505;
+}
+
+/* A focused element must never be flush against the panel edge. */
+html[data-tv-mode="true"] [data-tv-focused] {
+  scroll-margin: 6rem 5vw;
+}
+
+/* --------------------------------------------------------------- hit areas */
+
+html[data-tv-mode="true"] a,
+html[data-tv-mode="true"] button,
+html[data-tv-mode="true"] [role="button"] {
+  min-height: 2.6rem;
+}
+
+/* --------------------------------------------------------------- typography */
+
+html[data-tv-mode="true"] h1 {
+  font-size: clamp(2.6rem, 4.4vw, 4.2rem);
+  line-height: 1.02;
+}
+
+html[data-tv-mode="true"] h2 {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+}
+
+html[data-tv-mode="true"] p,
+html[data-tv-mode="true"] li {
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------- charts grid */
+
+/*
+ * The paper grid is `auto-fit minmax(20rem, 1fr)`. At a 20px root that yields
+ * two columns on 1080p, which is right for a couch: each sheet is large enough
+ * to read its cover, and a row is a single D-pad pass.
+ */
+html[data-tv-mode="true"] [data-tv-container="charts-grid"] {
+  gap: 3rem 2.5rem;
+}
+
+/* The paper sheet is the focus target; give it a ring that follows the sheet. */
+html[data-tv-mode="true"] .crumple-reveal-sheet:focus-visible,
+html[data-tv-mode="true"] .crumple-reveal-sheet[data-tv-focused] {
+  outline: 4px solid #ffffff;
+  outline-offset: 8px;
+}
+
+/* --------------------------------------------------------------- motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tv-mode="true"] * {
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

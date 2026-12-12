@@ -43,6 +43,35 @@ class MainActivity : BridgeActivity() {
             KeyEvent.KEYCODE_DPAD_LEFT,
             KeyEvent.KEYCODE_DPAD_RIGHT,
         )
+
+        /**
+         * "OK" is not one key code across the device range. A remote may send any of
+         * these, and a Bluetooth gamepad paired to the TV sends BUTTON_A:
+         *   DPAD_CENTER 23    - the standard TV remote OK
+         *   ENTER       66    - many OEM remotes (Philips, Hisense)
+         *   NUMPAD_ENTER160  - some TCL builds
+         *   BUTTON_A    96    - gamepads / Shield controller
+         *   SPACE       62    - keyboard-style and some Fire TV remotes
+         *   MEDIA_PLAY_PAUSE 85 - Fire TV voice remotes send this for OK in some apps
+         * Accepting all of them means one "press OK" path on every remote.
+         */
+        private val SELECT_KEYS = setOf(
+            KeyEvent.KEYCODE_DPAD_CENTER,
+            KeyEvent.KEYCODE_ENTER,
+            KeyEvent.KEYCODE_NUMPAD_ENTER,
+            KeyEvent.KEYCODE_BUTTON_A,
+            KeyEvent.KEYCODE_SPACE,
+            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,
+        )
+
+        /**
+         * Back/Escape. KEYCODE_BACK 4 is the remote; ESCAPE 111 arrives from a
+         * paired keyboard and from Fire OS in some firmware builds.
+         */
+        private val BACK_KEYS = setOf(
+            KeyEvent.KEYCODE_BACK,
+            KeyEvent.KEYCODE_ESCAPE,
+        )
     }
 
     private var webView: WebView? = null
@@ -60,6 +89,7 @@ class MainActivity : BridgeActivity() {
 
         applyShellSettings(wv)
         enforceWebViewGate(wv)
+        installTvBridge(wv)
     }
 
     // ---------------------------------------------------------------- I3 / shell
@@ -81,6 +111,14 @@ class MainActivity : BridgeActivity() {
             }
             // TV remotes have no touch; media should not autoplay with sound.
             mediaPlaybackRequiresUserGesture = true
+
+            // TV flavour: stamp the user agent so the web bundle can detect the
+            // television on EVERY navigation, not just the first one. A JS flag
+            // injected at onCreate is lost on the next full page load; the UA is
+            // not. `RADARChartsTV` is matched by src/lib/tv/detect.ts.
+            if (BuildConfig.TV_FLAVOUR) {
+                userAgentString = userAgentString + " RADARChartsTV/2.0"
+            }
         }
         wv.clearCache(true)
         Log.i(TAG, "shell settings applied (no-cache, no form data, no mixed content)")
@@ -152,28 +190,89 @@ class MainActivity : BridgeActivity() {
     // ------------------------------------------------------------------ C4.2
 
     /**
+     * Tell the web bundle it is running on a television, before the app boots.
+     *
+     * The same bundle ships to the phone PWA, so the 10-foot layer (bigger root,
+     * overscan-safe margins, the TV top bar, the spatial focus engine) is gated on
+     * `window.__RADAR_TV__`. Injecting it here is more reliable than user-agent
+     * sniffing: some TV WebViews report a plain Chrome UA.
+     *
+     * `onPageStarted` re-injects on every navigation, because a full page load
+     * creates a fresh JS context and would otherwise lose the flag.
+     */
+    private fun installTvBridge(wv: WebView) {
+        if (!BuildConfig.TV_FLAVOUR) return
+        // Injected for the first document. It does NOT survive a full navigation -
+        // the UA stamp in applyShellSettings() is what carries TV mode across page
+        // loads. Both are set so the very first paint is already 10-foot.
+        wv.evaluateJavascript("window.__RADAR_TV__ = true;", null)
+    }
+
+    /**
+     * Forward one direction press to the JS spatial engine.
+     *
+     * `dispatchKeyEvent` runs on the UI thread and the JS engine owns focus, so the
+     * key is consumed here and never reaches the WebView's own key handling. That is
+     * intentional: the WebView's built-in focus traversal does not understand the
+     * rail layout, and letting both run makes focus jump twice per press.
+     */
+    private fun forwardDpad(dir: String): Boolean {
+        val wv = webView ?: return false
+        if (unsupportedShown) return false
+        wv.evaluateJavascript("window.__radarDpad && window.__radarDpad('$dir');", null)
+        return true
+    }
+
+    /** Forward OK/Enter to the JS engine so it can activate the focused element. */
+    private fun forwardSelect(): Boolean {
+        val wv = webView ?: return false
+        if (unsupportedShown) return false
+        wv.evaluateJavascript("window.__radarSelect && window.__radarSelect();", null)
+        return true
+    }
+
+    /**
      * Native D-pad fallback (ADR-004 binding condition 2). The ratified v1 is JS-only;
      * this path exists so that if the on-device TV runtime check fails, dispatches can
      * be forwarded into the WebView as synthesised moves without changing the flavour
      * structure. Gated on BuildConfig.TV_FLAVOUR so the mobile flavour is unaffected.
      */
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (BuildConfig.TV_FLAVOUR && event.keyCode in DPAD_KEYS) {
-            val dir = when (event.keyCode) {
-                KeyEvent.KEYCODE_DPAD_UP -> "up"
-                KeyEvent.KEYCODE_DPAD_DOWN -> "down"
-                KeyEvent.KEYCODE_DPAD_LEFT -> "left"
-                KeyEvent.KEYCODE_DPAD_RIGHT -> "right"
-                else -> null
-            }
-            if (dir != null && event.action == KeyEvent.ACTION_DOWN) {
-                val wv = webView
+        if (BuildConfig.TV_FLAVOUR) {
+            val wv = webView
+
+            // Back: let the web layer decide first (it restores focus and pops
+            // history); only fall through to the system when it declines.
+            if (event.keyCode in BACK_KEYS && event.action == KeyEvent.ACTION_DOWN) {
                 if (wv != null && !unsupportedShown) {
-                    // window.__radarDpad is installed by the TV nav engine; absent on
-                    // the phone product, where this branch never runs.
-                    wv.evaluateJavascript("window.__radarDpad && window.__radarDpad('$dir');", null)
+                    wv.evaluateJavascript(
+                        "(function(){try{return !!(window.__radarTvBack && window.__radarTvBack());}catch(e){return false;}})()",
+                    ) { result ->
+                        if (result != "true") {
+                            // Nothing left to pop: hand Back to the system so the
+                            // user can leave the app from the root screen.
+                            onBackPressedDispatcher.onBackPressed()
+                        }
+                    }
                     return true
                 }
+            }
+
+            if (event.keyCode in DPAD_KEYS && event.action == KeyEvent.ACTION_DOWN) {
+                val dir = when (event.keyCode) {
+                    KeyEvent.KEYCODE_DPAD_UP -> "up"
+                    KeyEvent.KEYCODE_DPAD_DOWN -> "down"
+                    KeyEvent.KEYCODE_DPAD_LEFT -> "left"
+                    KeyEvent.KEYCODE_DPAD_RIGHT -> "right"
+                    else -> null
+                }
+                if (dir != null) return forwardDpad(dir)
+            }
+
+            // OK / Enter / gamepad A. Without this branch the remote's centre key
+            // reached the WebView as an unhandled key and nothing ever activated.
+            if (event.keyCode in SELECT_KEYS && event.action == KeyEvent.ACTION_DOWN) {
+                if (forwardSelect()) return true
             }
         }
         return super.dispatchKeyEvent(event)

@@ -46,6 +46,15 @@ export function ChartDetail({ chart, nextChart }: ChartDetailProps) {
 
   const playlist = useMemo(() => toIpodPlaylist(chart, live), [chart, live]);
 
+  // The pod is only playable when it is handed an embed URL. Without this the
+  // player falls back to a static track list and the visitor has to leave the
+  // page to hear the chart. The Spotify playlist id is taken from the chart's
+  // own spotifyUrl, so the embed is always that chart's own playlist.
+  const embeddedPlayerUrl = useMemo(() => {
+    const match = chart.spotifyUrl.match(/playlist\/([A-Za-z0-9]+)/);
+    return match ? `https://open.spotify.com/embed/playlist/${match[1]}?utm_source=generator&theme=0` : undefined;
+  }, [chart.spotifyUrl]);
+
   return (
     <div className={styles.page} style={{ ["--chart-accent" as string]: chart.accent }}>
       <nav className={styles.breadcrumb} aria-label="Breadcrumb">
@@ -86,6 +95,7 @@ export function ChartDetail({ chart, nextChart }: ChartDetailProps) {
         </div>
         <RadarIpodPlayer
           playlist={playlist}
+          embeddedPlayerUrl={embeddedPlayerUrl}
           externalUrl={chart.spotifyUrl}
           externalLabel="Open playlist ↗"
           trackIndex={trackIndex}

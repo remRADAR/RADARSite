@@ -26,7 +26,24 @@ android {
         aaptOptions {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
+
+        // Keep every ABI in the package so one APK installs on every box:
+        //   armeabi-v7a  32-bit ARM  - Mi Box S (1st gen), older TCL/Hisense, Fire TV Stick 2nd gen
+        //   arm64-v8a    64-bit ARM  - Shield TV, Chromecast with Google TV, Fire TV Stick 4K, Sony/Philips
+        //   x86 / x86_64            - Android TV emulators and x86 TV dev kits
+        // Capacitor itself ships no .so, but this guarantees that if a plugin adds
+        // one, a single artifact still covers all four and never aborts install
+        // with INSTALL_FAILED_NO_MATCHING_ABIS.
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
     }
+
+    // NOTE: ABI *splits* are deliberately NOT enabled. `splits.abi` and
+    // `defaultConfig.ndk.abiFilters` conflict in AGP (the filters are ignored and
+    // the build warns), and splits would produce four APKs where the user needs
+    // one file that installs anywhere. abiFilters alone gives a single universal
+    // APK carrying all four ABIs, which is what a sideload needs.
 
     // ADR-003 C3.2 — mandatory at Java 21 + minSdk 24.
     compileOptions {

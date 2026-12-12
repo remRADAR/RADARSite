@@ -100,9 +100,9 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
         </p>
       </header>
 
-      <div className={styles.grid} ref={gridRef}>
+      <div className={styles.grid} ref={gridRef} data-tv-container="charts-grid">
         {charts.map((chart, index) => (
-          <article key={chart.slug} className={styles.paperCell}>
+          <article key={chart.slug} className={styles.paperCell} data-tv-container={`chart-${chart.slug}`}>
             <div
               className={styles.paperStage}
               onClickCapture={(event) => {
@@ -146,13 +146,16 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h2 className={styles.paperTitle}>
-                <Link href={`/charts/${chart.slug}`}>{chart.title}</Link>
+                <Link href={`/charts/${chart.slug}`} data-tv-focusable={`chart-title:${chart.slug}`}>
+                  {chart.title}
+                </Link>
               </h2>
               <p className={styles.paperOwner}>{chart.ownerName}</p>
               <p className={styles.paperDescription}>{chart.description}</p>
               <Link
                 href={`/charts/${chart.slug}`}
                 className={styles.paperCta}
+                data-tv-focusable={`chart-open:${chart.slug}`}
                 aria-label={`Open the ${chart.title} chart`}
               >
                 Open chart <span aria-hidden="true">→</span>
@@ -181,6 +184,7 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
             className={`${styles.zoomModal} ${isZoomed ? styles.zoomModalZoomed : ""}`}
             role="dialog"
             aria-modal="true"
+            data-tv-trap="chart-artwork"
             aria-labelledby={`chart-modal-title-${activeChart.slug}`}
             onKeyDown={handleModalKeyDown}
           >
@@ -198,6 +202,7 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
                 ref={closeButtonRef}
                 type="button"
                 className={styles.modalClose}
+                data-tv-focusable="chart-modal-close"
                 onClick={closeModal}
                 aria-label="Close chart artwork preview"
               >
@@ -220,6 +225,7 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
                 <button
                   type="button"
                   className={styles.modalZoomButton}
+                  data-tv-focusable="chart-modal-zoom"
                   onClick={() => setIsZoomed((current) => !current)}
                   aria-pressed={isZoomed}
                 >
@@ -228,6 +234,7 @@ export function ChartsPaperGrid({ charts }: ChartsPaperGridProps) {
                 <Link
                   href={`/charts/${activeChart.slug}`}
                   className={styles.modalChartLink}
+                  data-tv-focusable="chart-modal-open"
                   onClick={closeModal}
                 >
                   Open full chart <span aria-hidden="true">→</span>

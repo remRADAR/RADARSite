@@ -226,6 +226,7 @@ export function PlaylistFloater() {
         />
       )}
       <div
+        data-web-chrome="floater"
         className={`group fixed z-[60] ${hasStoredPosition ? "" : "bottom-2 right-2"}`}
         style={hasStoredPosition ? { left: visiblePosition.x, top: visiblePosition.y } : undefined}
       >

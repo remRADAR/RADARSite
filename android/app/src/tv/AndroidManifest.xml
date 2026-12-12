@@ -1,28 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Android TV flavour (Track 3C). Obligations:
-    - leanback required="true"  (so Play only serves it to TV devices)
-    - no touchscreen requirement (a TV has none; requiring it hides the app)
-    - 320x180 banner via android:banner
-    - LEANBACK_LAUNCHER intent filter so it appears on the TV home row
+  Android TV flavour (Track 3C) — device-compatibility contract.
+
+  Every <uses-feature> below is deliberate. A TV manifest that omits one does not
+  fail to build; it fails to INSTALL or fails to APPEAR, which is far harder to
+  diagnose. The rules applied here:
+
+    - leanback required="true"
+        Play and the TV launcher treat this as "this is a TV app".
+    - touchscreen required="false", faketouch required="false"
+        A TV has no touchscreen. Leaving touchscreen at its implicit default
+        (true, inherited from a library manifest) makes the APK un-installable on
+        devices that correctly report no touchscreen, and hides it in Play.
+    - gamepad required="false"
+        Declared because many TV remotes present themselves as gamepads and we
+        accept them; it must never be a requirement.
+    - microphone / camera / telephony / location / bluetooth required="false"
+        Not used by this app. Declared as not-required so an unrelated library
+        manifest cannot silently make them mandatory and shrink the device list.
+    - LEANBACK_LAUNCHER + LAUNCHER
+        LEANBACK_LAUNCHER puts the app on the TV home row. LAUNCHER is kept so the
+        same APK still opens from a phone/tablet launcher and from Fire TV's Apps
+        row (Fire OS reads LAUNCHER, not leanback).
+    - android:banner 320x180 @drawable-xhdpi/tv_banner
+        Required by the TV launcher; absence makes the app show a blank tile.
+    - android:screenOrientation="landscape"
+        Televisions are landscape. Prevents a 90-degree rotated app on TV boxes
+        that report a portrait natural orientation (some HDMI sticks do).
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.software.leanback" android:required="true" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
     <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+
+    <!-- 720p / 1080p / 4K panels are all supported; no density or size is excluded. -->
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
 
     <application
         android:banner="@drawable/tv_banner"
-        android:icon="@mipmap/ic_launcher" />
+        android:icon="@mipmap/ic_launcher"
+        android:isGame="false"
+        android:usesCleartextTraffic="false" />
 
     <activity
         android:name=".MainActivity"
-        android:exported="true">
+        android:exported="true"
+        android:screenOrientation="landscape"
+        android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density|fontScale">
 
         <intent-filter>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent-filter>
+
+        <!-- Fire TV / generic launchers only surface apps with LAUNCHER. -->
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
 
     </activity>

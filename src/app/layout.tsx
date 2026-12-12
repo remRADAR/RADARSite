@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Space_Mono } from "next/font/google";
 import "./globals.css";
+import "./tv.css";
 import { LiveSiteOverrides } from "@/components/LiveSiteOverrides";
 import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { MetricoolTracker } from "@/components/MetricoolTracker";
-import { TVNavigation } from "@/components/TVNavigation";
+import { TvRuntime } from "@/components/tv/TvRuntime";
+import { TvTopBar } from "@/components/tv/TvTopBar";
 import { StructuredData, organizationStructuredData, websiteStructuredDataGraph } from "@/components/StructuredData";
 import { DEFAULT_SOCIAL_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -72,7 +74,8 @@ export default function RootLayout({
         <StructuredData data={websiteStructuredDataGraph} />
         <LiveSiteOverrides />
         <ServiceWorkerRegistration />
-        <TVNavigation />
+        <TvRuntime />
+        <TvTopBar />
         <GoogleAnalytics />
         <MetricoolTracker />
         {children}

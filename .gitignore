@@ -67,3 +67,6 @@ evidence/build-output/
 
 # Living Sky scratch renders (source masters live in assets/living-sky)
 .tmp-livingsky/
+
+# Generated Capacitor webDir (npm run cap:www)
+/www/

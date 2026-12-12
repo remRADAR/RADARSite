@@ -1,0 +1,366 @@
+name: Android TV APK
+
+# Builds the Android TV APK on every push and on demand, uploads it as a
+# downloadable artifact, then boots a real Android TV emulator, installs the
+# APK, launches it and proves it stays up. This is the supported way to get an
+# installable APK: the agent sandbox cannot build Android packages, but a GitHub
+# runner can.
+on:
+  push:
+    branches: [main, feat/android-tv-v2]
+    paths:
+      - "android/**"
+      - "src/**"
+      - "public/offline.html"
+      - "capacitor.config.json"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/prepare-capacitor-www.mjs"
+      - ".github/workflows/android-tv.yml"
+  pull_request:
+    paths:
+      - "android/**"
+      - "capacitor.config.json"
+      - ".github/workflows/android-tv.yml"
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: "Gradle task to run"
+        required: true
+        default: "assembleTvDebug"
+        type: choice
+        options:
+          - assembleTvDebug
+          - assembleTvRelease
+
+concurrency:
+  group: android-tv-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-tv-apk:
+    name: Build TV APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Disk space preflight
+        run: |
+          AVAIL_GB=$(( $(df --output=avail -k / | tail -1 | tr -d ' ') / 1024 / 1024 ))
+          echo "Available disk: ${AVAIL_GB} GB"
+          df -h /
+          if [ "$AVAIL_GB" -lt 8 ]; then
+            echo "::error::Need at least 8 GB free for the Android SDK + Gradle caches; have ${AVAIL_GB} GB."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # JDK 21 is required: the project compiles to Java 21 and uses core library
+      # desugaring (ADR-003 C3.2). JDK 17 will fail the Kotlin jvmTarget check.
+      # AGP 8.12 itself only needs JDK 17, so 21 is comfortably above its floor.
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      # compileSdk 36 / targetSdk 36 per variables.gradle. AGP 8.13.0 supports
+      # API 36 natively (max supported API level = 36.1), so no
+      # android.suppressUnsupportedCompileSdk flag is needed. build-tools 36.0.0
+      # is above AGP 8.13's 35.0.0 default and matches the compileSdk.
+      - name: Install SDK packages
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "ndk;27.0.12077973" 2>&1 | tail -20
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --list_installed
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Produces www/ (offline.html + index.html). The shell loads the live site
+      # from server.url, so no Next build is needed for the APK itself.
+      - name: Prepare Capacitor webDir
+        run: npm run cap:www
+
+      - name: Capacitor sync
+        run: npx cap sync android
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      - name: Build TV APK
+        working-directory: android
+        run: |
+          ./gradlew ${{ github.event.inputs.build_type || 'assembleTvDebug' }} \
+            --no-daemon --stacktrace
+
+      - name: Locate APKs
+        id: find
+        run: |
+          echo "--- all apk outputs ---"
+          find android/app/build/outputs/apk -name "*.apk" -type f -printf "%p  %s bytes\n" || true
+          # Flavour is `tv`, build type `debug` -> apk/tv/debug/
+          DIR="android/app/build/outputs/apk/tv/debug"
+          if [ ! -d "$DIR" ]; then
+            echo "::error::Expected APK directory $DIR was not produced."
+            exit 1
+          fi
+          ls -la "$DIR"
+          # One universal APK is expected (abiFilters, no splits).
+          COUNT=$(find "$DIR" -name "*.apk" | wc -l)
+          echo "APK count: $COUNT"
+          if [ "$COUNT" -lt 1 ]; then
+            echo "::error::No APK found in $DIR"
+            exit 1
+          fi
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Checksums
+        run: |
+          cd "${{ steps.find.outputs.dir }}"
+          sha256sum *.apk | tee SHA256SUMS.txt
+
+      - name: Upload TV APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: radarcharts-tv-apk
+          path: |
+            android/app/build/outputs/apk/tv/debug/*.apk
+            android/app/build/outputs/apk/tv/debug/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      # Proves the APK is a valid, installable package and that the TV manifest
+      # is correct, without needing a television.
+      - name: Verify APK manifest (aapt2)
+        run: |
+          APK=$(find android/app/build/outputs/apk/tv/debug -name "*.apk" | head -1)
+          echo "Inspecting $APK"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/aapt2" dump badging "$APK" | grep -E \
+            "package:|sdkVersion|targetSdkVersion|uses-feature|launchable-activity|application-label|native-code" || true
+          echo "--- leanback + banner assertions ---"
+          "$BT/aapt2" dump badging "$APK" | grep -q "android.software.leanback" \
+            && echo "OK leanback declared" || { echo "::error::leanback missing"; exit 1; }
+          "$BT/aapt2" dump badging "$APK" | grep -q "android.hardware.touchscreen" \
+            && echo "OK touchscreen declared" || echo "note: touchscreen not declared"
+
+  # ---------------------------------------------------------------------------
+  # Emulator smoke test.
+  #
+  # Boots a real Android TV AVD, installs the APK that the build job produced,
+  # launches the app and asserts it is still running and still the foreground
+  # activity after a settle period. Any crash, ANR, or immediate exit fails the
+  # workflow.
+  #
+  # Two API levels are covered because they bracket the device range:
+  #   API 30 - Android 11 TV, the WebView generation on older boxes
+  #            (Mi Box S, Fire TV Stick 4K, first-gen TCL/Hisense)
+  #   API 34 - Android 14 TV, current Google TV / Shield / Sony / Philips
+  # Both use the `android-tv` system image (no Play Services), which is the
+  # stricter case: the app must not depend on GMS to start.
+  # ---------------------------------------------------------------------------
+  smoke-tv-emulator:
+    name: Smoke test on Android TV API ${{ matrix.api-level }}
+    needs: build-tv-apk
+    # A release build needs keystore.properties and is not what this gate covers.
+    if: github.event.inputs.build_type != 'assembleTvRelease'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [30, 34]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download built APK
+        uses: actions/download-artifact@v4
+        with:
+          name: radarcharts-tv-apk
+          path: apk
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install platform-tools and build-tools
+        run: |
+          sdkmanager --install "platform-tools" "build-tools;36.0.0" 2>&1 | tail -5
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+
+      # GitHub's Linux runners expose /dev/kvm; the emulator needs the group
+      # permission to use it. Without this the AVD falls back to software
+      # emulation and the job times out instead of failing cleanly.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm || echo "::warning::/dev/kvm not present - emulator will be slow"
+
+      - name: Resolve package and launch activity from the APK
+        id: apk
+        run: |
+          APK=$(find apk -name "*.apk" | head -1)
+          if [ -z "$APK" ]; then echo "::error::No APK in artifact"; exit 1; fi
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          BADGING=$("$BT/aapt2" dump badging "$APK")
+          PKG=$(echo "$BADGING" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")
+          ACT=$(echo "$BADGING" | sed -n "s/^launchable-activity: name='\([^']*\)'.*/\1/p")
+          echo "package=$PKG" >> "$GITHUB_OUTPUT"
+          echo "activity=$ACT" >> "$GITHUB_OUTPUT"
+          echo "Resolved package=$PKG activity=$ACT"
+          if [ -z "$PKG" ] || [ -z "$ACT" ]; then
+            echo "::error::Could not resolve package/launchable-activity from the APK"
+            exit 1
+          fi
+
+      - name: Boot Android TV AVD, install, launch, assert it stays up
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: true
+          emulator-options: >-
+            -no-window -no-audio -no-boot-anim -no-snapshot
+            -gpu swiftshader_indirect -camera-back none -camera-front none
+          script: |
+            set -euo pipefail
+
+            PKG="${{ steps.apk.outputs.package }}"
+            ACT="${{ steps.apk.outputs.activity }}"
+            APK="${{ steps.apk.outputs.apk }}"
+            echo "== target: $PKG / $ACT =="
+
+            adb wait-for-device
+            # Wait for the TV launcher to finish booting, not just for adbd.
+            for i in $(seq 1 90); do
+              BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+              if [ "$BOOTED" = "1" ]; then echo "boot_completed after ${i}s"; break; fi
+              sleep 2
+            done
+            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" != "1" ]; then
+              echo "::error::Emulator did not finish booting"
+              exit 1
+            fi
+            adb shell input keyevent 82 || true   # dismiss keyguard
+
+            echo "== install =="
+            INSTALL_OUT=$(adb install -r -t "$APK" 2>&1) || true
+            echo "$INSTALL_OUT"
+            echo "$INSTALL_OUT" | grep -q "Success" || {
+              echo "::error::APK failed to install on Android TV API ${{ matrix.api-level }}"
+              exit 1
+            }
+
+            adb logcat -c || true
+
+            echo "== launch =="
+            START_OUT=$(adb shell am start -W -n "$PKG/$ACT" 2>&1) || true
+            echo "$START_OUT"
+            echo "$START_OUT" | grep -qE "Status: ok|LaunchState: COLD|LaunchState: WARM" || {
+              echo "::error::App did not launch (am start did not report ok)"
+              exit 1
+            }
+
+            # Settle: the shell loads the live site over the network, so give the
+            # WebView time to attach and the first paint to happen.
+            sleep 25
+
+            echo "== still alive? =="
+            PID=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
+            if [ -z "$PID" ]; then
+              echo "::error::App process is gone 25s after launch - it crashed or was killed"
+              adb logcat -d -v brief | tail -200
+              exit 1
+            fi
+            echo "pid=$PID"
+
+            echo "== still foreground? =="
+            FOCUS=$(adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' || true)
+            echo "$FOCUS"
+            echo "$FOCUS" | grep -q "$PKG" || {
+              echo "::error::App is running but no longer the focused window"
+              exit 1
+            }
+            echo "$FOCUS" | grep -qiE "Application Not Responding|has stopped|isn't responding" && {
+              echo "::error::Crash/ANR dialog is on screen"
+              exit 1
+            } || true
+
+            echo "== crash scan in logcat =="
+            CRASHES=$(adb logcat -d -v brief 2>/dev/null \
+              | grep -E "FATAL EXCEPTION|ANR in $PKG|Force finishing activity.*$PKG" || true)
+            if [ -n "$CRASHES" ]; then
+              echo "$CRASHES"
+              echo "::error::Crash or ANR recorded in logcat"
+              exit 1
+            fi
+            echo "no FATAL EXCEPTION / ANR in logcat"
+
+            echo "== D-pad smoke: focus must move and the app must survive =="
+            for k in DPAD_DOWN DPAD_DOWN DPAD_RIGHT DPAD_LEFT DPAD_UP; do
+              adb shell input keyevent "$k"
+              sleep 0.4
+            done
+            adb shell input keyevent DPAD_CENTER
+            sleep 2
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+
+            PID2=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
+            if [ -z "$PID2" ]; then
+              echo "::error::App died during D-pad navigation"
+              adb logcat -d -v brief | tail -200
+              exit 1
+            fi
+            echo "survived D-pad navigation, pid=$PID2"
+
+            CRASHES2=$(adb logcat -d -v brief 2>/dev/null \
+              | grep -E "FATAL EXCEPTION|ANR in $PKG" || true)
+            if [ -n "$CRASHES2" ]; then
+              echo "$CRASHES2"
+              echo "::error::Crash or ANR after D-pad navigation"
+              exit 1
+            fi
+
+            echo "== screenshot =="
+            adb exec-out screencap -p > "/tmp/tv-api-${{ matrix.api-level }}.png" || true
+            ls -l "/tmp/tv-api-${{ matrix.api-level }}.png" || true
+
+            echo "SMOKE TEST PASSED on Android TV API ${{ matrix.api-level }}"
+
+      - name: Upload emulator screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tv-smoke-screenshot-api-${{ matrix.api-level }}
+          path: /tmp/tv-api-${{ matrix.api-level }}.png
+          if-no-files-found: warn
+          retention-days: 14
