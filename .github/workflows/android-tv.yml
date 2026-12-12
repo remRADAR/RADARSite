@@ -16,6 +16,8 @@ on:
       - "package.json"
       - "package-lock.json"
       - "scripts/prepare-capacitor-www.mjs"
+      - "scripts/tv-smoke.sh"
+      - "scripts/check-tv-screenshot.py"
       - ".github/workflows/android-tv.yml"
   pull_request:
     paths:
