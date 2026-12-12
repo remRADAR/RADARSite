@@ -1,17 +1,29 @@
-"use client";
-
-import { useMemo } from "react";
 import Image from "next/image";
-import { HeroCinematic } from "./HeroCinematic";
-import { getActiveHeroSlides, heroConfig } from "@/lib/radar-content";
 import styles from "./EventArchiveHero.module.css";
 
+const mobileVideo = "/media/stayaktiv/minz-xcape-fest-hero-mobile.mp4";
+const desktopVideo = "/media/stayaktiv/minz-xcape-fest-hero-desktop.mp4";
+const poster = "/media/stayaktiv/minz-xcape-fest-hero-poster.webp";
+
 export function EventArchiveHero() {
-  const slides = useMemo(() => getActiveHeroSlides(), []);
   return (
     <section className={styles.hero} aria-labelledby="stayaktiv-archive-title">
       <div className={styles.media}>
-        <HeroCinematic slides={slides} fallbackSrc={heroConfig.reducedMotionFallback} resolveSrc={(slide) => slide.src} />
+        <video
+          className={styles.video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={poster}
+          aria-hidden="true"
+          disablePictureInPicture
+          controlsList="nodownload noplaybackrate"
+        >
+          <source src={mobileVideo} type="video/mp4" media="(max-width: 767px)" />
+          <source src={desktopVideo} type="video/mp4" />
+        </video>
       </div>
       <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.logoFlow} aria-hidden="true">
