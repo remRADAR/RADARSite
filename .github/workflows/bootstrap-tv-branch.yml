@@ -1,0 +1,46 @@
+name: Bootstrap TV branch
+
+# One-shot: restores the real feat/android-tv-v2 history from a git bundle and
+# force-pushes it. The force-push replaces this file, so the workflow removes
+# itself. Safe to re-run: it no-ops when the branch already matches the bundle.
+
+on:
+  push:
+    branches: [feat/android-tv-v2]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bootstrap-tv-branch
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: feat/android-tv-v2
+
+      - name: Restore branch from bundle
+        run: |
+          set -euo pipefail
+          URL="https://static.teamily.ai/sites/11b1178a-34cf-4d7b-b1a8-ef6ad23b2867/documents/android-tv-push_v2/android-tv-v2.bundle"
+          curl -fsSL --retry 3 -o /tmp/tv.bundle "$URL"
+          echo "bundle bytes: $(stat -c%s /tmp/tv.bundle)"
+          echo "bundle sha256: $(sha256sum /tmp/tv.bundle | cut -d' ' -f1)"
+          git bundle verify /tmp/tv.bundle
+          git fetch /tmp/tv.bundle refs/heads/feat/android-tv-v2:refs/remotes/bundle/tv
+          TIP=$(git rev-parse refs/remotes/bundle/tv)
+          echo "bundle tip: $TIP"
+          echo "current:    $(git rev-parse HEAD)"
+          if [ "$TIP" = "$(git rev-parse HEAD)" ]; then
+            echo "Branch already at bundle tip - nothing to do."
+            exit 0
+          fi
+          git push --force origin "refs/remotes/bundle/tv:refs/heads/feat/android-tv-v2"
+          echo "Pushed $TIP to feat/android-tv-v2"
