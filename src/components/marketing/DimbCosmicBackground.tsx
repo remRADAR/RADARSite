@@ -15,11 +15,11 @@ export function DimbCosmicBackground() {
     <div className={`${styles.background} podcastUniverseBackground`} aria-hidden="true">
       <NeuralBrain
         brainScale={1.35}
-        nodeBrightness={0.72}
-        lineBrightness={0.34}
-        lineWidth={0.48}
-        meshOpacity={0.028}
-        edgeGlow={0.48}
+        nodeBrightness={0.9}
+        lineBrightness={0.46}
+        lineWidth={0.56}
+        meshOpacity={0.045}
+        edgeGlow={0.68}
         connectionDensity={0.82}
         dissolveAmount={0.48}
         densifyAmount={0.28}
@@ -27,8 +27,8 @@ export function DimbCosmicBackground() {
         autoRotationSpeed={0.018}
         pulseEnabled
         pulseInterval={5.8}
-        pulseBrightness={0.58}
-        backgroundParticleCount={72}
+        pulseBrightness={0.72}
+        backgroundParticleCount={88}
         backgroundColor="#050505"
         particleColor="#D9DEE8"
       />
