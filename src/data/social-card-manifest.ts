@@ -10,14 +10,1467 @@ export type SocialCardManifest = {
 };
 
 const socialCardManifest: SocialCardManifest = {
-  "generatedAt": "2026-11-24T21:11:27.071Z",
+  "generatedAt": "2026-12-12T16:30:13.084Z",
   "width": 1200,
   "height": 630,
   "format": "jpeg",
-  "count": 2,
+  "count": 291,
   "cards": {
-    "neomah-teams-up-with-octobersrich-on-no-stress": { "file": "neomah-teams-up-with-octobersrich-on-no-stress.jpg", "source": "/editorial/neomah-teams-up-with-octobersrich-on-no-stress/featured.webp", "bytes": 147873 },
-    "david-acekeyz-the-journey-17-track-debut-album": { "file": "david-acekeyz-the-journey-17-track-debut-album.jpg", "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/studio/assets/2026/11/fa16e3debebec082-img_6610.webp", "bytes": 39842 }
+    "369": {
+      "file": "369.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b4/b48d790917bc9ce3aa55731f96a83a25e9f71f1465bb9bee6f2d944e9cb65283.webp",
+      "bytes": 74196
+    },
+    "artist-spotlight-wealth-asuquo-abujas-livewire-afrobeats-star-on-a-relentless-rise": {
+      "file": "artist-spotlight-wealth-asuquo-abujas-livewire-afrobeats-star-on-a-relentless-rise.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b8/b8e26497ecb49c6e28ac8c314f5a1677848f348514516254a1b91d56606c4391.webp",
+      "bytes": 58434
+    },
+    "icloud-fz-the-cloud-you-cant-touch-lagos-bred-future-minded-and-rising-with-purpose": {
+      "file": "icloud-fz-the-cloud-you-cant-touch-lagos-bred-future-minded-and-rising-with-purpose.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/8f/8f64049a318076cffa61fddaa82a176a39c81e1eb3cc4535f07ae81d5551778c.webp",
+      "bytes": 88415
+    },
+    "3pmf-returns-with-eyez-on-de-benji-a-gritty-drill-statement-featuring-silv4boy": {
+      "file": "3pmf-returns-with-eyez-on-de-benji-a-gritty-drill-statement-featuring-silv4boy.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b1/b1888905d1f610652cc35a3a2f598285a6e6bb2f58e31ab11feef02cd487f0fb.webp",
+      "bytes": 95350
+    },
+    "icloud-fz-zilla-oaks-drop-on-top-a-high-energy-collaboration-shaping-nigerias-rap-momentum": {
+      "file": "icloud-fz-zilla-oaks-drop-on-top-a-high-energy-collaboration-shaping-nigerias-rap-momentum.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/2c/2cc1df674cdf5b739d11bd07d4f42fe534d5a4036eab73793caf7794a6a4d078.webp",
+      "bytes": 76687
+    },
+    "mbbszn-unveils-pause-if-you-must-but-dont-stop-a-project-rooted-in-resilience-reinvention-a-new-wave-of-alt-afrofusion-storytelling": {
+      "file": "mbbszn-unveils-pause-if-you-must-but-dont-stop-a-project-rooted-in-resilience-reinvention-a-new-wave-of-alt-afrofusion-storytelling.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/63/63c52a6807b61f96ccf5176125b269e20f5d0cd8127fd7dea064ee0d28349bd0.webp",
+      "bytes": 38040
+    },
+    "liseh-unveils-readyuhnot-a-soul-stirring-debut-ep-about-fear-growth-and-finding-the-courage-to-begin": {
+      "file": "liseh-unveils-readyuhnot-a-soul-stirring-debut-ep-about-fear-growth-and-finding-the-courage-to-begin.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e6/e651224c94105706633d089144ad8746203796cc3f9b70c6c851d3395818d506.webp",
+      "bytes": 58047
+    },
+    "capitol-film-fest-3-0-abujas-creative-capital-comes-alive-on-december-14-2025": {
+      "file": "capitol-film-fest-3-0-abujas-creative-capital-comes-alive-on-december-14-2025.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3d/3da930987f5084ebbd6861afcfffd56db8cd3d7edbd283335096fc893fc49260.webp",
+      "bytes": 106793
+    },
+    "skilon-set-to-light-up-abuja-owl-fest-becomes-the-norths-most-anticipated-afro-fusion-experience": {
+      "file": "skilon-set-to-light-up-abuja-owl-fest-becomes-the-norths-most-anticipated-afro-fusion-experience.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/07/07e008b371a06e668dd40f3f015821269429fa9e7383abbffb0e4c21a6f81e23.webp",
+      "bytes": 71944
+    },
+    "kendol-ignites-a-new-wave-with-get-down-groove-a-bold-soulful-leap-into-afro-fusions-future": {
+      "file": "kendol-ignites-a-new-wave-with-get-down-groove-a-bold-soulful-leap-into-afro-fusions-future.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/78/78a5d178f8108fd6e9fe433bc71443bb690951ff12ee25f5eaf590357a4e7d21.webp",
+      "bytes": 72434
+    },
+    "walker-mallow-unveils-obaa-a-heartfelt-celebration-of-feminine-grace-and-ghanaian-identity": {
+      "file": "walker-mallow-unveils-obaa-a-heartfelt-celebration-of-feminine-grace-and-ghanaian-identity.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d9/d9d9bf01bf4c06ff028b9cbecd64e21c750f578c9cdb13ec6cdc9f3b7a10e02c.webp",
+      "bytes": 41318
+    },
+    "county-serves-a-culture-rich-afrofusion-anthem-with-fried-rice": {
+      "file": "county-serves-a-culture-rich-afrofusion-anthem-with-fried-rice.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f2/f298a8733503c8ffe089562a1dd8d404a31ed054c7da82dd2f34ab173eba224b.webp",
+      "bytes": 27942
+    },
+    "daniel-strongman-unlocks-a-new-emotional-era-with-never-change": {
+      "file": "daniel-strongman-unlocks-a-new-emotional-era-with-never-change.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d6/d60408238ca8f84535071a5f06bcf60fa3234de8e4039d06e2a37c364ef50ce4.webp",
+      "bytes": 35679
+    },
+    "mamuzo-closes-out-2025-with-a-power-move-dual-singles-go-pay-and-3d-level": {
+      "file": "mamuzo-closes-out-2025-with-a-power-move-dual-singles-go-pay-and-3d-level.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a1/a108dac29f65a210cd0d6a22ffac2f4284857a2d417c67a1fa15042682a7140f.webp",
+      "bytes": 72436
+    },
+    "blaqrose-3-of-life-a-prophetic-soundtrack-for-every-soul-on-the-journey": {
+      "file": "blaqrose-3-of-life-a-prophetic-soundtrack-for-every-soul-on-the-journey.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/9d/9d948005747edaeb5803876f33b33ea6b69346e9dc061df1527b5f68f00d9744.webp",
+      "bytes": 20066
+    },
+    "khaliberry-unveils-new-single-nice-to-know-you-ft-vj-skinny-a-soulful-afrobeats-fusion-of-emotion-and-growth": {
+      "file": "khaliberry-unveils-new-single-nice-to-know-you-ft-vj-skinny-a-soulful-afrobeats-fusion-of-emotion-and-growth.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d2/d228ea67d6fd2e4c83096d749c01cac0b9f748e772012bb8af552d006692e0a0.webp",
+      "bytes": 72480
+    },
+    "fav4-unveils-his-debut-self-titled-ep-fav4": {
+      "file": "fav4-unveils-his-debut-self-titled-ep-fav4.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/39/39e9b030b6bde6ad0829ff02a38bc2aff075945fd09c8b53fd2157c5e12337bb.webp",
+      "bytes": 87147
+    },
+    "giftty-returns-with-jaye-featuring-dandizzy-a-vibrant-celebration-of-life-and-energy": {
+      "file": "giftty-returns-with-jaye-featuring-dandizzy-a-vibrant-celebration-of-life-and-energy.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/fc/fc5e2b54a8410f336a32eaacb81b255c081744cffa48349b2f06285ba6c1a120.webp",
+      "bytes": 51413
+    },
+    "county-serves-up-a-new-afrofusion-delight-with-fried-rice": {
+      "file": "county-serves-up-a-new-afrofusion-delight-with-fried-rice.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/be/bebf6adfbe6bfa88e5b704f1c67b2b7ed6264d90f9a2acb04fe567862ea119a7.webp",
+      "bytes": 58136
+    },
+    "asound-unleashes-carnivorous-animal-featuring-xaint-jhaypee-a-gritty-afrofusion-anthem-for-the-streets-and-the-spirit": {
+      "file": "asound-unleashes-carnivorous-animal-featuring-xaint-jhaypee-a-gritty-afrofusion-anthem-for-the-streets-and-the-spirit.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c9/c9a18d7981c54c9c67d068f0a553b780bbafdb2665d7b2697a720492a0fa1872.webp",
+      "bytes": 72541
+    },
+    "zoned-out-og-armani-and-bolt-lsg-deliver-a-hypnotic-blend-of-hip-hop-and-alte-vibes": {
+      "file": "zoned-out-og-armani-and-bolt-lsg-deliver-a-hypnotic-blend-of-hip-hop-and-alte-vibes.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/78/78e2abb91de43d7ecfcc44dcb7b864784faa38de6f08f0e43568ebf0a97aa519.webp",
+      "bytes": 77727
+    },
+    "mbbszn-defa-of-deliver-a-bold-sonic-seduction-with-ojuju": {
+      "file": "mbbszn-defa-of-deliver-a-bold-sonic-seduction-with-ojuju.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/cf/cf9bfb7ae09b0eeb42210653d9ee48e0b65de16b02df0007f172490cbe386580.webp",
+      "bytes": 46937
+    },
+    "teegha-daplug-returns-with-talk-2-me-a-bold-new-anthem-from-the-norths-rising-voice": {
+      "file": "teegha-daplug-returns-with-talk-2-me-a-bold-new-anthem-from-the-norths-rising-voice.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f2/f2338c3df656be1252730e6c11da907998aa1b7d224f6931c0555fed6eef1757.webp",
+      "bytes": 52980
+    },
+    "zipowei-echoes-of-zi-a-new-era-of-soul-and-self-discovery": {
+      "file": "zipowei-echoes-of-zi-a-new-era-of-soul-and-self-discovery.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/45/452fb2e2f4d533bdbc2b6288c1bce4a83f47a8804fea0320d04a482a9e2041fd.webp",
+      "bytes": 25479
+    },
+    "vuga-kvngz-releases-new-project-rhythm-and-rage-a-sonic-journey-through-emotion-and-energy": {
+      "file": "vuga-kvngz-releases-new-project-rhythm-and-rage-a-sonic-journey-through-emotion-and-energy.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/14/14282ab8f16969509ab197482f782399de6af0cf22d354f5bc4df176f2c8707a.webp",
+      "bytes": 33199
+    },
+    "top100-abuja-charts-weekly-edition-odumodublvck-wizkid-firstklaz-set-the-capital-on-fire": {
+      "file": "top100-abuja-charts-weekly-edition-odumodublvck-wizkid-firstklaz-set-the-capital-on-fire.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f8/f87a0c052f7e75b157e38d6a2bb0d9976fef8a4fb3bd033109779671f8a86554.webp",
+      "bytes": 79101
+    },
+    "artist-spotlight-dr-kozzo-the-creative-doctor-of-sound-and-story": {
+      "file": "artist-spotlight-dr-kozzo-the-creative-doctor-of-sound-and-story.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3a/3a47363164392a87933a87369d08c353ee1d44dbe85ad783580aacfe8718100d.webp",
+      "bytes": 85301
+    },
+    "wesse-gucci-set-to-drop-aje-featuring-kosere-ategun-img-a-street-anthem-of-faith-and-ambition": {
+      "file": "wesse-gucci-set-to-drop-aje-featuring-kosere-ategun-img-a-street-anthem-of-faith-and-ambition.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/32/3264edacac161804749685f8a7083f96703cd248976ca93b7b406043259b5685.webp",
+      "bytes": 75476
+    },
+    "talk-to-us-special-treeps": {
+      "file": "talk-to-us-special-treeps.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0e/0ed2acd170b63ef6c8a74538e2dd9a212912c413a1571a591ec808f7cd9dabf6.webp",
+      "bytes": 92467
+    },
+    "artist-spotlight-teegha-daplug-the-northern-force-redefining-afro-drill-and-alternative-hip-hop": {
+      "file": "artist-spotlight-teegha-daplug-the-northern-force-redefining-afro-drill-and-alternative-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0c/0c05370de2dc71d0ffc70f2d52c1ba0c3ba1671eaf0a197eb383f893a07963b5.webp",
+      "bytes": 52980
+    },
+    "artist-spotlight-dalu-osadebe-the-sonic-alchemist-of-afrobeats-and-trap-fusion": {
+      "file": "artist-spotlight-dalu-osadebe-the-sonic-alchemist-of-afrobeats-and-trap-fusion.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0f/0fb4fae750130f4019f216d3014ba3674bd6a714820dfae71a6d01ac694a1855.webp",
+      "bytes": 107616
+    },
+    "subziro-announces-new-single-billionaire-minded-out-friday-october-24th-2025": {
+      "file": "subziro-announces-new-single-billionaire-minded-out-friday-october-24th-2025.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ed/edd42cfd8c69cf24b06f96ed808e4f7a0a0f5b59d0f53ed239d9b6866354bab3.webp",
+      "bytes": 55567
+    },
+    "mosa-temple-vj-skinny-ignite-the-scene-with-let-you-go-an-afro-drill-love-story-dropping-this-fridayoctober-24th": {
+      "file": "mosa-temple-vj-skinny-ignite-the-scene-with-let-you-go-an-afro-drill-love-story-dropping-this-fridayoctober-24th.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ca/ca847e0ca8afbd6884df9ff205d21ab92517a47738866fc539bd33828fe780ff.webp",
+      "bytes": 145890
+    },
+    "artist-spotlight-zipowei-the-rise-of-an-authentic-soul": {
+      "file": "artist-spotlight-zipowei-the-rise-of-an-authentic-soul.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ae/aea94aa22f4ff57d655d0547e4a447f49e5f9076fa9949b472e4b203940edd07.webp",
+      "bytes": 27307
+    },
+    "mosa-temple-ignites-abuja-airwaves-with-strategic-radio-tour-ahead-of-new-release": {
+      "file": "mosa-temple-ignites-abuja-airwaves-with-strategic-radio-tour-ahead-of-new-release.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/5b/5b4c6a7e5ec1711456055882784d583674b6550354b23224e180c3c0b026aa5b.webp",
+      "bytes": 152761
+    },
+    "artist-spotlight-liltee-sounding-out-from-the-shadows-into-the-spotlight": {
+      "file": "artist-spotlight-liltee-sounding-out-from-the-shadows-into-the-spotlight.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/be/bec97dd422024e9cbb7fe29c06128081710fc6cad771017225e5b0e32880ea0e.webp",
+      "bytes": 48856
+    },
+    "artist-spotlight-johnblackmusic-the-voice-that-moves-between-worlds": {
+      "file": "artist-spotlight-johnblackmusic-the-voice-that-moves-between-worlds.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/6a/6a42606e264ab964bfc267ff1c954d2e3afe23653a24ae0f47cfa466c757bee5.webp",
+      "bytes": 25423
+    },
+    "artist-spotlight-astrumm-the-prophecy-and-queen-of-nigerian-hip-hop": {
+      "file": "artist-spotlight-astrumm-the-prophecy-and-queen-of-nigerian-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/fa/fad3fe232e80a8c2e5cb693a54bc510d0d2f49186b25bb02ea2c8be4b9a4f5f6.webp",
+      "bytes": 81786
+    },
+    "boylikevilla-releases-powerful-new-single-alaye-a-raw-story-of-betrayal-faith-and-rise": {
+      "file": "boylikevilla-releases-powerful-new-single-alaye-a-raw-story-of-betrayal-faith-and-rise.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/50/504f331da65ba2601968e5bca1b748eada34e116000be49dc997107279e50f17.webp",
+      "bytes": 102263
+    },
+    "artist-spotlight-dotar-the-soul-of-afro-fusion-from-abuja": {
+      "file": "artist-spotlight-dotar-the-soul-of-afro-fusion-from-abuja.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/73/7392ada39536159f6d93dabdcd390d51de3dd1d36c13ffa45a08cc42468c3867.webp",
+      "bytes": 57614
+    },
+    "artist-spotlight-sokoga-the-bold-voice-of-afrofusion-from-abuja": {
+      "file": "artist-spotlight-sokoga-the-bold-voice-of-afrofusion-from-abuja.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/4f/4fa28dac342a826813550e0c84df0b7e99ce67e3945b5d787a8c03c25e5d060d.webp",
+      "bytes": 69631
+    },
+    "artist-spotlight-syntax-the-creator-crafting-cinematic-afrofusion-from-ibadan": {
+      "file": "artist-spotlight-syntax-the-creator-crafting-cinematic-afrofusion-from-ibadan.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/43/432a29138d4150050c0ddac509cb05cff8ed3f7dbd48d4ff70c5231c09e19b32.webp",
+      "bytes": 42045
+    },
+    "artist-spotlight-ihcego-redefining-sound-and-storytelling-from-abujaa-distinct-voice-emerging-from-abuja": {
+      "file": "artist-spotlight-ihcego-redefining-sound-and-storytelling-from-abujaa-distinct-voice-emerging-from-abuja.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a7/a77a8948453dc496fed41079241ad5b77ce27b118f3599fe89d35e93d4a94364.webp",
+      "bytes": 138577
+    },
+    "rhymino-ignites-the-igbo-rap-renaissance-with-awaga-movement": {
+      "file": "rhymino-ignites-the-igbo-rap-renaissance-with-awaga-movement.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/9b/9b89a3fb7aec833acd8f2d96ce8943e456cf4f74c0032168fe47784969ca91c2.webp",
+      "bytes": 34202
+    },
+    "ukboy-raaeli-ignites-abujas-soundscape-with-dynamic-new-ep-night-life": {
+      "file": "ukboy-raaeli-ignites-abujas-soundscape-with-dynamic-new-ep-night-life.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/fc/fc30c759e0f9ec89af5d9db15c363446804354f8fd52711637cf2341a6902f76.webp",
+      "bytes": 25190
+    },
+    "artist-spotlight-juice-coal-from-enugu-dreams-to-lagos-triumph": {
+      "file": "artist-spotlight-juice-coal-from-enugu-dreams-to-lagos-triumph.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b7/b7c0bfd38c4569c7498dad70f9ad644d98b1b76318e4aa147783b3af5c9deb76.webp",
+      "bytes": 36679
+    },
+    "king-tedi-a-bold-new-voice-redefining-afro-trap": {
+      "file": "king-tedi-a-bold-new-voice-redefining-afro-trap.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/96/962884a80a1a01081da1b17b9e1e2b4ad84729f0bb1a1003c5f4c84444ddfe1a.webp",
+      "bytes": 37148
+    },
+    "kene-himself-challenges-the-times-with-new-release-we-dont-have-fun-anymore": {
+      "file": "kene-himself-challenges-the-times-with-new-release-we-dont-have-fun-anymore.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/bd/bdb26ded869d7b264e9cdab08e99a4f658b350071b3c971c52a1a02d82702c2f.webp",
+      "bytes": 65453
+    },
+    "talk-to-us-episode-16-thamsanqa-by-pro-chxld": {
+      "file": "talk-to-us-episode-16-thamsanqa-by-pro-chxld.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/36/3658f4739d01187178aaba7910c918584de22d2061e2ad84ec3e790cb2b5e425.webp",
+      "bytes": 87631
+    },
+    "artist-spotlight-el-nayaan-turning-pain-into-purpose-building-sounds-of-resilience": {
+      "file": "artist-spotlight-el-nayaan-turning-pain-into-purpose-building-sounds-of-resilience.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/61/6124aa5a1a713f77e4bd21822a14df70bb62ceca0b37a1bd58da50d321cb54a2.webp",
+      "bytes": 43683
+    },
+    "kelly-mayami-announces-upcoming-debut-single-of-the-year-jumoke-pre-save-now": {
+      "file": "kelly-mayami-announces-upcoming-debut-single-of-the-year-jumoke-pre-save-now.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ff/ffb57711520f5bfad4f9faecaea6dd7099f3e572590fd8a0db811d4e2a356113.webp",
+      "bytes": 89301
+    },
+    "skeng-we-unveils-new-ep-is-this-what-you-want-an-innovative-fusion-of-alternative-rap-and-afrobeats": {
+      "file": "skeng-we-unveils-new-ep-is-this-what-you-want-an-innovative-fusion-of-alternative-rap-and-afrobeats.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a6/a675131d5308513acdcd144acf42606837ecb8cda7a29697efdc1547ee7e5000.webp",
+      "bytes": 15709
+    },
+    "mosa-temple-blending-tradition-and-innovation-in-afro-fusion": {
+      "file": "mosa-temple-blending-tradition-and-innovation-in-afro-fusion.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f6/f622de7c6595b905393b7676ba522a35e16c54e691da7c6f5daf7f054d3253d8.webp",
+      "bytes": 36465
+    },
+    "mr-bady-drops-highly-anticipated-singles-up-to-something-sho-ti-gbo": {
+      "file": "mr-bady-drops-highly-anticipated-singles-up-to-something-sho-ti-gbo.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/69/69ac590335ab3aefd72d33b9688ebe90636d5a5e50ecf2149e2e2f68dc80a0ba.webp",
+      "bytes": 56115
+    },
+    "radarcharts-by-rem-an-incubator-for-tomorrows-afrobeats": {
+      "file": "radarcharts-by-rem-an-incubator-for-tomorrows-afrobeats.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/00/00b468bee40a47d54bdb6aa01ccc205f27f27ea7f6f8d8847070678e204ba7e3.webp",
+      "bytes": 32696
+    },
+    "pro-chxld-set-to-release-thamsanqa-on-september-14-a-bold-new-chapter-in-sa-hip-hop": {
+      "file": "pro-chxld-set-to-release-thamsanqa-on-september-14-a-bold-new-chapter-in-sa-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b3/b330cf4657c91d2eb7d9e91df0322028bd61723668d1e007b73c2933818ae0f0.webp",
+      "bytes": 74303
+    },
+    "kelly-mayami-hints-a-super-hit-with-upcoming-single-jumoke": {
+      "file": "kelly-mayami-hints-a-super-hit-with-upcoming-single-jumoke.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b3/b350a271c33cc05067100724a143c5623e54871fa0dd9f85c8e45ccf2925abd6.webp",
+      "bytes": 136315
+    },
+    "3yga-ali-stakes-his-claim-with-bold-debut-ep-3yga-warning": {
+      "file": "3yga-ali-stakes-his-claim-with-bold-debut-ep-3yga-warning.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/eb/eb4e7d538ba956f691101269ec00dde7f4d65187754534ad9afda5ed3da7f65b.webp",
+      "bytes": 53709
+    },
+    "rhapstar-otp-teams-up-with-king-rapsodi-and-ipreach-gospel-on-explosive-new-single-secure-the-bag": {
+      "file": "rhapstar-otp-teams-up-with-king-rapsodi-and-ipreach-gospel-on-explosive-new-single-secure-the-bag.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ad/adf69d560d9c15dfd44207cbeee4084fbdc62a3624096de0a34a3ad107d84070.webp",
+      "bytes": 51465
+    },
+    "talk-to-us-special-cameo-huzla": {
+      "file": "talk-to-us-special-cameo-huzla.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a2/a29126191d20c6b46b5fb33a06b2f4a8c4c4905c3adf9e3cc67f94c8900a763c.webp",
+      "bytes": 63808
+    },
+    "artist-spotlight-timi-kei-the-storyteller-of-redemption": {
+      "file": "artist-spotlight-timi-kei-the-storyteller-of-redemption.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/69/6928c7bf7c48777f0def90f77f63efc908223bec5fd919d6f61206f4bb01e76a.webp",
+      "bytes": 18929
+    },
+    "artist-spotlight-rhapstar-otp-the-voice-of-a-generation": {
+      "file": "artist-spotlight-rhapstar-otp-the-voice-of-a-generation.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3f/3f2c0b929c00af12c2c0acd42b10099e5e4287c1294f43d91f42ae6e64e6bf11.webp",
+      "bytes": 92312
+    },
+    "artist-spotlight-teedashi-the-afro-fusion-maverick-taking-nigeria-to-the-world": {
+      "file": "artist-spotlight-teedashi-the-afro-fusion-maverick-taking-nigeria-to-the-world.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/33/33aade4d678818f5ad02c5820bb7cc73bfca7282e6f01b8e01bf324f355e2068.webp",
+      "bytes": 84301
+    },
+    "telman-releases-if-not-god-a-bold-gospel-drill-anthem": {
+      "file": "telman-releases-if-not-god-a-bold-gospel-drill-anthem.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/9f/9f20cbffd2e51cfbaaed4560158ad6159754176b93acba9088b6e0c93a94a259.webp",
+      "bytes": 75222
+    },
+    "trenchvibe-unveils-captivating-new-ep-midnight-in-london-a-sonic-odyssey-through-the-citys-nocturnal-pulse": {
+      "file": "trenchvibe-unveils-captivating-new-ep-midnight-in-london-a-sonic-odyssey-through-the-citys-nocturnal-pulse.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/4a/4ae068e20ebe90c7501ba287fd9e83aed3e8a258b88b1deb31c4d6ce74a2b5e5.webp",
+      "bytes": 165646
+    },
+    "artist-spotlight-deerichi-the-fearless-creative-behind-gbedu": {
+      "file": "artist-spotlight-deerichi-the-fearless-creative-behind-gbedu.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/11/110f4aa0a6f34782dde97cf811a39b55f1f5fa7d541d0a58c37f1caae8bf31b6.webp",
+      "bytes": 91105
+    },
+    "sativa-boy-unveils-grime-vs-love-a-sonic-journey-through-lifes-highs-and-lows": {
+      "file": "sativa-boy-unveils-grime-vs-love-a-sonic-journey-through-lifes-highs-and-lows.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/2f/2fc87346f24713b3b4be64df23192f2a3b02d780669d779d7fd918c86e23e436.webp",
+      "bytes": 37775
+    },
+    "talk-to-us-special-moelogo": {
+      "file": "talk-to-us-special-moelogo.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/15/1575f912f9c8a0c1be15faf3b877d5d0889c2aff56a4035dfa6f8ef00da6ebc9.webp",
+      "bytes": 61382
+    },
+    "ben-stunner-drops-legacy-of-benjamin-a-hip-hop-statement-that-transcends-borders": {
+      "file": "ben-stunner-drops-legacy-of-benjamin-a-hip-hop-statement-that-transcends-borders.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7a/7a432dc7b40d70fc5de88ece038c1d1b92a6fafb3a3b1e5416ad349155442d23.webp",
+      "bytes": 65627
+    },
+    "artist-spotlight-pearl-fusing-strings-and-synths-with-soul": {
+      "file": "artist-spotlight-pearl-fusing-strings-and-synths-with-soul.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/bc/bc533d544c24e5839715691e93fc7c62cd23e4d6f2eac05a9a9e25adf33b19fa.webp",
+      "bytes": 51256
+    },
+    "eeskay-drops-lamb-truck-the-afro-drill-power-anthem-set-to-dominate-summer-2025": {
+      "file": "eeskay-drops-lamb-truck-the-afro-drill-power-anthem-set-to-dominate-summer-2025.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b6/b6a2edb2f6f6e6a16afb6fe35b60eb8598a0c3247b4546c4cac4e1156e215575.webp",
+      "bytes": 47720
+    },
+    "og-mage-live-in-abuja-one-harmony-set-to-light-up-the-capital": {
+      "file": "og-mage-live-in-abuja-one-harmony-set-to-light-up-the-capital.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/aa/aa16e71ae22689dbe8bae236811bbd2d439a81ca6931f0c31cd5960828c62ca1.webp",
+      "bytes": 33997
+    },
+    "jayslite-shines-light-on-unsung-heroes-with-soul-stirring-single-hero": {
+      "file": "jayslite-shines-light-on-unsung-heroes-with-soul-stirring-single-hero.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/6d/6d830b25047208abf6b568e163d4455dcaba1048f60997eff1303e333fd68999.webp",
+      "bytes": 82298
+    },
+    "telman-delivers-a-bold-statement-with-on-a-low-out-now-exclusively-on-hafrikplay": {
+      "file": "telman-delivers-a-bold-statement-with-on-a-low-out-now-exclusively-on-hafrikplay.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/11/11dc535a6bd2b7d8bb16a1b2ffeb4113dcfb0a3f67db3b0727266f7451d2562b.webp",
+      "bytes": 45025
+    },
+    "artist-spotlight-acent-the-new-face-of-afrotrap-from-port-harcourt": {
+      "file": "artist-spotlight-acent-the-new-face-of-afrotrap-from-port-harcourt.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/4f/4f25a0ac05caabc0839323b68a4d8780dfe034c90f3ab147c2d4d4c60b56b690.webp",
+      "bytes": 72925
+    },
+    "the-glance-by-anesi-a-soul-healing-journey-from-a-genre-bending-visionary": {
+      "file": "the-glance-by-anesi-a-soul-healing-journey-from-a-genre-bending-visionary.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3d/3d473996d8d02c91c69bbb77c248cf3d0792354f70fc24d5a4737b1c762d5cc5.webp",
+      "bytes": 41457
+    },
+    "gmgbaby-confronts-unspoken-love-in-new-single-what-are-we": {
+      "file": "gmgbaby-confronts-unspoken-love-in-new-single-what-are-we.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e9/e964dab51c1fa6bd1d7bd1dee07715e3819f3d29b0bf1ee0f7fc86773d1de695.webp",
+      "bytes": 51163
+    },
+    "mosa-temple-heats-up-the-afrobeat-scene-with-explosive-new-single-love-and-felony": {
+      "file": "mosa-temple-heats-up-the-afrobeat-scene-with-explosive-new-single-love-and-felony.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/44/44007e9ed1dad2a62617fd95a4b6eb8cf0e4fbb10e55b7c43e6836804b912bf3.webp",
+      "bytes": 39234
+    },
+    "obuduboi-unveils-you-a-vulnerable-trap-love-anthem-from-the-heart-of-the-streets": {
+      "file": "obuduboi-unveils-you-a-vulnerable-trap-love-anthem-from-the-heart-of-the-streets.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ea/eab712c99826dd0d673a7f000f88a056f7bbd875a4b42ce1f7e2b11e91a21476.webp",
+      "bytes": 75887
+    },
+    "fav4-delivers-a-bold-and-sultry-afrobeat-statement-with-new-single-tambourine": {
+      "file": "fav4-delivers-a-bold-and-sultry-afrobeat-statement-with-new-single-tambourine.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d3/d3eee8ffae1e993b748f596097d95b7ad678da35e030a9df0c49f7bcdc3df2ce.webp",
+      "bytes": 40439
+    },
+    "artist-spotlight-dapalmusic-afrobeats-from-ilorin-with-soul-purpose": {
+      "file": "artist-spotlight-dapalmusic-afrobeats-from-ilorin-with-soul-purpose.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/5e/5eb80ebda31e2b8e025b90f8159fb5aa855933ae63ea88be91c4ce7b8d590382.webp",
+      "bytes": 100060
+    },
+    "artist-spotlight-tup-dugg-the-prophet-in-afro-street-hip-hop": {
+      "file": "artist-spotlight-tup-dugg-the-prophet-in-afro-street-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3a/3aa4c73e27a7955f79fed186c99c599794bfaa48f9594c976b3ef4e516d92fa4.webp",
+      "bytes": 237150
+    },
+    "snowfella-prepares-to-unload-raw-emotion-with-new-single-judas-purse-a-dark-ode-to-betrayal-and-brotherhood": {
+      "file": "snowfella-prepares-to-unload-raw-emotion-with-new-single-judas-purse-a-dark-ode-to-betrayal-and-brotherhood.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/36/36df952506883e8852e9cd23fe234011cb9da691bd6ae22765fa7c7fd8036c49.webp",
+      "bytes": 64358
+    },
+    "frequencie-and-terry-apala-reignite-sapa-a-fiery-afro-fusion-anthem-born-from-truth-struggle-and-global-sound": {
+      "file": "frequencie-and-terry-apala-reignite-sapa-a-fiery-afro-fusion-anthem-born-from-truth-struggle-and-global-sound.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c6/c62a296165c8a51b9e9ebb221ea2e6421aa1feb216f7ece415856b56ea43e333.webp",
+      "bytes": 101013
+    },
+    "yng-ryme-prepares-to-unveil-his-sultry-new-single-spice-a-slow-burn-afro-haze-experience": {
+      "file": "yng-ryme-prepares-to-unveil-his-sultry-new-single-spice-a-slow-burn-afro-haze-experience.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c1/c1c2e5ef24000b1f21d972cf223ce67870841b44eede80545747408a3aea542b.webp",
+      "bytes": 38440
+    },
+    "artist-spotlight-tifah-runaah-abujas-fearless-female-voice-in-afro-hip-hop": {
+      "file": "artist-spotlight-tifah-runaah-abujas-fearless-female-voice-in-afro-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c9/c9f69f19a23d01a9d9ba81c6463b026eadba6742b0dc919bc9355d07b8b1f19b.webp",
+      "bytes": 144622
+    },
+    "fav4-turns-up-the-heat-on-upcoming-afrobeat-anthem-tambourine": {
+      "file": "fav4-turns-up-the-heat-on-upcoming-afrobeat-anthem-tambourine.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d3/d3eee8ffae1e993b748f596097d95b7ad678da35e030a9df0c49f7bcdc3df2ce.webp",
+      "bytes": 40439
+    },
+    "mamuzo-delivers-a-stunning-afro-fusion-gem-with-madmoiselle": {
+      "file": "mamuzo-delivers-a-stunning-afro-fusion-gem-with-madmoiselle.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0e/0ee11d272e80516c4855be131a07efd486983aab4ebc03f1bda5fbd15472c87b.webp",
+      "bytes": 52484
+    },
+    "eastsidealien-releases-amarachukwu-feat-choo-beepee-d-rapgod-a-street-gospel-anthem-of-faith-fire": {
+      "file": "eastsidealien-releases-amarachukwu-feat-choo-beepee-d-rapgod-a-street-gospel-anthem-of-faith-fire.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b3/b3ea3cdf585d5ef3eb1e9f4d74c5a7a2f5d51b6740543e20e9fe8f7fada31a8d.webp",
+      "bytes": 140750
+    },
+    "wtfismikey-unleashes-raw-energy-on-new-drill-anthem-koshi-danu": {
+      "file": "wtfismikey-unleashes-raw-energy-on-new-drill-anthem-koshi-danu.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/40/400cd31feb933c3db053f7f045fa73828e2d5e02831612bae4f0f8e15c324ac0.webp",
+      "bytes": 41336
+    },
+    "eastsidealien-set-to-drop-inspirational-anthem-amarachukwu-feat-choo-beepee-d-rapgod-on-july-15": {
+      "file": "eastsidealien-set-to-drop-inspirational-anthem-amarachukwu-feat-choo-beepee-d-rapgod-on-july-15.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/da/da2ae5ba214438d0e5a172d036f877b7fafbc7e0c0b0c53b377ad113a987e17f.webp",
+      "bytes": 42946
+    },
+    "agunna-taps-into-afro-alte-vibes-on-new-single-omoge-meta-shere": {
+      "file": "agunna-taps-into-afro-alte-vibes-on-new-single-omoge-meta-shere.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ed/ed0cb87dadf02927220fa9f8e2d58941d35c0eb7f7ba561ad585a7067b745558.webp",
+      "bytes": 50293
+    },
+    "erigothi-unleashes-new-single-flex-on-a-bold-statement-of-confidence-and-vibe": {
+      "file": "erigothi-unleashes-new-single-flex-on-a-bold-statement-of-confidence-and-vibe.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/37/3740864b66d4c5c5225a70e63391741c850ebf58402792749d4a001fa4db3864.webp",
+      "bytes": 34391
+    },
+    "toocoldbaby-reclaims-his-space-with-new-single-i-a-bold-declaration-of-self": {
+      "file": "toocoldbaby-reclaims-his-space-with-new-single-i-a-bold-declaration-of-self.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/15/157af0148fa23f7a1b86a2b0e84c0e1228dd73d55688c109aaae18097586a3a3.webp",
+      "bytes": 40421
+    },
+    "fancey-dyce-veeboiski-drop-all-for-you-a-bold-love-anthem-with-real-emotion": {
+      "file": "fancey-dyce-veeboiski-drop-all-for-you-a-bold-love-anthem-with-real-emotion.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/13/1389897d815d467a4121fbbb428b7fe87101d4a47ab4cf2a64f8caf357fa24ef.webp",
+      "bytes": 40404
+    },
+    "telmans-moov-different-ushers-in-a-new-era-the-rise-of-the-radarman": {
+      "file": "telmans-moov-different-ushers-in-a-new-era-the-rise-of-the-radarman.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b7/b7a1df91e64a8de3374e543d0dadf8571cb24e99c0830f68956205e852cdcf78.webp",
+      "bytes": 18451
+    },
+    "reeplay-makes-electrifying-debut-on-top100-abuja-charts-with-akpor-featuring-odumodublvck-portable-magnito": {
+      "file": "reeplay-makes-electrifying-debut-on-top100-abuja-charts-with-akpor-featuring-odumodublvck-portable-magnito.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f4/f4b14a8f11db396b0bd6e95307edf429faf8dc8c2f7a2281b4c83bab0d589b26.webp",
+      "bytes": 67424
+    },
+    "emiwizzy-ignites-the-summer-with-jaiye-an-afrobeat-anthem-for-living-loud": {
+      "file": "emiwizzy-ignites-the-summer-with-jaiye-an-afrobeat-anthem-for-living-loud.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/84/84c8454e3605be58038b48b5b5cc875207fd5002140d59b0b6e2bf2d9f43f8ae.webp",
+      "bytes": 62922
+    },
+    "telman-announces-game-changing-single-moov-different-a-new-era-begins": {
+      "file": "telman-announces-game-changing-single-moov-different-a-new-era-begins.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e7/e7c3d2e898162c548cda216650a7d486aab3451965b9185c6208f85e7e00a806.webp",
+      "bytes": 53780
+    },
+    "vuga-kvngz-unveils-sultry-afrosoul-single-come-through-a-fresh-chapter-in-his-global-sound": {
+      "file": "vuga-kvngz-unveils-sultry-afrosoul-single-come-through-a-fresh-chapter-in-his-global-sound.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/07/07f2b782b854ee9c933817cb9302789c1c39e7cba657c8975fdae348b241085f.webp",
+      "bytes": 63809
+    },
+    "artist-spotlight-fwfeyi-the-soul-of-afro-fusion-rising-from-lagos": {
+      "file": "artist-spotlight-fwfeyi-the-soul-of-afro-fusion-rising-from-lagos.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0a/0a688cee76e93aec512cdae21fab577eb886000f1d22b6613a6214043e150b1b.webp",
+      "bytes": 84008
+    },
+    "tidashi-reintroduces-himself-with-bold-debut-ep-made-in-africa": {
+      "file": "tidashi-reintroduces-himself-with-bold-debut-ep-made-in-africa.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/aa/aab1a7e537ba7381d8bff573df2f7760109e03b8f3784038071aeb05deff7713.webp",
+      "bytes": 135352
+    },
+    "bobbo-esko-announces-new-album-fear-what-you-dont-know-a-bold-dive-into-identity-legacy-sound": {
+      "file": "bobbo-esko-announces-new-album-fear-what-you-dont-know-a-bold-dive-into-identity-legacy-sound.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ed/ed396685de67e4a9d4e661d512b58467b2cd081daf4aab155321dd42b5b3f48f.webp",
+      "bytes": 111698
+    },
+    "anyafulugo-lost-in-the-cave-found-in-the-spirit-of-sound": {
+      "file": "anyafulugo-lost-in-the-cave-found-in-the-spirit-of-sound.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/21/21ead1460999aa443c82606a090e3a9bb5c0bd4554c29e4db4ab4ce6fce0577e.webp",
+      "bytes": 72369
+    },
+    "oosha-releases-soul-stirring-afro-fusion-debut-salvation-a-song-of-purpose-pain-and-perseverance": {
+      "file": "oosha-releases-soul-stirring-afro-fusion-debut-salvation-a-song-of-purpose-pain-and-perseverance.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/6c/6c17679217f34428d13170405713245b6dc361d09275b15867b49f0d11183d8b.webp",
+      "bytes": 51341
+    },
+    "jason-nkanga-unlocks-pi-a-hip-hop-masterpiece-rooted-in-infinity": {
+      "file": "jason-nkanga-unlocks-pi-a-hip-hop-masterpiece-rooted-in-infinity.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b6/b6834fa950e08d8eafd6b00fca2fe3ad97dc2f9c1c938e9ebdd7661db3a757e3.webp",
+      "bytes": 59126
+    },
+    "freqie-space-all-star-cypher-one-year-one-space-one-sound": {
+      "file": "freqie-space-all-star-cypher-one-year-one-space-one-sound.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/71/715e66277420f910335d252726d15f3c67035b9483351da65fb75a8a74285f93.webp",
+      "bytes": 81186
+    },
+    "phylop-returns-with-a-street-anthem-for-the-hustlers-olekuu-now-out": {
+      "file": "phylop-returns-with-a-street-anthem-for-the-hustlers-olekuu-now-out.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/aa/aa6ccbe9b53b69d7c7aa6311f56a7e5032fe60d32f63068ffdbe784747e884c4.webp",
+      "bytes": 73783
+    },
+    "fancey-dyce-veeboiski-announce-new-single-all-for-you-a-love-letter-set-to-drop-july-11th": {
+      "file": "fancey-dyce-veeboiski-announce-new-single-all-for-you-a-love-letter-set-to-drop-july-11th.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/6c/6cd2af3fa9091d822212e083270fd653f6ed5528d2e0e82034269dc73574e12a.webp",
+      "bytes": 40404
+    },
+    "subziro-ushers-in-a-new-chapter-with-debut-ep-a-fearless-voice-for-the-streets-emerges": {
+      "file": "subziro-ushers-in-a-new-chapter-with-debut-ep-a-fearless-voice-for-the-streets-emerges.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ab/ab5fb2251654c0fb2a0a8e33204f5eb980a5c6b9ec2494e7a6d283786a681b92.webp",
+      "bytes": 111207
+    },
+    "bennixx-igniting-the-vibes-with-soundfyar": {
+      "file": "bennixx-igniting-the-vibes-with-soundfyar.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a2/a2d0b7dfa6fcf9a186e3b61d735de800fae8b5f466a1ad295663c045fae7f3c5.webp",
+      "bytes": 174171
+    },
+    "d-44-delivers-a-bold-statement-of-identity-and-purpose-in-debut-project-this-is-d44": {
+      "file": "d-44-delivers-a-bold-statement-of-identity-and-purpose-in-debut-project-this-is-d44.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7a/7adc608aa28002b8866e51fe8b5ee41c01a6a34f63d67cc6b2acf4f7267aeecf.webp",
+      "bytes": 58649
+    },
+    "jason-nkanga-returns-with-pi-a-sonic-formula-for-the-future-of-hip-hop": {
+      "file": "jason-nkanga-returns-with-pi-a-sonic-formula-for-the-future-of-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/af/af9198d4db6fd60d29c9ada6fad4da62f95acc3afa3e4af4b329d18cfcb69a74.webp",
+      "bytes": 59662
+    },
+    "samxcas-are-unlocking-their-era-twin-visionaries-signal-a-bold-new-chapter-with-upcoming-single": {
+      "file": "samxcas-are-unlocking-their-era-twin-visionaries-signal-a-bold-new-chapter-with-upcoming-single.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/4e/4ec4f4be10a0d8672abfa3839f4e87c7ec75cb3dd81adff80b9224ce1fccb5d8.webp",
+      "bytes": 106452
+    },
+    "kida-oj-unveils-zodiac-sign-a-cosmic-blend-of-alte-afrodancehall-and-astrological-humor": {
+      "file": "kida-oj-unveils-zodiac-sign-a-cosmic-blend-of-alte-afrodancehall-and-astrological-humor.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/dd/dd942a3a1572276572bcbebd8a504654be620ab947caa0dc0ce57cc5a81b74ad.webp",
+      "bytes": 35817
+    },
+    "artist-spotlight-benvee-the-voice-of-the-streets-from-abuja-to-the-world": {
+      "file": "artist-spotlight-benvee-the-voice-of-the-streets-from-abuja-to-the-world.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d6/d628ae66d56c3db0593a68a176560a3e93ab4a83048cd1fdb51631778d7b17b8.webp",
+      "bytes": 50069
+    },
+    "artist-spotlight-fisstyjr-the-afro-new-school-king-setting-abuja-alight": {
+      "file": "artist-spotlight-fisstyjr-the-afro-new-school-king-setting-abuja-alight.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/db/db65883be348c5fc2a4bc644b140172da3d2594bf92cd18beb017f356ef4e57a.webp",
+      "bytes": 45277
+    },
+    "artist-spotlight-jayslite-the-soul-of-afro-fusion-from-lagos": {
+      "file": "artist-spotlight-jayslite-the-soul-of-afro-fusion-from-lagos.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c9/c9a76165764a874eea519d4c4bde03bc89d50c3d1181436eb1cc01b02f9a2644.webp",
+      "bytes": 31553
+    },
+    "tmj-og-mage-unite-on-protest-anthem-yawa-a-stirring-call-for-change-in-nigeria": {
+      "file": "tmj-og-mage-unite-on-protest-anthem-yawa-a-stirring-call-for-change-in-nigeria.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/47/470463b751d8f95ca0112658d102215f4757b2e74676fca41283e02d63aab05c.webp",
+      "bytes": 37276
+    },
+    "raytheboffin-redefines-emotion-through-sound-on-you-make-me-feel": {
+      "file": "raytheboffin-redefines-emotion-through-sound-on-you-make-me-feel.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/40/4002db87b1db66b60d6e73cc28e2fef2eaace056a8dff4d608626e8022bf6b80.webp",
+      "bytes": 60042
+    },
+    "artist-spotlight-rhia-bello-the-ethereal-soul-of-afro-alte": {
+      "file": "artist-spotlight-rhia-bello-the-ethereal-soul-of-afro-alte.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/28/28bb15d009a1dd66261aac0932cc47c08c38c96b0d2efc0d69ca570d1d2d231c.webp",
+      "bytes": 155518
+    },
+    "county-debuts-with-64-kids-a-soulful-love-anthem-that-blends-afrobeat-with-emotion": {
+      "file": "county-debuts-with-64-kids-a-soulful-love-anthem-that-blends-afrobeat-with-emotion.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/03/03cf39f99b149ed532b2a0e31a14985d38b7c189848d42fc68a984d60975ca50.webp",
+      "bytes": 97477
+    },
+    "anesi-announces-alkebulan-ahead-of-the-glance-ep": {
+      "file": "anesi-announces-alkebulan-ahead-of-the-glance-ep.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/79/79af3caf4e218ed24e2bbafdc282a50068ef15d53ca1ca12d3a67f8a8a4b6812.webp",
+      "bytes": 77828
+    },
+    "county-set-to-launch-debut-afrobeats-single-64-kids-a-love-story-with-vibes-from-the-90s": {
+      "file": "county-set-to-launch-debut-afrobeats-single-64-kids-a-love-story-with-vibes-from-the-90s.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/9b/9b0cd87714f55d42c20af1523075786917a805e91500c1474b996ecad0b74d86.webp",
+      "bytes": 105599
+    },
+    "big-khalie-returns-with-groovy-afro-funk-single-fatassi": {
+      "file": "big-khalie-returns-with-groovy-afro-funk-single-fatassi.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a8/a8e27d78fdeded1a328f4a49e2a4409736cd39b4a3d4a3ea923814303d794bca.webp",
+      "bytes": 101643
+    },
+    "advocatee-tha-chronicle-unveils-the-struggles-behind-the-glory-in-sweat-and-blood": {
+      "file": "advocatee-tha-chronicle-unveils-the-struggles-behind-the-glory-in-sweat-and-blood.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/05/057ec884c2973218a63a1b29d14b272bf2839094765b379155b6d11887a205a6.webp",
+      "bytes": 90334
+    },
+    "king-stunnas-fall-out-is-out-now-and-its-already-making-waves-across-borders": {
+      "file": "king-stunnas-fall-out-is-out-now-and-its-already-making-waves-across-borders.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ab/ab239695b50e2ddb36e37828c8d96a10cbd3c55491811ad6cfa28beb037fd431.webp",
+      "bytes": 68761
+    },
+    "telman-becomes-the-official-radarman-a-bold-new-chapter-in-african-hip-hop": {
+      "file": "telman-becomes-the-official-radarman-a-bold-new-chapter-in-african-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/27/270e1a922554f535bd76e8b9f076f8d12ff6fe10d443043e066815ae53205f07.webp",
+      "bytes": 20437
+    },
+    "telman-the-radarman-signals-a-new-era-with-black-n-white": {
+      "file": "telman-the-radarman-signals-a-new-era-with-black-n-white.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/47/4730b4e08347edd66a7727eca89d4c6c294e8c21f3c73afd69ff463061686b0e.webp",
+      "bytes": 68093
+    },
+    "teeroy-tyobee-prepares-to-shake-minds-and-stir-hearts-with-new-anthem-wise-up": {
+      "file": "teeroy-tyobee-prepares-to-shake-minds-and-stir-hearts-with-new-anthem-wise-up.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/54/543ab86d8429f85ed4a150ccc8ec005e2625991a126edf6a06d40ecb0c214eb1.webp",
+      "bytes": 40530
+    },
+    "snowfella-preps-listeners-for-a-raw-revelation-with-upcoming-freestyle-aristotle-out-may-14": {
+      "file": "snowfella-preps-listeners-for-a-raw-revelation-with-upcoming-freestyle-aristotle-out-may-14.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/81/81a0b4f1f536b6ea8dce8e45a4b2f9fd54c1d084b7b7a3266b3ac4eb44ecba6a.webp",
+      "bytes": 48501
+    },
+    "daren-fob-unveils-new-ep-enter-vibe-god-a-soulful-journey-through-love-struggles-and-redemption": {
+      "file": "daren-fob-unveils-new-ep-enter-vibe-god-a-soulful-journey-through-love-struggles-and-redemption.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/cc/cc17da4e46da36dd18ced4a5ffac9036d3f6db05f4f3f6b0e2b3960dff8fbf08.webp",
+      "bytes": 39786
+    },
+    "mamuzo-takes-abuja-by-storm-as-jazzman-hits-50k-streams-across-all-platforms": {
+      "file": "mamuzo-takes-abuja-by-storm-as-jazzman-hits-50k-streams-across-all-platforms.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/4b/4b7a71b258fcfad5e47cd59ef0ab6afe7839b857ec1a5a38eef48b3ceb91b3cd.webp",
+      "bytes": 54411
+    },
+    "og-mage-set-to-release-emotionally-charged-afro-fusion-single-faraway-on-may-9": {
+      "file": "og-mage-set-to-release-emotionally-charged-afro-fusion-single-faraway-on-may-9.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/cf/cf8b80f951f9b7f7f1d2b76a407863a49200957f2d24350cd1b6061c46bc333a.webp",
+      "bytes": 53829
+    },
+    "big-cali-drops-grind-a-grit-laced-hip-pop-sermon-for-the-hustlers-the-dreamers-and-the-unstoppable": {
+      "file": "big-cali-drops-grind-a-grit-laced-hip-pop-sermon-for-the-hustlers-the-dreamers-and-the-unstoppable.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/35/35c6c63f8c86dd9a5146e71bf66bb7a2247cc5199ac5adeb8ab3fa63d2d76b60.webp",
+      "bytes": 66089
+    },
+    "lakezzdope-drops-infectious-tap-dancehall-banger-like-i-care-featuring-niffy-b": {
+      "file": "lakezzdope-drops-infectious-tap-dancehall-banger-like-i-care-featuring-niffy-b.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f5/f52026c5ef00026277ed07d80d8d8ab3d16c99cacbc9e78bbaf214b34e1ab953.webp",
+      "bytes": 171433
+    },
+    "odenose-and-cef-ashanta-illuminate-the-journey-of-perseverance-in-new-single-up-and-down": {
+      "file": "odenose-and-cef-ashanta-illuminate-the-journey-of-perseverance-in-new-single-up-and-down.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/63/63459652be30b032e51250bce1573e3ec207d024de3b3ddf3aa5e13453b0b09c.webp",
+      "bytes": 58317
+    },
+    "phlexzywest-strips-it-all-back-with-bold-new-single-no-emotions-pre-save-now": {
+      "file": "phlexzywest-strips-it-all-back-with-bold-new-single-no-emotions-pre-save-now.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d1/d1890a95fd71b102cdfc482ecd9548dff479b2cdcfceac6ba2384218c0986adc.webp",
+      "bytes": 96546
+    },
+    "king-stunna-returns-with-unfiltered-anthem-fall-out-pre-save-now": {
+      "file": "king-stunna-returns-with-unfiltered-anthem-fall-out-pre-save-now.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/8b/8b1fb62924fd9a0055ba1a09f2753a2ade14b65122f39277ba7e8168ef14196e.webp",
+      "bytes": 77481
+    },
+    "feyothegenius-issues-a-wake-up-call-with-new-drop-when-its-time-for-action": {
+      "file": "feyothegenius-issues-a-wake-up-call-with-new-drop-when-its-time-for-action.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d0/d07b5c1416e32fbd8635e03dcac9e79fecfb8df71f8cff69bfa000e62e5731bb.webp",
+      "bytes": 70443
+    },
+    "odenose-unveils-the-heartbeat-of-perseverance-on-new-single-up-and-down-feat-cef-asanti": {
+      "file": "odenose-unveils-the-heartbeat-of-perseverance-on-new-single-up-and-down-feat-cef-asanti.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d9/d95260cb6d7cb664206c83be7940923ac7f1f5d50d8f3930227f7e1bd35e7029.webp",
+      "bytes": 63675
+    },
+    "feyothegenius-sets-the-streets-and-the-streams-on-notice-with-when-its-time-for-action": {
+      "file": "feyothegenius-sets-the-streets-and-the-streams-on-notice-with-when-its-time-for-action.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7b/7b4bc39b08a3d4af3844adf9a6d8e0a46d3da57b057e7c6c225c084d2421d3c1.webp",
+      "bytes": 71928
+    },
+    "artist-spotlight-telman-the-voice-of-a-new-era": {
+      "file": "artist-spotlight-telman-the-voice-of-a-new-era.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/27/2765ebeffc8d1dbabf92219bcfb5f82e9ae52d430cd3d93150f93796dd13d896.webp",
+      "bytes": 84632
+    },
+    "kakes-on-unleashes-new-anthem-felele-a-bold-altefusion-of-hip-hop-drill": {
+      "file": "kakes-on-unleashes-new-anthem-felele-a-bold-altefusion-of-hip-hop-drill.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/02/02f72584146eb85a0f6344440f688b8ed1185d25ef4a66ea6b2545b2650cd2ef.webp",
+      "bytes": 47127
+    },
+    "gneric-reclaims-her-truth-with-bold-new-ep-i-found-my-sound-featuring-anesi-illanoid": {
+      "file": "gneric-reclaims-her-truth-with-bold-new-ep-i-found-my-sound-featuring-anesi-illanoid.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/9d/9d7b2f8101d7e03d5ea762cc49f2a937fab951e4847586854995d2e590e6e4c6.webp",
+      "bytes": 92438
+    },
+    "buckwild-ken-unleashes-captivating-visuals-for-send-me-mo-mo-featuring-maya-shvon": {
+      "file": "buckwild-ken-unleashes-captivating-visuals-for-send-me-mo-mo-featuring-maya-shvon.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/2f/2f69b5d81f897cb8afb7319207172f6a802b86e845e654eda8364f3f0128c518.webp",
+      "bytes": 30891
+    },
+    "http-riri-breaks-new-ground-with-deeply-personal-fifth-album-mother-tongue": {
+      "file": "http-riri-breaks-new-ground-with-deeply-personal-fifth-album-mother-tongue.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/1d/1d73ad0e49cb94db5ae5f953b81aa307aa10c660331f8eae90ebf2c31655e32c.webp",
+      "bytes": 109392
+    },
+    "kolo-bolukes-electrifying-debut-is-a-sonic-prayer-for-the-overwhelmed": {
+      "file": "kolo-bolukes-electrifying-debut-is-a-sonic-prayer-for-the-overwhelmed.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ec/ec6311071812b69ef504715303a684a971ab441b0736922121d2cbf09ed6b32d.webp",
+      "bytes": 31660
+    },
+    "talk-to-us-special-keziah-mallam": {
+      "file": "talk-to-us-special-keziah-mallam.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/5a/5a089bc283cb2241e92b921c3a72d057f9ffc84bb98648387b9dd35cc4657e4c.webp",
+      "bytes": 53382
+    },
+    "contra-banz-drops-hitman-all-day-everyday-a-bold-new-era-begins": {
+      "file": "contra-banz-drops-hitman-all-day-everyday-a-bold-new-era-begins.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ac/ac53257221baeddffa70378e1329479e7f47310c1afb48b769da43b4f4234364.webp",
+      "bytes": 20505
+    },
+    "keziah-mallam-unveils-new-single-trouble-a-jazzy-soulful-evolution-in-rb": {
+      "file": "keziah-mallam-unveils-new-single-trouble-a-jazzy-soulful-evolution-in-rb.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/21/21a3f128facc63cec0bd4f440d1122518faecd25bd502c65bddf6b0f561cc240.webp",
+      "bytes": 51895
+    },
+    "anyafulugo-turns-30-and-drops-a-sonic-ritual-with-surprise-project-30": {
+      "file": "anyafulugo-turns-30-and-drops-a-sonic-ritual-with-surprise-project-30.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/57/5737ba34fd2e82c519295dd3df621d501f264f94d5ac0462deea97b274fea791.webp",
+      "bytes": 32269
+    },
+    "jelo-matini-unleashes-bold-new-single-russia-a-street-anthem-with-global-intent": {
+      "file": "jelo-matini-unleashes-bold-new-single-russia-a-street-anthem-with-global-intent.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/8c/8c65c58d39f835d214334f8f9160e7f76e4633b95412bd49908c2e4622decc4e.webp",
+      "bytes": 51161
+    },
+    "erima-reimagines-emotion-in-mogbe-remix-featuring-riskykid-intl": {
+      "file": "erima-reimagines-emotion-in-mogbe-remix-featuring-riskykid-intl.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/2c/2cbe502f729b0d0ea8ab703562ee5f89d4b55e25c1754de46acace3a8068f096.webp",
+      "bytes": 23605
+    },
+    "rozzzs-things-fall-apart-is-the-heartbreak-soundtrack-we-didnt-know-we-needed": {
+      "file": "rozzzs-things-fall-apart-is-the-heartbreak-soundtrack-we-didnt-know-we-needed.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/4c/4cbf31918e3003a574d67b155cadeec54b1751f74c5eb71d1a0680e40eb0f286.webp",
+      "bytes": 52630
+    },
+    "contra-banz-set-to-unleash-hitman-all-day-everyday-a-new-chapter-begins-april-11": {
+      "file": "contra-banz-set-to-unleash-hitman-all-day-everyday-a-new-chapter-begins-april-11.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/14/14982b8af11abb7ab51725c94dfd0ea544c02f9cee66ff5a571e2ea59e613938.webp",
+      "bytes": 89505
+    },
+    "talk-to-us-special-rhagetti": {
+      "file": "talk-to-us-special-rhagetti.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a0/a0702daa84a02f6e6120dc1d2b88c98a896466ca94702e04c9532619334f2605.webp",
+      "bytes": 46852
+    },
+    "oj-zee-flex-deliver-a-genre-bending-statement-with-new-single-i-am": {
+      "file": "oj-zee-flex-deliver-a-genre-bending-statement-with-new-single-i-am.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ed/edbe2fe458b84b331d480e52e71f983094f34b447fcdd9b92dbb6c67d75dc6eb.webp",
+      "bytes": 11080
+    },
+    "savage-4-ignites-the-ghanaian-drill-scene-with-new-single-saka": {
+      "file": "savage-4-ignites-the-ghanaian-drill-scene-with-new-single-saka.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a6/a61855b11c31ada1683d4a1a5fb7604f991024de31f1a2d3c105de37d0f34e79.webp",
+      "bytes": 123585
+    },
+    "fozters-facade-a-lyrical-masterpiece-forged-in-truth-and-betrayal": {
+      "file": "fozters-facade-a-lyrical-masterpiece-forged-in-truth-and-betrayal.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3a/3a62233a21430784effaf5134083726530e543ce41c52b7e3d26cacbc51bf5c1.webp",
+      "bytes": 52892
+    },
+    "highstarlavista-unveils-the-fellowship-vol-3-a-sonic-testament-of-growth-and-resilience": {
+      "file": "highstarlavista-unveils-the-fellowship-vol-3-a-sonic-testament-of-growth-and-resilience.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/fa/faa07116c84bf90bef3ff11e72c29f68e6d3be72a574f1154d0041f4caa96a61.webp",
+      "bytes": 109297
+    },
+    "mosa-temple-unleashes-a-sonic-wave-with-his-latest-release-gbedu": {
+      "file": "mosa-temple-unleashes-a-sonic-wave-with-his-latest-release-gbedu.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e6/e61c1df37ae5440510946dc151979d5ce745ba33cc858cf6deedee9c0c606882.webp",
+      "bytes": 64549
+    },
+    "artist-spotlightmosa-temple-the-versatile-afrobeats-visionary-redefining-nigerian-music": {
+      "file": "artist-spotlightmosa-temple-the-versatile-afrobeats-visionary-redefining-nigerian-music.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a5/a535cb8c1b63f5227c5544dd6ab9b6971e17ed2f9f8bb22438a4e322b0114434.webp",
+      "bytes": 33883
+    },
+    "phlexzywest-elevates-afro-fusion-with-new-single-vanilla": {
+      "file": "phlexzywest-elevates-afro-fusion-with-new-single-vanilla.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b7/b76e6adc2e1dbbd1e611876a0e0dbb2be06620afabf4e476b3a2a7f5fe18adf1.webp",
+      "bytes": 110096
+    },
+    "emeke-unleashes-ready-or-not-a-fiery-blend-of-afrobeats-and-amapiano": {
+      "file": "emeke-unleashes-ready-or-not-a-fiery-blend-of-afrobeats-and-amapiano.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b3/b318d7a49e0fb9dbd063c1e382a7117165ab232bac1e565ce86e7642b10b1f85.webp",
+      "bytes": 40565
+    },
+    "anayor-unveils-the-broken-smile-ep-a-raw-soul-stirring-exploration-of-identity-and-emotion": {
+      "file": "anayor-unveils-the-broken-smile-ep-a-raw-soul-stirring-exploration-of-identity-and-emotion.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/48/4857720904732ad12e541444c26ed17d6c710d89bea058370bfd0664a874de5a.webp",
+      "bytes": 51982
+    },
+    "eeskay-dandizzy-set-to-shake-up-the-scene-with-state-of-emergency-dropping-april-4-2025": {
+      "file": "eeskay-dandizzy-set-to-shake-up-the-scene-with-state-of-emergency-dropping-april-4-2025.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/9c/9cf710d7ea8c498933c0d1a66a412dc8372e33aa42201f239c6bc5687aae6d27.webp",
+      "bytes": 69452
+    },
+    "dreamchaser-amos-k-bravo-isr-join-forces-with-farid-for-a-powerful-collaboration": {
+      "file": "dreamchaser-amos-k-bravo-isr-join-forces-with-farid-for-a-powerful-collaboration.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a1/a1fa00d7daab598b2687fa3d243dbaf7b68f3f15c59bef7eae0b3ae6460daecf.webp",
+      "bytes": 90217
+    },
+    "fr3q-returns-with-a-bang-new-single-im-on-the-way-drops-april-3rd": {
+      "file": "fr3q-returns-with-a-bang-new-single-im-on-the-way-drops-april-3rd.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f3/f3a154ae35828a153364996273144ce8d438d5217b90e092b229cabc3e19f03e.webp",
+      "bytes": 27588
+    },
+    "artist-spotlight-mamuzo-the-trend-setting-force-in-afrobeat": {
+      "file": "artist-spotlight-mamuzo-the-trend-setting-force-in-afrobeat.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/dc/dc0deacc844fff1ac2fcce6f7a8cbf990db6c43614f4cc2a613f99238c5d6b17.webp",
+      "bytes": 54634
+    },
+    "mamuzos-jazzman-a-street-anthem-rooted-in-faith-and-resilience": {
+      "file": "mamuzos-jazzman-a-street-anthem-rooted-in-faith-and-resilience.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/21/2160233e655393336a943f230f5cb47bad37edd8a994919f69b199f8be080afb.webp",
+      "bytes": 76932
+    },
+    "mamuzo-unleashes-jazzman-a-fresh-wave-of-rhythm-and-energy": {
+      "file": "mamuzo-unleashes-jazzman-a-fresh-wave-of-rhythm-and-energy.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/02/02b725a4f26a95e05a7ed9e06238012db5f11ac4a8a7fe492d8b4c4159c87f17.webp",
+      "bytes": 49433
+    },
+    "artist-spotlight-vuga-kvngz-a-story-of-resilience-reinvention-and-the-rise-of-when-vuga-was-just-kvngz": {
+      "file": "artist-spotlight-vuga-kvngz-a-story-of-resilience-reinvention-and-the-rise-of-when-vuga-was-just-kvngz.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/cb/cb119a115f6491c769a816f667de722ef8cef40d5833ad02c67f3c7594fd7ad0.webp",
+      "bytes": 41309
+    },
+    "mamuzo-unleashes-the-groove-jazzman-set-to-drop-on-march-21-2025": {
+      "file": "mamuzo-unleashes-the-groove-jazzman-set-to-drop-on-march-21-2025.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/dc/dc0deacc844fff1ac2fcce6f7a8cbf990db6c43614f4cc2a613f99238c5d6b17.webp",
+      "bytes": 54634
+    },
+    "artist-spotlight-eugene-dolph-the-rising-star-of-afrobeats": {
+      "file": "artist-spotlight-eugene-dolph-the-rising-star-of-afrobeats.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e2/e2a7dcfd9be0d170f36d35ab6bd3f8bd5667561f12ba484b362d73bcb082c314.webp",
+      "bytes": 108900
+    },
+    "joyce-olong-releases-new-single-heartstrings-a-journey-of-love-and-resilience": {
+      "file": "joyce-olong-releases-new-single-heartstrings-a-journey-of-love-and-resilience.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a3/a33f894e6f73920436d78af727dd4d956e95e94ce6574e44c2dc4a70e93a3b1b.webp",
+      "bytes": 111148
+    },
+    "mbbszn-returns-with-ya-diba-a-gritty-tale-of-hustle-and-survival": {
+      "file": "mbbszn-returns-with-ya-diba-a-gritty-tale-of-hustle-and-survival.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/6f/6fa1a204119f94419d92c4a7eca94f060cf68d0d23863e051dcee754832ff26a.webp",
+      "bytes": 71727
+    },
+    "http-riri-gears-up-for-explosive-new-release-niggaz-with-attitude": {
+      "file": "http-riri-gears-up-for-explosive-new-release-niggaz-with-attitude.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7d/7df1f2e1ea822d77a10cd3ffe384a82a4d6ff13b278dfdde7dc59777eaebccce.webp",
+      "bytes": 142826
+    },
+    "star-sali-spreads-positivity-with-new-release-happy-moments": {
+      "file": "star-sali-spreads-positivity-with-new-release-happy-moments.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3a/3a0dae01f92508730f2ea87c72acfaef595aadc6e35a79c88cf92783a0b3bb4e.webp",
+      "bytes": 39800
+    },
+    "artist-spotlight-vherse-the-rising-star-from-cameroon": {
+      "file": "artist-spotlight-vherse-the-rising-star-from-cameroon.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e6/e6edda40686d61888c60f1faccbef00052029f1c3449760f45b0571602165267.webp",
+      "bytes": 68317
+    },
+    "ya-roe-breaks-boundaries-with-bold-new-ep-yahoocore": {
+      "file": "ya-roe-breaks-boundaries-with-bold-new-ep-yahoocore.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/bf/bfa68696a2f01c3e809da8db95da0044872c2f116e1028be5e13f543cce45dd2.webp",
+      "bytes": 57446
+    },
+    "lurd-yung-zee-unveils-his-latest-single-signs-a-testament-to-gratitude-and-resilience": {
+      "file": "lurd-yung-zee-unveils-his-latest-single-signs-a-testament-to-gratitude-and-resilience.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/1d/1d2124784efcf47138e3d942357c62ec8e13f3b207e504b8b8a2bc7fbd07efe1.webp",
+      "bytes": 30060
+    },
+    "vj-skinny-ignites-the-afrodrill-scene-with-hot-remix": {
+      "file": "vj-skinny-ignites-the-afrodrill-scene-with-hot-remix.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c4/c4e03ea00bb6dcc421663ecfe6b6d2c98014f4aa426dd06e9c250ea9504a3a6d.webp",
+      "bytes": 22916
+    },
+    "blvckboysgns-makes-a-bold-entrance-into-the-afrobeats-scene-with-debut-single-nitori": {
+      "file": "blvckboysgns-makes-a-bold-entrance-into-the-afrobeats-scene-with-debut-single-nitori.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/fd/fdd79c56a043eb354d0ccdb3fa80864a99be1cbd0eb0c9766c8b101e55987951.webp",
+      "bytes": 30569
+    },
+    "artist-spotlight-lucy-q-the-queen-of-igbo-rap": {
+      "file": "artist-spotlight-lucy-q-the-queen-of-igbo-rap.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/8c/8c3ebdd52b6aa6175365d2517ce642704939a52d150f19f35c7294bddc978209.webp",
+      "bytes": 55150
+    },
+    "northorious-unleashes-debut-project-northorious-a-game-changer-for-the-northern-music-scene": {
+      "file": "northorious-unleashes-debut-project-northorious-a-game-changer-for-the-northern-music-scene.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/4b/4b5ec2006ba3a2896b14a58e7dcbab21d577661dbcca1a2cf86117d2d612791a.webp",
+      "bytes": 168283
+    },
+    "the-rise-of-northorious-a-new-era-for-jos-music-scene": {
+      "file": "the-rise-of-northorious-a-new-era-for-jos-music-scene.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f7/f7ad750050e9bc0bd1a8e47b6562017d6b0a5c57c4b75d63ed08c1e4d82a7d04.webp",
+      "bytes": 138550
+    },
+    "artist-spotlight-blaqrose-abujas-afrobeat-sensation": {
+      "file": "artist-spotlight-blaqrose-abujas-afrobeat-sensation.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/25/25f5439604147bf5e5ebc279c522bdfca31f1b6fe5bd9c73b9b64ca2bbf11fa0.webp",
+      "bytes": 102374
+    },
+    "mdundo-com-empowers-naija-artists-delivers-record-breaking-royalty-payouts-in-2024": {
+      "file": "mdundo-com-empowers-naija-artists-delivers-record-breaking-royalty-payouts-in-2024.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/fe/fe018758a7c7360d0fbc0c51951e07e566347976f54df05fb9766172e4750936.webp",
+      "bytes": 74467
+    },
+    "bennixx-unveils-captivating-new-single-cold": {
+      "file": "bennixx-unveils-captivating-new-single-cold.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/17/17c51711a8644a894996cf765448a69282cb860b361adf2744086f3d8c8439ee.webp",
+      "bytes": 86899
+    },
+    "uncleugly-unleashes-anticipated-track-abuja": {
+      "file": "uncleugly-unleashes-anticipated-track-abuja.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a1/a17ae78fba93a8705c331efc8d80a9be588de0218ec0acb49fd3dd16ee4ef175.webp",
+      "bytes": 83994
+    },
+    "astrokulture-unleashes-raw-emotion-in-new-single-woof": {
+      "file": "astrokulture-unleashes-raw-emotion-in-new-single-woof.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/1b/1b204799599c92377db95a3eb13885d0210c86ddc73242a1a458c2c75e4f6ee1.webp",
+      "bytes": 69140
+    },
+    "twyze-releases-soulful-ep-love-made-me": {
+      "file": "twyze-releases-soulful-ep-love-made-me.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/04/048b72e62b2b32dd4ff51177b0b73ff7f7c60210dbb78cbd779bc388286bef8c.webp",
+      "bytes": 93097
+    },
+    "zilla-oaks-gears-up-for-new-release-where-you-dey": {
+      "file": "zilla-oaks-gears-up-for-new-release-where-you-dey.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c4/c4eda1c5c9351443556ce65764340a3c1a092565396acdf615ad13eaf36af354.webp",
+      "bytes": 26709
+    },
+    "stoner-nwaigbo-and-psychoyp-unite-for-electrifying-for-abuja-remix": {
+      "file": "stoner-nwaigbo-and-psychoyp-unite-for-electrifying-for-abuja-remix.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/af/af2925441b20d79f81b98c36665ffec66ae506526af35f91cfc6d3b47ee4cc67.webp",
+      "bytes": 115510
+    },
+    "zumzy-browns-legacy-lives-on-rem-teases-posthumous-release-for-march": {
+      "file": "zumzy-browns-legacy-lives-on-rem-teases-posthumous-release-for-march.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/50/50fd5218d30e9ef5eaeeb6f1a81dafdeabd771f8949fb8a300313372dda0b936.webp",
+      "bytes": 72758
+    },
+    "kida-oj-unleashes-a-true-afrobeat-masterpiece-with-rara": {
+      "file": "kida-oj-unleashes-a-true-afrobeat-masterpiece-with-rara.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/2f/2fa17887466b157de0deee70f9a4866bace80dbd6e3456c22270d363bb36b9f7.webp",
+      "bytes": 37002
+    },
+    "artist-spotlight-sequence-nyong-the-alternative-afro-fusion-maestro": {
+      "file": "artist-spotlight-sequence-nyong-the-alternative-afro-fusion-maestro.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0e/0ecd6f8438f72eacb983bbe86a4675547e3e4a47ed152e3f56222120ddc4c0e9.webp",
+      "bytes": 39099
+    },
+    "artist-spotlight-http-riri-the-genre-bending-visionary": {
+      "file": "artist-spotlight-http-riri-the-genre-bending-visionary.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7e/7e4d80f03f214d0185d20086905d63176b16f0eea4b1f98fc607dbdf5eeb696a.webp",
+      "bytes": 62427
+    },
+    "creative-director-spotlight-crosswordz-a-visionary-storyteller": {
+      "file": "creative-director-spotlight-crosswordz-a-visionary-storyteller.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/70/70aeaf0238ffb3afcc4986f3e71f11101e0e0d22b3f9cf7c432381592191be7f.webp",
+      "bytes": 60775
+    },
+    "creative-director-spotlight-cza-of-rem-pioneering-the-future-of-nigerian-entertainment": {
+      "file": "creative-director-spotlight-cza-of-rem-pioneering-the-future-of-nigerian-entertainment.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7d/7d1781a5e15023291de57a5c9d1982f9abcc260d30e75298e184d9e4b9639bb5.webp",
+      "bytes": 72538
+    },
+    "kiing-lu-announces-millitant-recording-camp-to-elevate-african-drill-music": {
+      "file": "kiing-lu-announces-millitant-recording-camp-to-elevate-african-drill-music.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/28/28f2534987b4c73516c305ff941150b2acfd0d81a1603d86f43c7eeff9dc86bd.webp",
+      "bytes": 49765
+    },
+    "photographer-spotlightoracle-capturing-moments-creating-legacies": {
+      "file": "photographer-spotlightoracle-capturing-moments-creating-legacies.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/78/783511938c188aae55f5fdf11f9861ce5f829b18166045e41db3382db5937dcc.webp",
+      "bytes": 52660
+    },
+    "zeph-unveils-soul-stirring-single-for-you-featuring-david-acekeyz": {
+      "file": "zeph-unveils-soul-stirring-single-for-you-featuring-david-acekeyz.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d2/d260a9b5c9e0fbc8f25fc2c7fc8692351fffdff214c65d30f1c8e8c3aa78be8f.webp",
+      "bytes": 68303
+    },
+    "artist-spotlight-kelly-mayami-the-afrobeat-sensation-shaping-the-future": {
+      "file": "artist-spotlight-kelly-mayami-the-afrobeat-sensation-shaping-the-future.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/bd/bd28cb105552b9a878c22331e42de9e6d4ba2e49b99a4bddae52f587909dc532.webp",
+      "bytes": 34429
+    },
+    "artist-spotlightdj-rahimvibes-the-sound-alchemist-of-the-nigerian-music-scene": {
+      "file": "artist-spotlightdj-rahimvibes-the-sound-alchemist-of-the-nigerian-music-scene.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/bf/bfcad51920a3d45f16a0a56055a87e8e92b63a826e1c98aab2010de7542180ea.webp",
+      "bytes": 96935
+    },
+    "tup-dugg-elevates-the-game-with-new-project-dugg-business": {
+      "file": "tup-dugg-elevates-the-game-with-new-project-dugg-business.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/82/82191bc9eac5bb9a89c7cc792766c414dafe25ff798295aa4e7354cebf02d6f3.webp",
+      "bytes": 28758
+    },
+    "geezyshore-announces-highly-anticipated-project-easymuzz": {
+      "file": "geezyshore-announces-highly-anticipated-project-easymuzz.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/99/99373d297426d69a063c03c12873b96d92df75ece4ea23b40701ca77cc234266.webp",
+      "bytes": 58650
+    },
+    "forbin-audrey-releases-emotionally-charged-project-kieleh": {
+      "file": "forbin-audrey-releases-emotionally-charged-project-kieleh.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a7/a7b8964fc1486121c276973d8e3d817f9002a26a863d1d6f37bc7942eaa5bb7f.webp",
+      "bytes": 67560
+    },
+    "yng-ryme-kicks-off-2025-with-electrifying-new-single-swirl": {
+      "file": "yng-ryme-kicks-off-2025-with-electrifying-new-single-swirl.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/73/73b67c9c6d2bfe5a41c6b0c0c24f1424a12c18766118fbb93530705a835ef5fd.webp",
+      "bytes": 26094
+    },
+    "presave-khalie-friday": {
+      "file": "presave-khalie-friday.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/28/28d86a02c9cdff292374e509fd086f3600b940c04706f66615616d8a0f29abaf.webp",
+      "bytes": 109461
+    },
+    "new-fluid": {
+      "file": "new-fluid.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c2/c270d9dfe4a7845c433ae4d78fdd5938b54f655d9d4bbda91194d0b809927a22.webp",
+      "bytes": 103955
+    },
+    "artist-spotlight-fozter-the-rising-lyricist-lighting-up-nigerian-hip-hop": {
+      "file": "artist-spotlight-fozter-the-rising-lyricist-lighting-up-nigerian-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7c/7c504870227c2b2c2cd9bee6d99339667e788643d50071bfe245f306d996178e.webp",
+      "bytes": 47687
+    },
+    "artist-spotlight-vwore-the-evolution-of-a-nigerian-hip-hop-trailblazer": {
+      "file": "artist-spotlight-vwore-the-evolution-of-a-nigerian-hip-hop-trailblazer.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/79/79db6c89d03d7a8fc6d69906b801719b015cc48d5b90e64983845fb4af7a9551.webp",
+      "bytes": 78855
+    },
+    "artsit-spotlight-enzzy-boi-the-afrobeat-sensation-redefining-global-sounds": {
+      "file": "artsit-spotlight-enzzy-boi-the-afrobeat-sensation-redefining-global-sounds.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0d/0d7958bc2865f4faf747bfb1273878d7040d2cf475f9a7aa257f2f6823e28571.webp",
+      "bytes": 58046
+    },
+    "aj-daviis-a-symbol-of-endurance-and-the-new-radarcharts-star-of-the-week": {
+      "file": "aj-daviis-a-symbol-of-endurance-and-the-new-radarcharts-star-of-the-week.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/52/523b4c117790346511694677b275b782aa6fb204ed3d875e4eb9b9f8479f3f66.webp",
+      "bytes": 34387
+    },
+    "artist-spotlight-bljay-the-rising-star-of-the-nigerian-music-scene": {
+      "file": "artist-spotlight-bljay-the-rising-star-of-the-nigerian-music-scene.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/62/62d1e67ae19ba9755fca515ea95cd3b1de32667bcc2b2ec6991e898a75f413ae.webp",
+      "bytes": 50948
+    },
+    "artist-spotlight-jxck-frost-the-rising-star-of-afro-infused-hip-hop": {
+      "file": "artist-spotlight-jxck-frost-the-rising-star-of-afro-infused-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/09/09b56cfa6848858c549b48b1da5016249efbf104857323769e7e099299920556.webp",
+      "bytes": 43509
+    },
+    "tup-dugg-set-to-drop-his-electrifying-new-single-off-am": {
+      "file": "tup-dugg-set-to-drop-his-electrifying-new-single-off-am.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e2/e2bfaa51dec4b1b5fc3d211cb7498d2b7c8b309b0f7d0e9b1370bb79d30eec51.webp",
+      "bytes": 92250
+    },
+    "artist-spotlight-astrumm-the-multitalented-star-rising-from-lagos": {
+      "file": "artist-spotlight-astrumm-the-multitalented-star-rising-from-lagos.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f0/f0b57606b5e9c409d0807ea43c394380e9b196b3da3a8f3f6ec0f93c979fffc5.webp",
+      "bytes": 60513
+    },
+    "star-fish-gears-up-for-the-release-of-his-landmark-project-star-fish-of-my-own-time": {
+      "file": "star-fish-gears-up-for-the-release-of-his-landmark-project-star-fish-of-my-own-time.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/f2/f24140dc33de3bcf7f4992279ce96f6a0c913a6d90748cac894d830630e5cf2f.webp",
+      "bytes": 160192
+    },
+    "zumzy-brown-a-lasting-legacy-in-nigerian-hip-hop": {
+      "file": "zumzy-brown-a-lasting-legacy-in-nigerian-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/15/15e3a06d1347d4510ce64d909fdf69e9bc236068074e208388e006099d8b820f.webp",
+      "bytes": 40168
+    },
+    "artist-spotlight-tommy-pizzle-amplifying-voices-and-challenging-norms-in-nigerian-hip-hop": {
+      "file": "artist-spotlight-tommy-pizzle-amplifying-voices-and-challenging-norms-in-nigerian-hip-hop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/5c/5ccd23e3aa25be0e14fe2b9ad00c30a36cc37a8a47bdd2ce3dfc842b0ae5af11.webp",
+      "bytes": 44299
+    },
+    "artist-spotlight-manu3l-the-multitalented-voice-redefining-alternative-rap-in-lagos": {
+      "file": "artist-spotlight-manu3l-the-multitalented-voice-redefining-alternative-rap-in-lagos.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/0b/0b3f42dc24aaca060c7778039d3491bbc9f384ac0471b8f7bbceee648062a74b.webp",
+      "bytes": 102203
+    },
+    "ms-jorji-rising-to-number-one-on-radarcharts-with-her-unstoppable-energy": {
+      "file": "ms-jorji-rising-to-number-one-on-radarcharts-with-her-unstoppable-energy.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/35/35b78769ca4772982274deb47499726cc3691ce7b62f49017b495f4594dcfee9.webp",
+      "bytes": 109137
+    },
+    "talk-to-us-special-president-zik": {
+      "file": "talk-to-us-special-president-zik.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7b/7b32e3c5520ee9f5f8d6a2d7b1db7404e6a855db86180f219a95526ef70a2c49.webp",
+      "bytes": 56100
+    },
+    "the-mission-behind-the-pfts-cypher-series": {
+      "file": "the-mission-behind-the-pfts-cypher-series.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ae/aee8772371142f9ee270bef3c7b7bb3a696d0c30f48ed25a8c4b4c8eed0331ce.webp",
+      "bytes": 130190
+    },
+    "photographer-spotlight-yanga-visuals-redefining-artistic-photography-in-nigeria": {
+      "file": "photographer-spotlight-yanga-visuals-redefining-artistic-photography-in-nigeria.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/be/befc77fe2dc150943498aecdee8512d89f1d05217af027cdba6091bcea8fcac1.webp",
+      "bytes": 56946
+    },
+    "newsletter": {
+      "file": "newsletter.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7c/7ca7035d5deaa0e07d0ee0f234456376156c129c1818930b87a3c12c47942c3e.webp",
+      "bytes": 50624
+    },
+    "big-khalie-kicks-off-2025-with-a-rebrand-new-single-friday": {
+      "file": "big-khalie-kicks-off-2025-with-a-rebrand-new-single-friday.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/8e/8e7f7602c339b023a9fff3e272740348d0561b54179fe81e75ccc8dffa5b7549.webp",
+      "bytes": 54112
+    },
+    "anayor-drops-cole-palmer-on-january-10th-ice-cold-bars-and-chelsea-swagger": {
+      "file": "anayor-drops-cole-palmer-on-january-10th-ice-cold-bars-and-chelsea-swagger.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/75/755d55ddb2e819b531e80ecaea2334b5b7e83491305c470558def903afd6a4d2.webp",
+      "bytes": 41502
+    },
+    "photographer-spotlight-etim-shooter-redefining-nigerian-culture-through-the-lens": {
+      "file": "photographer-spotlight-etim-shooter-redefining-nigerian-culture-through-the-lens.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b3/b309e674019862966d8b0624c1777844081831334fec9e8b53caeffac4a617d6.webp",
+      "bytes": 74072
+    },
+    "artist-spotlight-twyze-afrobeat-prodigy-on-the-rise": {
+      "file": "artist-spotlight-twyze-afrobeat-prodigy-on-the-rise.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/78/78725fc91e287ee8c1379d0daddc1de57a99639de86f846786ade218628e083f.webp",
+      "bytes": 62931
+    },
+    "artist-discovery-kola-the-ryder-a-rising-star-in-afrofusion-and-alte": {
+      "file": "artist-discovery-kola-the-ryder-a-rising-star-in-afrofusion-and-alte.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/06/06a1343ba709c23f5a5d9d13d09b920231c11adadba70edbd1d3b5e97776e3e2.webp",
+      "bytes": 107519
+    },
+    "photographer-spotlightrenle-the-visionary-photographer-redefining-visual-storytelling-in-nigeria": {
+      "file": "photographer-spotlightrenle-the-visionary-photographer-redefining-visual-storytelling-in-nigeria.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d3/d3cb17e769e5473d5deb28fed4557edf1b17511a3f2d1f82cf836bb0928a48cd.webp",
+      "bytes": 69792
+    },
+    "artist-discovery-lyna-verse-abujas-afrobeat-visionary": {
+      "file": "artist-discovery-lyna-verse-abujas-afrobeat-visionary.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/a0/a002b2f2eae195bc6b3837d0010785dca00c6ac6ffe9c207f025158e5ed8e6ac.webp",
+      "bytes": 48846
+    },
+    "artist-spotlight-anayor-the-rising-star-blending-british-rap-with-nigerian-energy": {
+      "file": "artist-spotlight-anayor-the-rising-star-blending-british-rap-with-nigerian-energy.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/63/6388ba95fc9b418d2c91c636ee9c4c9486f45ee25c01bebf62281690fba97f28.webp",
+      "bytes": 58938
+    },
+    "artist-spotlight-anyafulugo-the-creator-of-afro-agwu": {
+      "file": "artist-spotlight-anyafulugo-the-creator-of-afro-agwu.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c2/c2430f1d3c1128e360cc21c4e2f74a46d015275469351ded485afee62ad8f9a1.webp",
+      "bytes": 97265
+    },
+    "artist-spotlight-icah-a-rising-voice-in-soul-and-alternative-rb": {
+      "file": "artist-spotlight-icah-a-rising-voice-in-soul-and-alternative-rb.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/09/0966adce242f99afa86a0af0a7df9499bb8a5ce899bc7f04323c4650b7e8df6a.webp",
+      "bytes": 59359
+    },
+    "episode-16-anyafulugo-by-anyafulugo": {
+      "file": "episode-16-anyafulugo-by-anyafulugo.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/81/810fed259a9f13b242fea339b8e3dd249ed0223abb5bfed4b7fead39d9439c54.webp",
+      "bytes": 100007
+    },
+    "talk-to-us-special-ronehi": {
+      "file": "talk-to-us-special-ronehi.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/d4/d41f57e04757dfeb398620f393ffd0992efb83c0ab6faed64861a7b27dd56d65.webp",
+      "bytes": 77619
+    },
+    "talk-to-us-special-blazehenshaw": {
+      "file": "talk-to-us-special-blazehenshaw.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/73/73ff4b512ecc1c90f0ee6c0c5276de0b87e318e570165f56dc0208fc3eff9c78.webp",
+      "bytes": 42543
+    },
+    "talk-to-us-special-hugo-p": {
+      "file": "talk-to-us-special-hugo-p.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/79/79f539d345c4c121c7310489edfb2061c002f60d264be51b44991fc3d1068033.webp",
+      "bytes": 60934
+    },
+    "talk-to-us-special-eeskay": {
+      "file": "talk-to-us-special-eeskay.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/26/265dc7df16deffe26164158d9bd9d599eda4626e4fcd1d28769e2ba0312ee222.webp",
+      "bytes": 66411
+    },
+    "episode-15-kilimanjaro-by-danziko": {
+      "file": "episode-15-kilimanjaro-by-danziko.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/24/246b11f3d1414493cfe5085ab80fa0ef0f7ba10029b7ecb33e72605f482ab4ce.webp",
+      "bytes": 62062
+    },
+    "episode-14-bohemian-by-nahcho": {
+      "file": "episode-14-bohemian-by-nahcho.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b5/b5d389df856aac2c580bbff45ab80354335bfe6e67da78c50d9b2187dfb96e03.webp",
+      "bytes": 69519
+    },
+    "episode-13-prophet-by-obuduboi": {
+      "file": "episode-13-prophet-by-obuduboi.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/3f/3fbbd680da4cf88c24e92163cf588333928757bdaa5ee466772999e3ed19b84c.webp",
+      "bytes": 80078
+    },
+    "episode-12-gladiators-by-savage-4": {
+      "file": "episode-12-gladiators-by-savage-4.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/40/40f951cae1546b5a2e54309f239efad77b607b0c1262547baebc800ca7cd911c.webp",
+      "bytes": 85596
+    },
+    "episode-11-topman-by-vherse": {
+      "file": "episode-11-topman-by-vherse.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/9c/9cd851e935c8797ac277f1e055144e46312bfe526b39ffd3e4c59cacc8787892.webp",
+      "bytes": 66596
+    },
+    "episode-10-awoken-by-blaqrose": {
+      "file": "episode-10-awoken-by-blaqrose.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/01/0157e5523b8560e3aaa66568ba1b1c8393ea2d7791bd08ca43e0fe173a642723.webp",
+      "bytes": 60713
+    },
+    "episode-9-greykat-by-mannie-tseayo": {
+      "file": "episode-9-greykat-by-mannie-tseayo.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c9/c91cf4062737b86bfec0b5150531e1f06c6fbbd9698e443684e4b6c3e39bc8ae.webp",
+      "bytes": 166568
+    },
+    "episode-8-nagasaki-by-og-mage": {
+      "file": "episode-8-nagasaki-by-og-mage.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/bd/bdc339fbad10e95ecc790fc877c5b25858bad133a4dfae6842080cd3d2b1b59f.webp",
+      "bytes": 45333
+    },
+    "episode-7-traveler-by-tripster": {
+      "file": "episode-7-traveler-by-tripster.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/96/9624a22198c0214b8e7501dd0f5c09e1e78c597c9e6bad852274a34ab982596f.webp",
+      "bytes": 66587
+    },
+    "episode-6-ooshatide-by-oosha": {
+      "file": "episode-6-ooshatide-by-oosha.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/19/194b0d01cc540937c6ce25aa79b8a0fa411c197d4fb5a927ccdb84f27830625e.webp",
+      "bytes": 97539
+    },
+    "episode-5-robinhood-by-hvntar": {
+      "file": "episode-5-robinhood-by-hvntar.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b0/b0c8e94ecc5e46c25af5897be794683480eed32f154b2fcaeaa9cd02cd722a48.webp",
+      "bytes": 47865
+    },
+    "episode-4-daakye-by-kobby-imar": {
+      "file": "episode-4-daakye-by-kobby-imar.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/44/44aa39ac8afe82735c18281b62c36ed94fe648d880a76a889fdeaef29e54ef11.webp",
+      "bytes": 39482
+    },
+    "episode-3-corleone-by-cza-of-rem": {
+      "file": "episode-3-corleone-by-cza-of-rem.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/88/88202727f59eec28204d9161a6a1c1fc59ab82102d7374706eec7a2c884a4309.webp",
+      "bytes": 58650
+    },
+    "episode-2-dropitahgain-by-hybridtrips": {
+      "file": "episode-2-dropitahgain-by-hybridtrips.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/61/6157a30bdcbc71adf788dd1142d66bb97d2153ca04fd219008fd9bc302ab7ff2.webp",
+      "bytes": 52907
+    },
+    "episode-1-landlord-by-asound": {
+      "file": "episode-1-landlord-by-asound.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/14/1483b6ca283762f74916a2f797df01df37996764b1b14cdcd35af9f1183d1890.webp",
+      "bytes": 46697
+    },
+    "talk-to-us-boyliam": {
+      "file": "talk-to-us-boyliam.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/11/110ceb0d082de745a7b60cc1a74881171c247e547a2cd9649350c071360e4660.webp",
+      "bytes": 81025
+    },
+    "talk-to-us-special-zilla-oaks": {
+      "file": "talk-to-us-special-zilla-oaks.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/8e/8ed94d8a8f3a58ee61d54923dc4638b54d76866087bada56f002e9dff1248189.webp",
+      "bytes": 73514
+    },
+    "talk-to-us-special-godskidx": {
+      "file": "talk-to-us-special-godskidx.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/e3/e3556f538bbdeb1ec9d164d3aef5b52da9ca372ac2e69c8857ee4689c58e0a03.webp",
+      "bytes": 92309
+    },
+    "snowfella-unleashes-new-single-pontius-pilate-following-smash-collaboration-with-yng-ryme": {
+      "file": "snowfella-unleashes-new-single-pontius-pilate-following-smash-collaboration-with-yng-ryme.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/cd/cd331ec071dbb3c379be17cf3bc29e4e7b1b0d319a6578355d2a1cce1957174e.webp",
+      "bytes": 31940
+    },
+    "yng-ryme-ushers-in-his-2025-era-with-the-release-of-swirl": {
+      "file": "yng-ryme-ushers-in-his-2025-era-with-the-release-of-swirl.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/14/14871e21ce965cb0ee01c1edb0100ffcc5ec4a0e589aad939fea70ae8af79945.webp",
+      "bytes": 19901
+    },
+    "talk-to-us-special-dawie": {
+      "file": "talk-to-us-special-dawie.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/ad/ad5c045da336bc06347e0d093e921df5bf2712ae60617da3e13d71c1ac34f454.webp",
+      "bytes": 71152
+    },
+    "talk-to-us-special-rhatti": {
+      "file": "talk-to-us-special-rhatti.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/37/377a4dab87875a9a8202776059d11683abedfa4a84998931b466c5ea178b469b.webp",
+      "bytes": 57395
+    },
+    "talk-to-us-special-eastsidealien": {
+      "file": "talk-to-us-special-eastsidealien.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b6/b69b17ea8e637642e81ea1a0c931bd90731c2d93e223a91e7b5bb68aed5a34b4.webp",
+      "bytes": 101199
+    },
+    "talk-to-us-special-kingeorge": {
+      "file": "talk-to-us-special-kingeorge.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/75/758aec3a2adff379a8a5d025de58aa7182e65f67a23c3d27e0e59a5d6d30534e.webp",
+      "bytes": 63436
+    },
+    "talk-to-us-special-icebeatzz": {
+      "file": "talk-to-us-special-icebeatzz.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/1f/1f53a872aba97828a26f33fc6625a3b2bf95fd4142efdaf9b0ddc752e1d3c2e0.webp",
+      "bytes": 57053
+    },
+    "talk-to-us-special-kiing-lu": {
+      "file": "talk-to-us-special-kiing-lu.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/b5/b5341d15f9ac848694522ac8137b17f3881a83456b512a01ba6e9022ea66c5ed.webp",
+      "bytes": 49327
+    },
+    "talk-to-us-special-afroselecta-bbk": {
+      "file": "talk-to-us-special-afroselecta-bbk.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/67/67f5df5807a530c7d99c43cd1ea8fe1b0cac0b54e27420496d635f17bf345700.webp",
+      "bytes": 101593
+    },
+    "talk-to-us-special-ucee": {
+      "file": "talk-to-us-special-ucee.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/cb/cb31a7fb5b126be16e59ff2071bd9813da03d3e3ef5aa505dad37f5925ab409a.webp",
+      "bytes": 78931
+    },
+    "on-the-radar-concert-celebrates-afrobeat-innovation-in-abuja": {
+      "file": "on-the-radar-concert-celebrates-afrobeat-innovation-in-abuja.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/7e/7e4070a03be2fb064000d2a15c0a4afee54f47b2b276baefed4a11c6075fde56.webp",
+      "bytes": 83162
+    },
+    "inside-lit-vybzs-electrifying-abuja-radio-tour": {
+      "file": "inside-lit-vybzs-electrifying-abuja-radio-tour.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/64/64de57125062c17f6814508653c55f74bb8d3a4a9156f4a41f7578097270d352.webp",
+      "bytes": 59682
+    },
+    "badt-soma-delivers-a-sonic-masterpiece-with-up-i-come": {
+      "file": "badt-soma-delivers-a-sonic-masterpiece-with-up-i-come.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/35/3578d3caa85e631247a558496a09b1ea85d12bc56934f0c60c642227bcefcf95.webp",
+      "bytes": 34992
+    },
+    "teeroy-tyobee-drops-captivating-new-single-one-for-the-road": {
+      "file": "teeroy-tyobee-drops-captivating-new-single-one-for-the-road.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/63/630deb86f2bf2ecbea87d49e8fa1b0f9bf0257d65ff4fffab7285666a4d86da9.webp",
+      "bytes": 87926
+    },
+    "kashamadupe-ks-inspires-with-his-new-single-journey": {
+      "file": "kashamadupe-ks-inspires-with-his-new-single-journey.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/12/127026abfff981dbdb4b48b07968fd58d6843d9dde2471273c4d06559a2b858f.webp",
+      "bytes": 51435
+    },
+    "28mojo-unveils-alte-messiah-vol-1-a-bold-step-into-the-future-of-alte-pop": {
+      "file": "28mojo-unveils-alte-messiah-vol-1-a-bold-step-into-the-future-of-alte-pop.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/1d/1d1dc74477fa5f8ce4b1c60234e317fee357e509525600f47c749661104a01a9.webp",
+      "bytes": 8500
+    },
+    "lit-vybz-and-vj-skinny-deliver-resilience-and-hope-with-afro-drill-anthem-problem": {
+      "file": "lit-vybz-and-vj-skinny-deliver-resilience-and-hope-with-afro-drill-anthem-problem.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/legacy/webp/c0/c0380a1628211b9872f62c237672674026062367ee422b47d77d05ae54ccf02e.webp",
+      "bytes": 84269
+    },
+    "doris-okeh-yakubu-building-a-life-beyond-the-scars": {
+      "file": "doris-okeh-yakubu-building-a-life-beyond-the-scars.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/notion/assets/ff/ffb7c23c28db8b916b04fb3312e8270c1d08fd113e5a6ff759d1f53e29f6b2a2.webp",
+      "bytes": 66558
+    },
+    "styling-is-choosing-life-with-aye-lawa-feat-wyza": {
+      "file": "styling-is-choosing-life-with-aye-lawa-feat-wyza.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/notion/assets/6b/6b8d36b6487b2d9fc6eeae29d38f85b875a9906b27aa6fed55f498deea119cb3.webp",
+      "bytes": 47352
+    },
+    "7uad-returns-with-calvary-blending-reggae-energy-and-cultural-identity": {
+      "file": "7uad-returns-with-calvary-blending-reggae-energy-and-cultural-identity.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/notion/assets/b8/b8a4785bdada118cef35cfabfb4962057f1094630d0646e37ab7a7ad938c17f8.webp",
+      "bytes": 62009
+    },
+    "halver-and-duncan-mighty-unite-on-ambitious-new-single-hustler": {
+      "file": "halver-and-duncan-mighty-unite-on-ambitious-new-single-hustler.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/notion/assets/d0/d00e2513dc99b9c6a3d6d3af52019645d1e24936010ecc712dcdfd914b4974cc.webp",
+      "bytes": 59135
+    },
+    "teeroy-tyobee-channels-tiv-heritage-and-resilience-on-iember-joy": {
+      "file": "teeroy-tyobee-channels-tiv-heritage-and-resilience-on-iember-joy.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/notion/assets/6b/6bab9296b0621568b4e7f06bb67f3125dd54fef805330d1cab0039d41a3577fd.webp",
+      "bytes": 169425
+    },
+    "1double-finds-joy-in-life-s-uncertainties-on-la-vida": {
+      "file": "1double-finds-joy-in-life-s-uncertainties-on-la-vida.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/notion/assets/81/816ad2af73ab98fae445e448f54c42531fa63359ed9fbec9f9a5df5d7abb574d.webp",
+      "bytes": 42563
+    },
+    "young-beejay-and-davetheoracle-unite-on-designer": {
+      "file": "young-beejay-and-davetheoracle-unite-on-designer.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/notion/assets/22/22e92183b579baceb7ee6098a2862a663b75da3da1569cc7eab35ea9a87e6e7f.webp",
+      "bytes": 31924
+    },
+    "neomah-teams-up-with-octobersrich-on-no-stress": {
+      "file": "neomah-teams-up-with-octobersrich-on-no-stress.jpg",
+      "source": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663565033949/aqyoNUFmAMcEQPYi.webp",
+      "bytes": 147873
+    },
+    "lagos-in-paris-return-with-don-t-a-celebration-of-freedom-on-the-dancefloor": {
+      "file": "lagos-in-paris-return-with-don-t-a-celebration-of-freedom-on-the-dancefloor.jpg",
+      "source": "https://lh3.googleusercontent.com/d/1arorD5DD_l_V96NAlcMB53xJ46uKETfq=w1600",
+      "bytes": 139048
+    },
+    "mamuzo-announces-omolops-an-alte-release-arriving-november-26": {
+      "file": "mamuzo-announces-omolops-an-alte-release-arriving-november-26.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/editorial/mamuzo-omolops/featured-2026-11-24.webp",
+      "bytes": 113922
+    },
+    "david-acekeyz-the-journey-17-track-debut-album": {
+      "file": "david-acekeyz-the-journey-17-track-debut-album.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/studio/assets/2026/11/fa16e3debebec082-img_6610.webp",
+      "bytes": 39839
+    },
+    "eze-a-new-name-a-deeper-connection-and-a-return-to-music": {
+      "file": "eze-a-new-name-a-deeper-connection-and-a-return-to-music.jpg",
+      "source": "https://pub-2d7f41f7140544c480801d8b90da765e.r2.dev/editorial/eze/cover.webp",
+      "bytes": 30320
+    }
   }
 };
 
