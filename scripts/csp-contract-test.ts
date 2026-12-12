@@ -5,7 +5,7 @@ import {
   publicImageRemotePattern,
   staticPublicImageOrigins,
 } from "@/lib/public-media-origin";
-import { buildScriptSrcDirective } from "@/lib/csp";
+import { buildCspReportOnlyHeader, buildScriptSrcDirective } from "@/lib/csp";
 
 const r2Origin = "https://pub-example.r2.dev";
 const productionScripts = buildScriptSrcDirective("production");
@@ -13,6 +13,21 @@ assert.equal(productionScripts.includes("'unsafe-eval'"), false);
 assert.equal(buildScriptSrcDirective("development").includes("'unsafe-eval'"), true);
 assert.equal(productionScripts.includes("https://va.vercel-scripts.com"), false);
 assert.equal(productionScripts.includes("https://www.googletagmanager.com"), true);
+
+assert.equal(buildCspReportOnlyHeader({ environment: "production", enabled: true, reportUri: "https://csp.example.test/report" }), undefined);
+assert.equal(buildCspReportOnlyHeader({ environment: "staging", enabled: false, reportUri: "https://csp.example.test/report" }), undefined);
+assert.equal(buildCspReportOnlyHeader({ environment: "staging", enabled: true, reportUri: "http://csp.example.test/report" }), undefined);
+assert.equal(buildCspReportOnlyHeader({ environment: "staging", enabled: true, reportUri: "not-a-url" }), undefined);
+const stagingReportOnly = buildCspReportOnlyHeader({
+  environment: "staging",
+  enabled: true,
+  reportUri: "https://csp.example.test/report",
+});
+assert.ok(stagingReportOnly);
+assert.equal(stagingReportOnly.includes("script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://tracker.metricool.com"), true);
+assert.equal(stagingReportOnly.includes("img-src"), true);
+assert.equal(stagingReportOnly.includes("https://tracker.metricool.com"), true);
+assert.equal(stagingReportOnly.includes("report-uri https://csp.example.test/report"), true);
 
 const origins = publicImageOrigins(`${r2Origin}/`);
 

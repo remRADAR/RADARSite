@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import { publicImageOrigins, publicImageRemotePattern } from "./src/lib/public-media-origin";
-import { buildScriptSrcDirective } from "./src/lib/csp";
+import { buildCspReportOnlyHeader, buildScriptSrcDirective } from "./src/lib/csp";
 import mergedContentSnapshot from "./src/data/merged-content.json";
 
 // The static handbook family under public/wiki/. Keep this list in sync with
@@ -23,6 +23,14 @@ const WIKI_PAGES = [
 const imageOrigins = publicImageOrigins(process.env.R2_PUBLIC_BASE_URL);
 const remotePatterns = imageOrigins.map(publicImageRemotePattern);
 const imageSourceTokens = ["'self'", "data:", "blob:", ...imageOrigins].join(" ");
+const cspReportOnlyHeader = buildCspReportOnlyHeader({
+  environment: process.env.CSP_ENV,
+  enabled: process.env.CSP_REPORT_ONLY === "true",
+  reportUri: process.env.CSP_REPORT_URI,
+});
+const cspReportOnlyHeaders = cspReportOnlyHeader
+  ? [{ key: "Content-Security-Policy-Report-Only", value: cspReportOnlyHeader }]
+  : [];
 
 const securityHeaders = [
   {
@@ -109,12 +117,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/(.*)", headers: securityHeaders },
+      { source: "/(.*)", headers: [...securityHeaders, ...cspReportOnlyHeaders] },
       {
         source: "/sw.js",
         headers: [
           { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
           ...securityHeaders,
+          ...cspReportOnlyHeaders,
         ],
       },
       { source: "/hero-new/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
