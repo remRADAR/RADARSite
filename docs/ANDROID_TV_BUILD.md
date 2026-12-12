@@ -140,19 +140,34 @@ The workflow's second job, `smoke-tv-emulator`, boots a real Android TV AVD,
 installs the APK the build job produced, launches it, and **fails the workflow**
 if the app does not come up and stay up.
 
-It runs on a matrix of two API levels, both with the `android-tv` system image
+It runs on a matrix of three API levels, all with the `android-tv` system image
 (no Google Play Services — the stricter case, since the app must not need GMS):
 
-| API | Android | Stands in for |
-|---|---|---|
-| 30 | Android 11 TV | Mi Box S, Fire TV Stick 4K, first-gen TCL/Hisense |
-| 34 | Android 14 TV | Chromecast with Google TV, Shield TV, current Sony/Philips |
+| API | Android | Stands in for | ABI |
+|---|---|---|---|
+| **24** | **Android 7.0 TV** | **the minSdk floor — 2016–17 Sony/Philips/Sharp, first-gen Mi Box, Fire TV gen 2** | **x86 only** |
+| 30 | Android 11 TV | Mi Box S, Fire TV Stick 4K, first-gen TCL/Hisense | x86 |
+| 34 | Android 14 TV | Chromecast with Google TV, Shield TV, current Sony/Philips | x86 |
 
-Profile `tv_1080p`, `arch: x86`, `-gpu swiftshader_indirect`, headless.
+Profile `tv_1080p`, `-gpu swiftshader_indirect`, headless.
+
+**Why API 24 is x86-only:** Google never published an `x86_64` `android-tv`
+system image at API 24. The only image that exists is
+`system-images;android-24;android-tv;x86` (rev 22, ~380 MB). API 30 and 34 do
+ship `x86_64`, but `x86` is kept across the matrix so all three legs exercise
+the same 32-bit code path — which is also the path the cheapest real boxes use.
+
+**Per-level resources.** API 24 under swiftshader boots far slower than 30/34,
+so each matrix entry carries its own `ram-size`, `heap-size`, `cores` and
+`boot-timeout` (900 s for API 24, 600 s for 30/34) instead of one shared value.
+A fixed 180 s window would have failed API 24 for being slow, not for being
+broken.
 
 ### What it asserts, in order
 
-1. **Boot** — `sys.boot_completed` reaches `1` within 180 s, else fail.
+1. **Boot** — `sys.boot_completed` reaches `1` within the matrix `boot-timeout`,
+   else fail. Then a 5 s grace period, because some API 24 TV images report
+   `boot_completed` before the launcher window exists.
 2. **Install** — `adb install -r -t` output contains `Success`, else fail
    (catches `INSTALL_FAILED_NO_MATCHING_ABIS`, a bad minSdk, a manifest merge
    error).
@@ -160,10 +175,10 @@ Profile `tv_1080p`, `arch: x86`, `-gpu swiftshader_indirect`, headless.
    else fail. Package and activity are read from the APK with `aapt2`, not
    hardcoded, so a rename cannot silently pass.
 4. **Stays up** — after a 25 s settle (the shell loads the live site over the
-   network), `pidof <pkg>` must still return a PID. Empty → fail with the last
-   200 logcat lines.
-5. **Still foreground** — `dumpsys window` `mCurrentFocus` must contain the
-   package. Catches a launch that immediately bounces back to the TV launcher.
+   network), the process must still exist. Empty → fail with the last 200
+   logcat lines.
+5. **Still foreground** — `mCurrentFocus` must contain the package. Catches a
+   launch that immediately bounces back to the TV launcher.
 6. **No crash/ANR** — logcat must contain no `FATAL EXCEPTION`, `ANR in <pkg>`
    or `Force finishing activity … <pkg>`.
 7. **D-pad survives** — sends `DPAD_DOWN ×2`, `DPAD_RIGHT`, `DPAD_LEFT`,
@@ -173,12 +188,27 @@ Profile `tv_1080p`, `arch: x86`, `-gpu swiftshader_indirect`, headless.
 8. **Screenshot** — `screencap` uploaded as `tv-smoke-screenshot-api-<n>` even
    on failure, so a red run is diagnosable.
 
+### API 24 platform differences the script handles
+
+Android 7.0 TV is not just "an older API 30". Three things differ and each one
+would have produced a false result:
+
+| Difference | Naive code | What the script does |
+|---|---|---|
+| `pidof` is absent/unreliable on some API 24 TV images | empty PID → **false "app crashed"** | `pkg_pid()` falls back to parsing plain `ps` (no `-A` flag on API 24) and normalises to a bare PID |
+| `dumpsys window` alone omits `mCurrentFocus` on some API 24 builds | empty focus → **false "lost foreground"** | `focused_window()` concatenates `dumpsys window` **and** `dumpsys window windows` before grepping |
+| Boot is much slower under swiftshader | 180 s timeout → **false "did not boot"** | per-entry `boot-timeout` (900 s at API 24) + 5 s launcher grace |
+
+`adb install`, `am start -W`, `input keyevent`, `logcat -d -v brief` and
+`exec-out screencap -p` are all unchanged — those are stable from API 24 to 36.
+
 The job is skipped for `assembleTvRelease` (that path needs
 `keystore.properties` and is not what this gate covers).
 
 ### Run it locally
 
 ```bash
+# API 34 (fastest to boot)
 sdkmanager --install "system-images;android-34;android-tv;x86"
 avdmanager create avd -n radartv -k "system-images;android-34;android-tv;x86" -d tv_1080p
 emulator -avd radartv -no-window -gpu swiftshader_indirect &
@@ -186,6 +216,14 @@ adb wait-for-device
 adb install -r android/app/build/outputs/apk/tv/debug/app-tv-debug.apk
 adb shell am start -W -n net.radarcharts.app.debug/net.radarcharts.app.MainActivity
 sleep 25 && adb shell pidof net.radarcharts.app.debug
+
+# API 24 (the minSdk floor) — x86 image only, boots slowly
+sdkmanager --install "system-images;android-24;android-tv;x86"
+avdmanager create avd -n radartv24 -k "system-images;android-24;android-tv;x86" -d tv_1080p
+emulator -avd radartv24 -no-window -gpu swiftshader_indirect -memory 2048 &
+adb wait-for-device
+# on API 24 use `ps` — `pidof` may not exist
+adb shell ps | grep net.radarcharts.app
 ```
 
 ---
@@ -207,8 +245,8 @@ on that hardware. `—` = not reachable.
 | Amazon Fire TV Stick 4K / 4K Max | 25–28 (Fire OS 6–7) | arm64-v8a | config |
 | Amazon Fire TV Cube (2nd/3rd gen) | 25–28 | arm64-v8a | config |
 | Generic Android TV boxes (Amlogic, Rockchip) | 24–33 | armeabi-v7a, arm64-v8a | config |
-| Android TV emulator (x86_64) | 24–34 | x86_64 | config |
-| Android TV emulator (x86) | 24–30 | x86 | config |
+| Android TV emulator (x86_64) | 30–34 | x86_64 | config |
+| Android TV emulator (x86) | **24**, 30, 34 | x86 | **CI smoke test** (API 24 / 30 / 34) |
 | **Android 5.0 / 5.1 TV (API 21–22)** | 21–22 | — | **not supported** — see below |
 
 ### Why API 21–22 is not supported

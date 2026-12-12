@@ -167,12 +167,21 @@ jobs:
   # activity after a settle period. Any crash, ANR, or immediate exit fails the
   # workflow.
   #
-  # Two API levels are covered because they bracket the device range:
+  # Three API levels are covered because they bracket the device range:
+  #   API 24 - Android 7.0 TV, the minSdk floor. This is the oldest platform the
+  #            APK can install on (Capacitor 8 declares minSdkVersion 24), so it
+  #            is the real lower bound of the supported device set: 2016-2017
+  #            Sony/Philips/Sharp sets, first-gen Mi Box, Fire TV gen 2.
   #   API 30 - Android 11 TV, the WebView generation on older boxes
   #            (Mi Box S, Fire TV Stick 4K, first-gen TCL/Hisense)
   #   API 34 - Android 14 TV, current Google TV / Shield / Sony / Philips
-  # Both use the `android-tv` system image (no Play Services), which is the
+  # All use the `android-tv` system image (no Play Services), which is the
   # stricter case: the app must not depend on GMS to start.
+  #
+  # System image availability constrains the ABI per level:
+  #   API 24 android-tv ships x86 ONLY (rev 22, ~380 MB). There is no x86_64
+  #   android-tv image at 24, so arch must stay x86 there.
+  #   API 30 / 34 android-tv ship x86 and x86_64; x86 is kept for consistency.
   # ---------------------------------------------------------------------------
   smoke-tv-emulator:
     name: Smoke test on Android TV API ${{ matrix.api-level }}
@@ -185,7 +194,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [30, 34]
+        include:
+          # minSdk floor. Oldest android-tv image that exists for this API is
+          # x86-only, and it boots noticeably slower under swiftshader, so it
+          # gets a longer boot timeout and more RAM than the profile default.
+          - api-level: 24
+            arch: x86
+            profile: tv_1080p
+            ram-size: "2048"
+            heap-size: "512"
+            cores: 2
+            boot-timeout: 900
+          - api-level: 30
+            arch: x86
+            profile: tv_1080p
+            ram-size: "3072"
+            heap-size: "512"
+            cores: 2
+            boot-timeout: 600
+          - api-level: 34
+            arch: x86
+            profile: tv_1080p
+            ram-size: "3072"
+            heap-size: "512"
+            cores: 2
+            boot-timeout: 600
 
     steps:
       - uses: actions/checkout@v4
@@ -244,8 +277,12 @@ jobs:
         with:
           api-level: ${{ matrix.api-level }}
           target: android-tv
-          arch: x86
-          profile: tv_1080p
+          arch: ${{ matrix.arch }}
+          profile: ${{ matrix.profile }}
+          ram-size: ${{ matrix.ram-size }}
+          heap-size: ${{ matrix.heap-size }}
+          cores: ${{ matrix.cores }}
+          emulator-boot-timeout: ${{ matrix.boot-timeout }}
           disable-animations: true
           emulator-options: >-
             -no-window -no-audio -no-boot-anim -no-snapshot
@@ -256,26 +293,63 @@ jobs:
             PKG="${{ steps.apk.outputs.package }}"
             ACT="${{ steps.apk.outputs.activity }}"
             APK="${{ steps.apk.outputs.apk }}"
-            echo "== target: $PKG / $ACT =="
+            API="${{ matrix.api-level }}"
+            echo "== target: $PKG / $ACT on API $API =="
+
+            # --- platform-compat helpers -------------------------------------
+            # `pidof` only exists in toybox from Android 6 onward and is missing
+            # or unreliable on some API 24 TV images, so fall back to parsing
+            # `ps`. Both forms are normalised to a bare PID (or empty).
+            pkg_pid() {
+              local p
+              p=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' | tr -d ' ' || true)
+              if [ -z "$p" ]; then
+                # API 24 `ps` has no -A flag; plain `ps` lists all processes.
+                p=$(adb shell ps 2>/dev/null | tr -d '\r' \
+                    | awk -v pkg="$PKG" '$0 ~ pkg && $0 !~ /awk/ {print $2; exit}' || true)
+              fi
+              echo "$p"
+            }
+
+            # `dumpsys window` prints mCurrentFocus on every API, but the field
+            # is absent on some API 24 builds unless the `windows` sub-command
+            # is used. Try both and concatenate.
+            focused_window() {
+              {
+                adb shell dumpsys window 2>/dev/null | tr -d '\r' || true
+                adb shell dumpsys window windows 2>/dev/null | tr -d '\r' || true
+              } | grep -E "mCurrentFocus|mFocusedApp" || true
+            }
+            # ----------------------------------------------------------------
 
             adb wait-for-device
             # Wait for the TV launcher to finish booting, not just for adbd.
-            for i in $(seq 1 90); do
+            # The deadline follows the matrix boot-timeout: API 24 under
+            # swiftshader is far slower than API 30/34, and a fixed 180s window
+            # would fail it for being slow rather than for being broken.
+            BOOT_DEADLINE=${{ matrix.boot-timeout }}
+            ELAPSED=0
+            while [ "$ELAPSED" -lt "$BOOT_DEADLINE" ]; do
               BOOTED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
-              if [ "$BOOTED" = "1" ]; then echo "boot_completed after ${i}s"; break; fi
+              if [ "$BOOTED" = "1" ]; then echo "boot_completed after ${ELAPSED}s"; break; fi
               sleep 2
+              ELAPSED=$((ELAPSED + 2))
             done
             if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" != "1" ]; then
-              echo "::error::Emulator did not finish booting"
+              echo "::error::Emulator did not finish booting within ${BOOT_DEADLINE}s"
               exit 1
             fi
+            # Some API 24 TV images report boot_completed before the launcher
+            # window exists; give the home screen a moment so the focus check
+            # later is not racing it.
+            sleep 5
             adb shell input keyevent 82 || true   # dismiss keyguard
 
             echo "== install =="
             INSTALL_OUT=$(adb install -r -t "$APK" 2>&1) || true
             echo "$INSTALL_OUT"
             echo "$INSTALL_OUT" | grep -q "Success" || {
-              echo "::error::APK failed to install on Android TV API ${{ matrix.api-level }}"
+              echo "::error::APK failed to install on Android TV API $API"
               exit 1
             }
 
@@ -294,7 +368,7 @@ jobs:
             sleep 25
 
             echo "== still alive? =="
-            PID=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
+            PID=$(pkg_pid)
             if [ -z "$PID" ]; then
               echo "::error::App process is gone 25s after launch - it crashed or was killed"
               adb logcat -d -v brief | tail -200
@@ -303,7 +377,7 @@ jobs:
             echo "pid=$PID"
 
             echo "== still foreground? =="
-            FOCUS=$(adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' || true)
+            FOCUS=$(focused_window)
             echo "$FOCUS"
             echo "$FOCUS" | grep -q "$PKG" || {
               echo "::error::App is running but no longer the focused window"
@@ -334,7 +408,7 @@ jobs:
             adb shell input keyevent KEYCODE_BACK
             sleep 2
 
-            PID2=$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r' || true)
+            PID2=$(pkg_pid)
             if [ -z "$PID2" ]; then
               echo "::error::App died during D-pad navigation"
               adb logcat -d -v brief | tail -200
@@ -351,10 +425,10 @@ jobs:
             fi
 
             echo "== screenshot =="
-            adb exec-out screencap -p > "/tmp/tv-api-${{ matrix.api-level }}.png" || true
-            ls -l "/tmp/tv-api-${{ matrix.api-level }}.png" || true
+            adb exec-out screencap -p > "/tmp/tv-api-$API.png" || true
+            ls -l "/tmp/tv-api-$API.png" || true
 
-            echo "SMOKE TEST PASSED on Android TV API ${{ matrix.api-level }}"
+            echo "SMOKE TEST PASSED on Android TV API $API"
 
       - name: Upload emulator screenshot
         if: always()
