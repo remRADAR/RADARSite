@@ -27,6 +27,12 @@
     - android:screenOrientation="landscape"
         Televisions are landscape. Prevents a 90-degree rotated app on TV boxes
         that report a portrait natural orientation (some HDMI sticks do).
+
+  STRUCTURE NOTE: <activity> MUST be a child of <application>. AAPT2 rejects the
+  whole build with "unexpected element <activity> found in <manifest>" otherwise.
+  The activity block below is therefore nested inside <application>, and the
+  flavour manifest only overrides attributes — the FileProvider and the
+  INTERNET permission come from src/main/AndroidManifest.xml via manifest merge.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
@@ -43,7 +49,7 @@
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
-    <!-- 720p / 1080p / 4K panels are all supported; no density or size is excluded. -->
+    <!-- 720p / 1080p / 4K`panels are all supported; no density or size is excluded. -->
     <supports-screens
         android:smallScreens="true"
         android:normalScreens="true"
@@ -55,25 +61,27 @@
         android:banner="@drawable/tv_banner"
         android:icon="@mipmap/ic_launcher"
         android:isGame="false"
-        android:usesCleartextTraffic="false" />
+        android:usesCleartextTraffic="false">
 
-    <activity
-        android:name=".MainActivity"
-        android:exported="true"
-        android:screenOrientation="landscape"
-        android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density|fontScale">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density|fontScale">
 
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-        </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
 
-        <!-- Fire TV / generic launchers only surface apps with LAUNCHER. -->
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
+            <!-- Fire TV / generic launchers only surface apps with LAUNCHER. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
 
-    </activity>
+        </activity>
+
+    </application>
 
 </manifest>
