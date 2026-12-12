@@ -70,3 +70,7 @@ evidence/build-output/
 
 # Generated Capacitor webDir (npm run cap:www)
 /www/
+
+# Python bytecode (scripts/)
+__pycache__/
+*.pyc

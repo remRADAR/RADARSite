@@ -140,28 +140,42 @@ The workflow's second job, `smoke-tv-emulator`, boots a real Android TV AVD,
 installs the APK the build job produced, launches it, and **fails the workflow**
 if the app does not come up and stay up.
 
-It runs on a matrix of three API levels, all with the `android-tv` system image
+It runs on a matrix of five API levels, all with the `android-tv` system image
 (no Google Play Services — the stricter case, since the app must not need GMS):
 
-| API | Android | Stands in for | ABI |
-|---|---|---|---|
-| **24** | **Android 7.0 TV** | **the minSdk floor — 2016–17 Sony/Philips/Sharp, first-gen Mi Box, Fire TV gen 2** | **x86 only** |
-| 30 | Android 11 TV | Mi Box S, Fire TV Stick 4K, first-gen TCL/Hisense | x86 |
-| 34 | Android 14 TV | Chromecast with Google TV, Shield TV, current Sony/Philips | x86 |
+| API | Android | Stands in for | ABI | Image |
+|---|---|---|---|---|
+| **24** | **Android 7.0 TV** | **the minSdk floor — 2016–17 Sony/Philips/Sharp, first-gen Mi Box, Fire TV gen 2** | **x86 only** | `android-tv;x86` rev 22, ~380 MB |
+| **26** | **Android 8.0 TV** | **Mi Box S (1st gen), Fire OS 6 — first API where WebView is a separate sandboxed process** | **x86 only** | `android-tv;x86` rev 14, ~383 MB |
+| 28 | Android 9 TV | Shield TV (2017/2019), Fire OS 7 | x86 only | `android-tv;x86` rev 10, ~453 MB |
+| 30 | Android 11 TV | Mi Box S (2nd gen), Fire TV Stick 4K, first-gen TCL/Hisense | x86 | `android-tv;x86` |
+| 34 | Android 14 TV | Chromecast with Google TV, Shield TV, current Sony/Philips | x86 | `android-tv;x86` |
 
 Profile `tv_1080p`, `-gpu swiftshader_indirect`, headless.
 
-**Why API 24 is x86-only:** Google never published an `x86_64` `android-tv`
-system image at API 24. The only image that exists is
-`system-images;android-24;android-tv;x86` (rev 22, ~380 MB). API 30 and 34 do
-ship `x86_64`, but `x86` is kept across the matrix so all three legs exercise
-the same 32-bit code path — which is also the path the cheapest real boxes use.
+**Why API 24, 26 and 28 are x86-only:** Google never published an `x86_64`
+`android-tv` system image at those levels. The only images that exist are
+`system-images;android-24;android-tv;x86` (rev 22, ~380 MB),
+`system-images;android-26;android-tv;x86` (rev 14, ~383 MB) and
+`system-images;android-28;android-tv;x86` (rev 10, ~453 MB). API 30 and 34 do
+ship `x86_64`, but `x86` is kept across the whole matrix so all five legs
+exercise the same 32-bit code path — which is also the path the cheapest real
+boxes use.
 
-**Per-level resources.** API 24 under swiftshader boots far slower than 30/34,
-so each matrix entry carries its own `ram-size`, `heap-size`, `cores` and
-`boot-timeout` (900 s for API 24, 600 s for 30/34) instead of one shared value.
-A fixed 180 s window would have failed API 24 for being slow, not for being
-broken.
+**Per-level resources.** Older levels boot far slower under swiftshader, so each
+matrix entry carries its own `ram-size`, `heap-size`, `cores` and `boot-timeout`
+instead of one shared value:
+
+| API | RAM | boot-timeout |
+|---|---|---|
+| 24 | 2048 | 900 s |
+| 26 | 2048 | 800 s |
+| 28 | 2560 | 750 s |
+| 30 | 3072 | 600 s |
+| 34 | 3072 | 600 s |
+
+A fixed 180 s window would have failed the older levels for being slow, not for
+being broken.
 
 ### What it asserts, in order
 
@@ -181,23 +195,35 @@ broken.
    launch that immediately bounces back to the TV launcher.
 6. **No crash/ANR** — logcat must contain no `FATAL EXCEPTION`, `ANR in <pkg>`
    or `Force finishing activity … <pkg>`.
-7. **D-pad survives** — sends `DPAD_DOWN ×2`, `DPAD_RIGHT`, `DPAD_LEFT`,
+7. **WebView actually painted** — `scripts/check-tv-screenshot.py` decodes a
+   fresh `screencap` and fails the leg if the frame is a flat colour. Every
+   assertion above proves the *process* is healthy; none of them proves
+   anything was *drawn*. A WebView that never loads its URL leaves a running,
+   focused, blank screen — this is the only assertion that catches it.
+   Three measures, all must hold: at least 4 distinct colours (5-bit per
+   channel), luminance stddev ≥ 4, and no single colour covering more than 99%
+   of the frame. Capture is retried 3× because `screencap` can emit a
+   partially-written PNG and the first cold-start frame can still be the splash.
+   Pure-Python (zlib + PNG filter types) so it runs without Pillow.
+8. **D-pad survives** — sends `DPAD_DOWN ×2`, `DPAD_RIGHT`, `DPAD_LEFT`,
    `DPAD_UP`, `DPAD_CENTER`, `KEYCODE_BACK`; the process must still be alive and
    logcat still clean. This is the only automated check that the remote path
    does not kill the app.
-8. **Screenshot** — `screencap` uploaded as `tv-smoke-screenshot-api-<n>` even
+9. **Screenshot** — `screencap` uploaded as `tv-smoke-screenshot-api-<n>` even
    on failure, so a red run is diagnosable.
 
-### API 24 platform differences the script handles
+### Platform differences the script handles
 
-Android 7.0 TV is not just "an older API 30". Three things differ and each one
-would have produced a false result:
+Android 7.0 / 8.0 TV is not just "an older API 30". Each of these differs and
+every one of them would have produced a false result:
 
-| Difference | Naive code | What the script does |
-|---|---|---|
-| `pidof` is absent/unreliable on some API 24 TV images | empty PID → **false "app crashed"** | `pkg_pid()` falls back to parsing plain `ps` (no `-A` flag on API 24) and normalises to a bare PID |
-| `dumpsys window` alone omits `mCurrentFocus` on some API 24 builds | empty focus → **false "lost foreground"** | `focused_window()` concatenates `dumpsys window` **and** `dumpsys window windows` before grepping |
-| Boot is much slower under swiftshader | 180 s timeout → **false "did not boot"** | per-entry `boot-timeout` (900 s at API 24) + 5 s launcher grace |
+| Level | Difference | Naive code | What the script does |
+|---|---|---|---|
+| 24 | `pidof` is absent/unreliable on some API 24 TV images | empty PID → **false "app crashed"** | `pkg_pid()` falls back to parsing plain `ps` (no `-A` flag on API 24) and normalises to a bare PID |
+| 24–28 | `dumpsys window` alone omits `mCurrentFocus` on some builds | empty focus → **false "lost foreground"** | `focused_window()` concatenates `dumpsys window` **and** `dumpsys window windows` before grepping |
+| 24–28 | Boot is much slower under swiftshader | fixed 180 s → **false "did not boot"** | per-entry `boot-timeout` (900 / 800 / 750 s) + 5 s launcher grace |
+| 24–28 | First-run setup overlay can sit above the launcher | focus check fails for the wrong reason | three `KEYCODE_BACK` then `KEYCODE_HOME` after boot |
+| **26+** | **`pidof` returns the app pid **and** its `:sandboxed_process` WebView children** | **`tr -d ' '` glues them into `48214902` → the alive check silently stops testing anything** | **takes only the first token (`awk '{print $1}'`); the `ps` fallback matches `$NF` exactly so a sandboxed child is never mistaken for the app** |
 
 `adb install`, `am start -W`, `input keyevent`, `logcat -d -v brief` and
 `exec-out screencap -p` are all unchanged — those are stable from API 24 to 36.
@@ -216,6 +242,15 @@ adb wait-for-device
 adb install -r android/app/build/outputs/apk/tv/debug/app-tv-debug.apk
 adb shell am start -W -n net.radarcharts.app.debug/net.radarcharts.app.MainActivity
 sleep 25 && adb shell pidof net.radarcharts.app.debug
+
+# API 26 (Mi Box S 1st gen / Fire OS 6) — x86 image only
+sdkmanager --install "system-images;android-26;android-tv;x86"
+avdmanager create avd -n radartv26 -k "system-images;android-26;android-tv;x86" -d tv_1080p
+emulator -avd radartv26 -no-window -gpu swiftshader_indirect -memory 2048 &
+adb wait-for-device
+adb shell am start -W -n net.radarcharts.app.debug/net.radarcharts.app.MainActivity
+python3 scripts/check-tv-screenshot.py <(adb exec-out screencap -p) 2>/dev/null || true
+adb exec-out screencap -p > /tmp/tv.png && python3 scripts/check-tv-screenshot.py /tmp/tv.png
 
 # API 24 (the minSdk floor) — x86 image only, boots slowly
 sdkmanager --install "system-images;android-24;android-tv;x86"
@@ -246,7 +281,7 @@ on that hardware. `—` = not reachable.
 | Amazon Fire TV Cube (2nd/3rd gen) | 25–28 | arm64-v8a | config |
 | Generic Android TV boxes (Amlogic, Rockchip) | 24–33 | armeabi-v7a, arm64-v8a | config |
 | Android TV emulator (x86_64) | 30–34 | x86_64 | config |
-| Android TV emulator (x86) | **24**, 30, 34 | x86 | **CI smoke test** (API 24 / 30 / 34) |
+| Android TV emulator (x86) | **24, 26, 28, 30, 34** | x86 | **CI smoke test — all five legs** |
 | **Android 5.0 / 5.1 TV (API 21–22)** | 21–22 | — | **not supported** — see below |
 
 ### Why API 21–22 is not supported

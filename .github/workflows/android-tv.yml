@@ -205,11 +205,13 @@ jobs:
   # activity after a settle period. Any crash, ANR, or immediate exit fails the
   # workflow.
   #
-  # Four API levels are covered because they bracket the device range:
+  # Five API levels are covered because they bracket the device range:
   #   API 24 - Android 7.0 TV, the minSdk floor. This is the oldest platform the
   #            APK can install on (Capacitor 8 declares minSdkVersion 24), so it
   #            is the real lower bound of the supported device set: 2016-2017
   #            Sony/Philips/Sharp sets, first-gen Mi Box, Fire TV gen 2.
+  #   API 26 - Android 8.0 TV, the Mi Box S (1st gen) / Fire OS 6 generation.
+  #            First API where WebView runs in a separate sandboxed process.
   #   API 28 - Android 9 TV, the Shield TV (2017/2019) and Fire OS 7 generation.
   #   API 30 - Android 11 TV, the WebView generation on older boxes
   #            (Mi Box S, Fire TV Stick 4K, first-gen TCL/Hisense)
@@ -218,9 +220,21 @@ jobs:
   # stricter case: the app must not depend on GMS to start.
   #
   # System image availability constrains the ABI per level:
-  #   API 24 and 28 android-tv ship x86 ONLY. There is no x86_64 android-tv
-  #   image at either level, so arch must stay x86 there.
+  #   API 24, 26 and 28 android-tv ship x86 ONLY. There is no x86_64 android-tv
+  #   image at any of those levels, so arch must stay x86 there.
   #   API 30 / 34 android-tv ship x86 and x86_64; x86 is kept for consistency.
+  #
+  # Nine assertions run per leg, in order. Any failure exits non-zero and fails
+  # the workflow:
+  #   1 emulator reaches sys.boot_completed
+  #   2 APK installs (adb install reports Success)
+  #   3 app launches (am start reports Status: ok / COLD / WARM)
+  #   4 process still alive 25s after launch
+  #   5 app still holds window focus
+  #   6 no crash/ANR dialog on screen
+  #   7 no FATAL EXCEPTION / ANR in logcat
+  #   8 WebView actually painted - the captured frame is not a flat colour
+  #   9 app survives D-pad navigation with no new crash
   # ---------------------------------------------------------------------------
   smoke-tv-emulator:
     name: Smoke test on Android TV API ${{ matrix.api-level }}
@@ -244,6 +258,18 @@ jobs:
             heap-size: "512"
             cores: 2
             boot-timeout: 900
+          # Mi Box S (1st gen) and Fire OS 6 generation. Android 8.0 TV.
+          # The android-tv image at this API is x86-only as well: Google
+          # published no x86_64 android-tv image at 26. rev 14, ~383 MB.
+          # This is the first API where WebView runs in a separate sandboxed
+          # process, which is why pkg_pid() must take only the first pid.
+          - api-level: 26
+            arch: x86
+            profile: tv_1080p
+            ram-size: "2048"
+            heap-size: "512"
+            cores: 2
+            boot-timeout: 800
           # Shield TV (2017/2019) and Fire OS 7 generation. Android 9 TV.
           # Like API 24, the android-tv image at this API is x86-only: Google
           # published no x86_64 android-tv image at 28 either. rev 10, ~453 MB.
@@ -473,6 +499,37 @@ jobs:
               exit 1
             fi
             echo "no FATAL EXCEPTION / ANR in logcat"
+
+            # --- assertion 9: the WebView actually painted -------------------
+            # Everything above proves the process is alive and focused. None of
+            # it proves anything was drawn: a WebView that never loaded its URL
+            # leaves a healthy, focused, blank screen. Capture a frame and
+            # reject it if it is a single flat colour.
+            #
+            # The capture is retried because `screencap` can return a
+            # partially-written PNG on a slow emulator, and because the first
+            # frame after a cold start can legitimately still be the splash.
+            echo "== did the WebView paint? =="
+            PAINT_OK=0
+            for attempt in 1 2 3; do
+              adb exec-out screencap -p > "/tmp/tv-paint-$API.png" 2>/dev/null || true
+              if [ -s "/tmp/tv-paint-$API.png" ] \
+                 && python3 scripts/check-tv-screenshot.py "/tmp/tv-paint-$API.png"; then
+                PAINT_OK=1
+                break
+              fi
+              echo "paint check attempt $attempt did not pass; retrying in 5s"
+              sleep 5
+            done
+            if [ "$PAINT_OK" -ne 1 ]; then
+              # Keep the blank frame for the artifact upload below, otherwise a
+              # paint failure would leave nothing to look at.
+              cp "/tmp/tv-paint-$API.png" "/tmp/tv-api-$API.png" 2>/dev/null || true
+              echo "::error::The app is running and focused but the WebView painted nothing (blank screen) on API $API"
+              adb logcat -d -v brief 2>/dev/null \
+                | grep -iE "chromium|webview|console|net::|ERR_" | tail -40 || true
+              exit 1
+            fi
 
             echo "== D-pad smoke: focus must move and the app must survive =="
             for k in DPAD_DOWN DPAD_DOWN DPAD_RIGHT DPAD_LEFT DPAD_UP; do
