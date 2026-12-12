@@ -7,6 +7,7 @@ const SIGNALS: MoonSignal[] = [
   { label: "Podcast", href: "/radarmusic/podcast", x: 84, y: 27 },
   { label: "Editorials", href: "/radarmusic/artists", x: 12, y: 48 },
   { label: "Curated", href: "/radarmusic/releases", x: 88, y: 48 },
+  { label: "remRADAR", href: "/remradar", x: 50, y: 66 },
   { label: "Legacies", href: "/radarmusic/legacies", x: 50, y: 90 },
 ];
 
@@ -15,7 +16,7 @@ export function RadarMusicSky() {
     <div className={styles.page}>
       <div className={styles.stage}>
         <div className={styles.skyLayer}>
-          <MoonLanding signals={SIGNALS} variant="stage" />
+          <MoonLanding signals={SIGNALS} variant="stage" className={styles.skyScene} />
         </div>
         <div className={styles.header}>
           <p className={styles.kicker}>(01 / RADARMusic)</p>
