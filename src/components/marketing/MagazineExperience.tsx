@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, RotateCcw, Star, X } from "lucide-react";
 import { MediaFrame } from "@/components/MediaFrame";
 import { FadeIn } from "@/components/motion/FadeIn";
 import type { CmsRecord } from "@/lib/content-server";
@@ -204,7 +204,9 @@ function triggerPageFlipHaptic(direction: "next" | "prev") {
 
 export function MagazineFlipbook({ title, excerpt, bodyHtml, imageUrl, author, backPath, relatedItems = [] }: { title: string; excerpt: string; bodyHtml?: string; imageUrl?: string; author?: string; backPath: string; relatedItems?: MagazineRelatedItem[] }) {
   const pages = useMemo(() => splitIntoPages(bodyHtml || `<p>${excerpt}</p>`), [bodyHtml, excerpt]);
+  const starStorageKey = useMemo(() => `radar-magazine-starred:${title.trim().toLowerCase()}`, [title]);
   const [isOpen, setIsOpen] = useState(false);
+  const [isStarred, setIsStarred] = useState(false);
   const [page, setPage] = useState(-1);
   const [flipDirection, setFlipDirection] = useState<"next" | "prev">("next");
   const [dragX, setDragX] = useState(0);
@@ -216,6 +218,17 @@ export function MagazineFlipbook({ title, excerpt, bodyHtml, imageUrl, author, b
   const lastPage = pages.length - 1;
   const atStart = page <= -1;
   const atEnd = page >= lastPage;
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        setIsStarred(window.localStorage.getItem(starStorageKey) === "true");
+      } catch {
+        setIsStarred(false);
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [starStorageKey]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -247,6 +260,16 @@ export function MagazineFlipbook({ title, excerpt, bodyHtml, imageUrl, author, b
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => { if (!isDragging || pointerStart.current === null) return; setDragX(event.clientX - pointerStart.current); };
   const onPointerUp = () => { if (!isDragging || pointerStart.current === null) return; const width = stageRef.current?.clientWidth || 1; const distance = dragX; if (Math.abs(distance) > width * 0.2) movePage(distance < 0 ? "next" : "prev"); else { setDragX(0); setIsDragging(false); } pointerStart.current = null; };
   const dragProgress = clamp(Math.abs(dragX) / stageWidth, 0, 1);
+  const toggleStar = () => {
+    const next = !isStarred;
+    setIsStarred(next);
+    try {
+      window.localStorage.setItem(starStorageKey, String(next));
+    } catch {
+      // Local storage can be unavailable in private browsing; the current
+      // reader session still gives immediate visual feedback.
+    }
+  };
 
   const pageMarkup = (index: number) => index === -1
     ? <div className="flex h-full min-h-0 flex-col gap-4 overflow-hidden"><div className="flex items-start justify-between gap-4 font-mono text-[10px] font-bold uppercase tracking-[.18em] text-ink/70"><span>RADAR / Magazine</span><span>Vol. 01</span></div>{imageUrl ? <div className="flex min-h-0 flex-1 items-center justify-center bg-black p-2"><Image src={imageUrl} alt={`${title} cover`} width={1200} height={1600} unoptimized className="max-h-[28svh] w-full object-contain" /></div> : null}<div><p className="font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">{author || "RADARCharts by REM"}</p><h2 className="mt-3 display max-w-[8ch] text-[clamp(2.2rem,5.5vw,5.4rem)] leading-[.8]">{title}<span className="text-flare">.</span></h2><p className="mt-4 line-clamp-4 max-w-md font-mono text-xs uppercase leading-relaxed sm:text-sm">{excerpt}</p></div><div className="border-t-2 border-ink pt-4 font-mono text-[10px] font-bold uppercase tracking-widest">Cover / front matter</div></div>
@@ -257,7 +280,7 @@ export function MagazineFlipbook({ title, excerpt, bodyHtml, imageUrl, author, b
     <section className="magazine-reader relative min-h-[100svh] bg-ink px-2 py-3 text-paper sm:px-4 sm:py-6 md:px-8 md:py-8" aria-label={`${title} magazine reader`}>
       <style jsx global>{`@keyframes magazineFlipNext{0%{opacity:.7;transform:perspective(1800px) rotateY(-14deg) translateX(-2%);transform-origin:left center}55%{opacity:1;transform:perspective(1800px) rotateY(2deg) translateX(0)}100%{opacity:1;transform:perspective(1800px) rotateY(0) translateX(0)}}@keyframes magazineFlipPrev{0%{opacity:.7;transform:perspective(1800px) rotateY(14deg) translateX(2%);transform-origin:right center}55%{opacity:1;transform:perspective(1800px) rotateY(-2deg) translateX(0)}100%{opacity:1;transform:perspective(1800px) rotateY(0) translateX(0)}}@keyframes pageSheen{0%{opacity:0;transform:translateX(-120%)}35%{opacity:.35}100%{opacity:0;transform:translateX(220%)}}@keyframes pageSheenReverse{0%{opacity:0;transform:translateX(120%)}35%{opacity:.35}100%{opacity:0;transform:translateX(-220%)}}.magazine-reader{scroll-behavior:smooth}.magazine-page-body{height:100%;overflow:hidden;overscroll-behavior:contain;scrollbar-width:thin}.magazine-page-body p,.magazine-page-body li{font-size:clamp(.78rem,1.25vw,1rem);line-height:1.58;overflow-wrap:anywhere}.magazine-page-body h1,.magazine-page-body h2,.magazine-page-body h3,.magazine-page-body h4{max-width:100%;overflow-wrap:anywhere;line-height:.92}.magazine-page-body figure{margin:0 0 1.25rem}.magazine-page-body img{display:block;max-height:34svh;width:100%;object-fit:contain;object-position:center;margin-inline:auto}.magazine-page-body a{color:var(--flare);text-decoration:underline;text-underline-offset:3px}@media (prefers-reduced-motion:reduce){.magazine-reader *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}`}</style>
       <div className="mx-auto flex min-h-[calc(100svh-1.5rem)] max-w-7xl flex-col sm:min-h-[calc(100svh-3rem)]">
-        <div className="mb-2 flex items-center justify-between px-2 font-mono text-[10px] font-bold uppercase tracking-[.18em] text-paper/70 sm:mb-3"><Link href={backPath} className="hover:text-flare">← Magazine</Link><span className="max-w-[45%] truncate text-center">{author || "RADARCharts"}</span>{isOpen ? <button type="button" aria-label="Close issue" onClick={() => { setIsOpen(false); setPage(-1); }} className="hover:text-flare"><X size={18} /></button> : <span aria-hidden="true" className="w-[18px]" />}</div>
+        <div className="mb-2 flex items-center justify-between gap-3 px-2 font-mono text-[10px] font-bold uppercase tracking-[.18em] text-paper/70 sm:mb-3"><Link href={backPath} className="hover:text-flare">← Magazine</Link><span className="max-w-[38%] truncate text-center">{author || "RADARCharts"}</span><div className="flex items-center gap-3"><button type="button" aria-label={isStarred ? "Unstar issue" : "Star issue"} aria-pressed={isStarred} onClick={(event) => { event.stopPropagation(); toggleStar(); }} className="inline-flex min-h-8 min-w-8 items-center justify-center rounded-full border border-paper/40 transition hover:border-flare hover:text-flare focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flare" title={isStarred ? "Remove star" : "Star this issue"}><Star size={15} fill={isStarred ? "currentColor" : "none"} aria-hidden="true" /></button>{isOpen ? <button type="button" aria-label="Close issue" onClick={() => { setIsOpen(false); setPage(-1); }} className="hover:text-flare"><X size={18} /></button> : <span aria-hidden="true" className="w-[18px]" />}</div></div>
         <div ref={stageRef} className={`relative mx-auto flex w-full flex-1 items-center justify-center ${isOpen ? "cursor-grab active:cursor-grabbing" : "cursor-pointer"}`} onClick={() => !isOpen && openIssue()} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} style={{ touchAction: isOpen ? "pan-y" : "auto" }}>
           {!isOpen ? <div className="relative w-full max-w-[min(96vw,60rem)] overflow-hidden border-4 border-paper bg-black text-paper shadow-[10px_10px_0_0_var(--flare)]"><div className="relative flex min-h-[12rem] max-h-[62svh] items-center justify-center border-b-4 border-paper bg-black p-2 sm:p-4">{imageUrl ? <Image src={imageUrl} alt={`${title} cover`} width={1200} height={1600} unoptimized className="block h-auto max-h-[58svh] w-auto max-w-full object-contain" /> : <span className="font-mono text-xs uppercase tracking-widest text-paper/60">RADAR Magazine</span>}<div className="pointer-events-none absolute inset-x-4 top-4 flex justify-between font-mono text-[10px] font-bold uppercase tracking-[.18em] text-paper sm:inset-x-6 sm:top-6"><span>RADAR / Magazine</span><span>Vol. 01</span></div></div><div className="flex flex-col items-center justify-center bg-black px-5 py-6 text-center sm:px-10 sm:py-9"><p className="font-mono text-xs font-bold uppercase tracking-widest text-paper/70">{author || "RADARCharts by REM"}</p><h1 className="mt-3 max-w-[12ch] display text-[clamp(2.3rem,8vw,7rem)] leading-[.82] text-paper">{title}<span className="text-flare">.</span></h1><p className="mt-4 max-w-2xl font-mono text-[11px] uppercase leading-relaxed text-paper/70 sm:text-sm">{excerpt}</p><div className="mt-6 w-full border-t-2 border-paper pt-3 font-mono text-[10px] font-bold uppercase tracking-widest text-paper">Tap to open issue →</div></div></div> : <div className="relative flex h-[min(82svh,60rem)] w-full max-w-7xl overflow-hidden border-2 border-paper bg-paper text-ink shadow-[10px_10px_0_0_var(--flare),0_24px_60px_rgba(0,0,0,.4)] [perspective:1800px]"> <div key={`${page}-${flipDirection}`} className={`relative z-[1] grid h-full min-w-0 flex-1 grid-cols-1 bg-paper ${page !== lastPage ? "md:grid-cols-2" : "md:grid-cols-1"} ${!isDragging ? `animate-[${flipDirection === "next" ? "magazineFlipNext" : "magazineFlipPrev"}_520ms_cubic-bezier(.22,.61,.36,1)]` : ""}`} style={isDragging ? { transform: `perspective(1800px) rotateY(${flipDirection === "next" ? -180 * dragProgress : 180 * dragProgress}deg)`, transformOrigin: flipDirection === "next" ? "left center" : "right center", transition: "none" } : undefined}>
             <div className="relative min-w-0 overflow-hidden border-b-2 border-ink p-5 sm:p-8 md:border-b-0 md:border-r-2 md:p-12 lg:p-16"><div className="mb-6 flex justify-between border-b-2 border-ink pb-3 font-mono text-[10px] font-bold uppercase tracking-widest"><span>RADAR / Magazine</span><span>{page === -1 ? "Cover" : `${page + 1} / ${pages.length + 1}`}</span></div>{pageMarkup(page)}<span className="absolute bottom-5 left-5 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground sm:left-8">{page === -1 ? "Front cover" : `Page ${page + 1}`}</span></div>
